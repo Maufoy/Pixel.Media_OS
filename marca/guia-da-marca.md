@@ -111,6 +111,9 @@ Arquivos e regras completas em `marca/elementos/README.md` (exemplos em `marca/e
 - **Texturas** (`marca/elementos/texturas/`): papel e tinta substituem o fundo liso; ouro escovado só na faixa do pedido ou no pixel ampliado; relevo e hot stamping em destaques, apresentação e proposta; `luz-dourada-overlay` em modo Tela a 30–45% sobre vídeo escuro.
 - **São IA:** nunca no lugar de prova real (reality, resultados, clientes). **Um elemento por peça.** Diretor de IA: antes de gerar um asset novo, veja se um destes resolve.
 
+### Sub-marca Pixel Motion
+O produto de vídeos tem identidade própria, o mundo **sala de edição** (timeline, agulha, alças de seleção), com logo [Pixel Motion.] e cores de trilha só dele. Regras em `marca/pixel-motion/GUIA.md`. Vale só para a página, os anúncios e as peças do Pixel Motion; não muda o resto da marca nem os mundos Luz e Grade.
+
 ### Vídeo (Reels 1080 × 1920)
 - Gancho do quadro 1: DM Sans ExtraBold 96px, Papel, até 7 palavras, com a palavra que emociona em Newsreader Itálico 106px Ouro.
 - Legenda: DM Sans ExtraBold 64px, Papel, 1 a 3 palavras por vez, a ~60% da altura; palavra-chave em Ouro; sem caixa.

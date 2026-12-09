@@ -14,7 +14,9 @@
 ## O que entra
 - 5 vídeos em motion design, com a logo, as fotos e as cores do cliente.
 - Roteiro, cenas, texto na tela e trilha.
-- 1 rodada de ajuste por vídeo.
+- Prévia dos 5 vídeos antes da versão final (com a marca d'água da Pixel; os arquivos finais saem sem marca, só depois da aprovação).
+- 1 rodada de ajuste por vídeo _(provisório: pode mudar com a experiência das primeiras entregas)_.
+- **Um formato por vídeo**, o que o cliente escolher (vertical, quadrado ou horizontal). O mesmo vídeo em outro formato conta como mais um dos 5.
 - Entrega em 3 dias úteis.
 
 ## O que não entra
@@ -26,10 +28,15 @@
 - **Preço:** R$ 499 pelos 5 vídeos (cerca de R$ 100 por vídeo).
 - **Oferta ativa: R$ 299 para os 10 primeiros clientes** (R$ 59,80 por vídeo). **Vagas preenchidas: 0 de 10** (09/12/2026). Atualize este número a cada venda.
 - Quando as 10 vagas acabarem: o preço volta a R$ 499, esta ficha muda no mesmo dia e o anúncio da VSL oferta é **pausado**.
-- **Pagamento:** à vista ou em até 3x no cartão (com juros; nunca mostrar valor de parcela).
+- **Pagamento:** à vista ou em até 3x no cartão (com juros; nunca mostrar valor de parcela). **O pagamento vem antes:** o trabalho só começa depois dele.
 
 ## Prazo
-3 dias úteis depois de receber o material.
+3 dias úteis até a prévia, contados depois do pagamento e do material recebido.
+
+## Se o cliente não gostar (decidido em 09/12/2026)
+- Primeiro vem a rodada de ajuste. Se mesmo depois do ajuste ele não gostar, a Pixel devolve o valor.
+- A devolução fica **discreta**: na página e nos anúncios, só no FAQ ("a gente devolve o seu dinheiro, nas condições que combinamos antes de começar"). Nada de selo de garantia no topo.
+- Condições (combinadas no WhatsApp antes de começar): pedir até 7 dias depois da prévia; quem recebe a devolução não pode usar os vídeos; os arquivos sem marca d'água só saem depois da aprovação. _Confirmar com o contador como o direito de arrependimento de 7 dias do CDC se aplica a serviço sob medida antes de fechar o texto das condições._
 
 ## Promessas
 - **Pode:** "sem precisar gravar"; "pronto em 3 dias úteis"; "com a sua logo e as suas fotos"; mostrar os vídeos de exemplo.
@@ -45,7 +52,7 @@
 - Anúncios aprovados (8): `marca/motion/exemplos/videos-ia/` (VSL, VSL oferta, isso vira isso, série por nicho, conversa no WhatsApp, a conta do vídeo).
 - Texto do anúncio da oferta: `marca/motion/exemplos/videos-ia/00b-vsl-oferta-textos.md`.
 - Briefing original: `marca/motion/exemplos/videos-ia/01-briefing.md` (os planos Edição e Gravação de lá estão descartados).
-- CTA: "Chama no WhatsApp".
+- CTA: "Chama no WhatsApp". O botão leva para `https://wa.me/5596984282728`. **Por padrão, o número não aparece escrito em vídeo, anúncio ou página**: fica só dentro do link do botão, para poder trocar de número sem refazer nada. Só aparece escrito quando o fundador pedir explicitamente para aquela peça.
 
 ## Nome
 **Pixel Motion** (decidido em 09/12/2026). Assinatura: *Pixel Motion · 5 vídeos sem gravar, prontos em 3 dias úteis.*
