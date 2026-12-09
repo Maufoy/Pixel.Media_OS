@@ -143,7 +143,7 @@ Decks em `propostas/` seguem o sistema do guia da marca (seção Propostas). Pá
 |---|---|---|
 | `.claude/agents/` | Time de conteúdo: estrategista, diretor criativo, redator, diretor de IA, editor | Com o repositório |
 | `.claude/skills/` | ~55 skills de marketing (copy, anúncios, CRO, SEO, cold email, prospecção…), `time-de-conteudo`, `impeccable` | Com o repositório |
-| `marca/motion/skills/` | `motion-director` (monta, renderiza e critica os vídeos) | Com o repositório; instale pelo `INSTALAR.md` |
+| `.claude/skills/motion-director/` | `motion-director` (monta, renderiza e critica os vídeos) e a galeria de movimentos | Já vem com o repositório |
 | Plugins do projeto | `watch` (assistir vídeos), `document-skills` (pdf, docx, pptx, xlsx) | O Claude Code oferece ao abrir a pasta |
 | Conta da Pixel no Claude | Plugins da organização (Instagram, copy, anúncios, edição de reels) | Login com a conta |
 | Skills de usuário | `ig-*` (Instagram), `carousels-on-steroids`, `design-taste-frontend`, `amethyst` | Por enquanto, copiar para `~/.claude/skills/` (vão entrar no repositório) |

@@ -1,4 +1,4 @@
-# Instalar o fluxo de motion em outra máquina
+﻿# Instalar o fluxo de motion em outra máquina
 
 Leva uns 30 minutos na primeira vez. No fim, o `verificar.ps1` (Windows) ou o `verificar.sh` (Mac) tem que mostrar tudo OK.
 
@@ -37,23 +37,19 @@ Depois de instalar, **feche e abra o terminal** para ele achar os programas novo
 
 ## 2. A skill motion-director (obrigatória)
 
-Ela monta, renderiza e critica o vídeo. Copie a pasta `skills/motion-director` desta pasta para a pasta de skills do Claude:
+Ela monta, renderiza e critica o vídeo. **Não precisa instalar:** ela vem com o repositório, em `.claude/skills/motion-director/`, junto com a galeria de movimentos e temas. Abriu a pasta Pixel Media no Claude Code, ela já aparece.
 
-```powershell
-New-Item -ItemType Directory -Force "$env:USERPROFILE\.claude\skills"; Copy-Item -Recurse "marca\motion\skills\motion-director" "$env:USERPROFILE\.claude\skills\"
-```
-
-No Mac: `mkdir -p ~/.claude/skills && cp -R marca/motion/skills/motion-director ~/.claude/skills/`
+> Se este computador tiver uma cópia antiga em `~/.claude/skills/motion-director`, apague essa cópia: com duas, não dá para saber qual o Claude usa.
 
 ## 3. HyperFrames e o Chrome dele
 
 O HyperFrames renderiza o vídeo quadro a quadro. A versão é fixa, **0.8.188**, e a skill baixa ela e o Chrome próprio dela:
 
 ```powershell
-cd "$env:USERPROFILE\.claude\skills\motion-director"; node scripts/check-setup.mjs --fix
+cd ".claude\skills\motion-director"; node scripts/check-setup.mjs --fix
 ```
 
-A skill guarda projetos e marcas em `~/motion-director`. Para mudar o lugar, defina a variável `MOTION_DIRECTOR_HOME`. O modelo daqui não depende disso: a marca já está dentro dele, em `modelo/brand/`.
+Dentro do projeto, a skill guarda as marcas em `marca/motion/brands/` (ajuste nosso em `scripts/lib.mjs`). A variável `MOTION_DIRECTOR_HOME`, se existir, tem prioridade. Os prints das marcas (`shots/`, `capture/`) não vão para o Git: num computador novo, rode a captura da marca de novo se precisar das telas.
 
 ## 4. Plugins opcionais
 

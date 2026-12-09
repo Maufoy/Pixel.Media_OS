@@ -21,9 +21,9 @@ Item $py "Python 3 com numpy" "winget install Python.Python.3.12  e depois  pyth
 Item (Tem agent-browser) "agent-browser (captura das telas do quiz)" "npm install -g agent-browser  e depois  agent-browser install"
 if (Tem claude) { Write-Host "OK    Claude Code no terminal" -ForegroundColor Green } else { Write-Host "AVISO Claude Code no terminal não encontrado (opcional se usar o app Claude para desktop)  ->  npm install -g @anthropic-ai/claude-code" }
 
-$skill = Join-Path $env:USERPROFILE ".claude\skills\motion-director"
+$skill = Join-Path $PSScriptRoot "..\..\.claude\skills\motion-director"
 $skillOk = Test-Path (Join-Path $skill "scripts\check-setup.mjs")
-Item $skillOk "skill motion-director instalada" "copie marca\motion\skills\motion-director para $skill"
+Item $skillOk "skill motion-director no projeto" "faça git pull: ela vem no repositório, em .claude\skills\motion-director"
 
 if ($skillOk -and $nodeOk) {
   Write-Host "`nHyperFrames e o Chrome dele (pode demorar na primeira vez):"

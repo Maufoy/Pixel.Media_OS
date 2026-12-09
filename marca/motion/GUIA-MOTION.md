@@ -1,4 +1,4 @@
-# Guia de motion · anúncios em motion da Pixel Media
+﻿# Guia de motion · anúncios em motion da Pixel Media
 
 Este é o estilo de todos os anúncios em motion da Pixel: os do **Vendômetro** (ângulos 1, 3, 4 e 6) e os de **vídeos em motion** (VSL, VSL oferta, série por nicho, "isso vira isso", conversa no WhatsApp, a conta do vídeo). Com esta pasta, outro editor, em outro computador, faz vídeos novos com a mesma cara, o mesmo ritmo e o mesmo som.
 
@@ -12,7 +12,7 @@ Este arquivo é a **bíblia de estilo**. A instalação está em `INSTALAR.md`, 
 | `modelo-vsl/` | Mundo **Grade**: a VSL oferta (45s, com voz), pronta para copiar |
 | `modelo-nicho/` | Mundo **Grade**, série por nicho: três filmes de 17s gerados de um só modelo (`ferramentas/gerar-filmes.py`) |
 | `*/ferramentas/` | `colocar-efeitos.py` (encaixa os efeitos no tempo certo), `mixar.ps1` (mixa e gera o MP4 final) e, nos modelos novos, `gerar-beatgrid.py` |
-| `skills/motion-director/` | A skill do Claude Code que monta, renderiza e critica o vídeo |
+| `brands/` | As marcas da Pixel para a skill `motion-director` (que mora em `.claude/skills/motion-director/`) |
 
 ---
 

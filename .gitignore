@@ -73,3 +73,18 @@ software/*
 
 # Leads que vieram do quiz (dados pessoais)
 quiz-natal/.importar/
+
+# motion-director: marcas entram só com identidade (brand.json, brand.md, logo, fontes);
+# prints e capturas podem mostrar números de anúncio e ficam só no computador
+marca/motion/brands/*/shots/
+marca/motion/brands/*/capture/
+marca/motion/brands/*/candidates/
+marca/motion/brands/*/logo-candidates/
+marca/motion/brands/*/*-sheet.png
+clientes/*/marca/motion-brand/shots/
+clientes/*/marca/motion-brand/capture/
+clientes/*/marca/motion-brand/candidates/
+clientes/*/marca/motion-brand/logo-candidates/
+clientes/*/marca/motion-brand/*-sheet.png
+marca/motion/projects/
+marca/motion/library-intake/

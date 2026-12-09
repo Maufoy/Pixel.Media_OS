@@ -14,9 +14,9 @@ item $py_ok "Python 3 com numpy" "brew install python  e depois  python3 -m pip 
 item "$(tem agent-browser)" "agent-browser (captura das telas do quiz)" "npm install -g agent-browser  e depois  agent-browser install"
 [ "$(tem claude)" = 1 ] && echo "OK    Claude Code no terminal" || echo "AVISO Claude Code no terminal não encontrado (opcional se usar o app Claude para desktop)  ->  npm install -g @anthropic-ai/claude-code"
 
-skill="$HOME/.claude/skills/motion-director"
+skill="$(cd "$(dirname "$0")/../.." && pwd)/.claude/skills/motion-director"
 skill_ok=0; [ -f "$skill/scripts/check-setup.mjs" ] && skill_ok=1
-item $skill_ok "skill motion-director instalada" "mkdir -p ~/.claude/skills && cp -R marca/motion/skills/motion-director ~/.claude/skills/"
+item $skill_ok "skill motion-director no projeto" "faça git pull: ela vem no repositório, em .claude/skills/motion-director"
 
 if [ $skill_ok = 1 ] && [ $node_ok = 1 ]; then
   echo; echo "HyperFrames e o Chrome dele (pode demorar na primeira vez):"

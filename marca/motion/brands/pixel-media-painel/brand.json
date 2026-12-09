@@ -1,0 +1,125 @@
+{
+  "name": "Pixel Media",
+  "domain": "pixel-media-painel",
+  "url": "",
+  "captured": "2026-11-17T06:11:33.176Z",
+  "tagline": "Painel de tráfego exclusivo para clientes Pixel Media · Macapá",
+  "colors": {
+    "ground": "#F8F7F6",
+    "ink": "#0A0909",
+    "accent": "#C4962A",
+    "surface": "#FFFFFF",
+    "muted": "#6B6B6B",
+    "palette": [
+      "#F8F7F6",
+      "#0A0909",
+      "#C4962A",
+      "#FFFFFF",
+      "#6B6B6B",
+      "#E6E5E3",
+      "#8A6618",
+      "#D3A73F",
+      "#E4C98C",
+      "#8C8984",
+      "#161413",
+      "#333333"
+    ]
+  },
+  "fonts": {
+    "display": {
+      "family": "DM Sans",
+      "weight": 800,
+      "size": "76px",
+      "letterSpacing": "-2.28px",
+      "lineHeight": "79.04px",
+      "files": [
+        {
+          "file": "fonts/rP2Hp2ywxg089UriCZOIHTWEBlw.woff2",
+          "weight": "100 900",
+          "src": "rP2Hp2ywxg089UriCZOIHTWEBlw.woff2"
+        }
+      ],
+      "fallback": "Inter"
+    },
+    "body": {
+      "family": "DM Sans",
+      "weight": 800,
+      "size": "56px",
+      "letterSpacing": "-2.8px",
+      "lineHeight": "56px",
+      "files": [
+        {
+          "file": "fonts/rP2Hp2ywxg089UriCZOIHTWEBlw.woff2",
+          "weight": "100 900",
+          "src": "rP2Hp2ywxg089UriCZOIHTWEBlw.woff2"
+        }
+      ],
+      "fallback": "Inter"
+    }
+  },
+  "radius": "8px",
+  "buttons": [
+    {
+      "label": "Ver onde posso vender mais",
+      "background": "#C4962A",
+      "backgroundImage": "",
+      "backdropFilter": "",
+      "color": "#0A0909",
+      "padding": "19px 22px",
+      "borderRadius": "14px",
+      "border": "0px none rgb(10, 9, 9)",
+      "boxShadow": "rgb(138, 102, 24) 0px 4px 0px 0px",
+      "fontSize": "18px",
+      "fontWeight": "800",
+      "height": "65px"
+    }
+  ],
+  "headings": [
+    "Teste seu funil de vendas em 1 minuto."
+  ],
+  "logo": "logo.svg",
+  "mark": "mark.svg",
+  "shots": [
+    {
+      "file": "shots/shot-1.png",
+      "from": "02-conta-cartoes-funil.png",
+      "w": 3840,
+      "h": 2160
+    },
+    {
+      "file": "shots/shot-2.png",
+      "from": "09-onde-e-para-quem.png",
+      "w": 3840,
+      "h": 2160
+    },
+    {
+      "file": "shots/shot-3.png",
+      "from": "04-qualidade-conversas.png",
+      "w": 3840,
+      "h": 2160
+    },
+    {
+      "file": "shots/shot-4.png",
+      "from": "06-ranking-criativos.png",
+      "w": 3840,
+      "h": 2160
+    },
+    {
+      "file": "shots/shot-5.png",
+      "from": "08-criativos-veiculacao.png",
+      "w": 3840,
+      "h": 2160
+    },
+    {
+      "file": "shots/shot-6.png",
+      "from": "11-relatorio-whatsapp.png",
+      "w": 3840,
+      "h": 2160
+    }
+  ],
+  "candidates": {
+    "sheet": "candidates-sheet.png",
+    "logos": "logo-sheet.png",
+    "count": 1
+  }
+}

@@ -1,8 +1,8 @@
-# Fluxo · do briefing ao anúncio final
+﻿# Fluxo · do briefing ao anúncio final
 
 Trabalhe como agência: **uma fase por vez, e a próxima só começa depois da aprovação** da anterior. Não pule direto para o roteiro nem para o render. Cada fase termina com algo para o dono aprovar.
 
-As regras de visual e som estão em `GUIA-MOTION.md`. Os comandos estão em `modelo/LEIA-ME.md`. Os comandos `node scripts/...` rodam de dentro da skill (`~/.claude/skills/motion-director`).
+As regras de visual e som estão em `GUIA-MOTION.md`. Os comandos estão em `modelo/LEIA-ME.md`. Os comandos `node scripts/...` rodam de dentro da skill (`.claude/skills/motion-director` na raiz da Pixel Media).
 
 **Fase 0, sempre:** `git pull`, leia `APRENDIZADOS.md`, escolha o mundo (Luz ou Grade, tabela no topo do `GUIA-MOTION.md`) e copie o modelo certo para `producao/videos/<aaaa-mm-dd>-<slug>/`. No mundo Grade, as fases de quiz (4) viram "material real": logo, fotos e clipes do cliente ou do portfólio; o ritmo é 120 BPM e o CTA é o WhatsApp.
 
