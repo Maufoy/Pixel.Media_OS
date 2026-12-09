@@ -4,7 +4,7 @@ Os sistemas próprios da Pixel (dashboard de anúncios, painéis, automações) 
 
 | Pasta | O que é | Repositório |
 |---|---|---|
-| `ads-dashboard/` | Dashboard de contas e campanhas da Meta (Python). **Ainda mora em `Documentos/Ads Dashboard`**; a mudança para cá é planejada à parte | `github.com/Maufoy/meta-ads-manager` (privado) |
+| `ads-dashboard/` | Dashboard de contas e campanhas da Meta (Python). Roda daqui desde 09/12/2026 (atalho do menu Iniciar aponta para cá); `Documentos/Ads Dashboard` ficou só como backup | `github.com/Maufoy/meta-ads-manager` (privado) |
 | `operacao/` | **Planejado.** Stack Docker de operação: Twenty CRM (vai substituir a Central Pixel Media), Chatwoot + Evolution API, n8n, Postiz e Cloudflare Tunnel. Plano em `BRIEFING-CODEX-stack-operacao.md` | a criar (privado) |
 
 > **Central Pixel Media:** o Twenty vai substituí-la, mas ela **não pode ser apagada nem desligada** sem ordem do fundador. A migração só copia os leads.
