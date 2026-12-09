@@ -28,7 +28,7 @@ Abriu esta pasta no Claude Code, o Claude já sabe a marca, o processo e onde ca
 |---|---|---|
 | **Tráfego pago** | Dono de negócio que quer saber quanto custa cada venda | [trafego-pago.md](comercial/produtos/trafego-pago.md) |
 | **Parceria de tráfego** | Produtoras e agências que vendem conteúdo e precisam de tráfego para os clientes delas | [parceria-trafego.md](comercial/produtos/parceria-trafego.md) |
-| **Vídeos em motion** | Negócio que precisa de vídeo e não quer gravar: 5 vídeos em 3 dias úteis | [videos-motion.md](comercial/produtos/videos-motion.md) |
+| **Pixel Motion** | Negócio que precisa de vídeo e não quer gravar: 5 vídeos em 3 dias úteis | [pixel-motion.md](comercial/produtos/pixel-motion.md) |
 
 Preços, ofertas ativas e promessas permitidas ficam **só** no [catálogo](comercial/produtos/LEIA-ME.md). Nenhum outro arquivo repete preço.
 

@@ -1,4 +1,6 @@
-# Vídeos em motion (nome a definir)
+# Pixel Motion
+
+**5 vídeos sem gravar, prontos em 3 dias úteis.**
 
 ## O que é
 **5 vídeos em motion design para o negócio do cliente, sem ele precisar gravar.** O cliente manda logo, fotos e a ideia pelo WhatsApp; a Pixel monta roteiro, cenas em motion e trilha. Os vídeos são editados com IA e dirigidos por gente ("Editado com IA. Dirigido por humanos.").
@@ -45,11 +47,14 @@
 - Briefing original: `marca/motion/exemplos/videos-ia/01-briefing.md` (os planos Edição e Gravação de lá estão descartados).
 - CTA: "Chama no WhatsApp".
 
-## Nome (em decisão, 09/12/2026)
-Critérios: fácil de falar no WhatsApp e no anúncio; diz o benefício ou a categoria sem prometer "vídeo de IA"; cabe na capa; conversa com "Pixel" sem depender dela; não envelhece com o preço.
-
-Finalistas: **Pixel Motion** (arquitetura de marca), **Sem Gravar** (o benefício como nome), **Vitrine em Movimento** (para comércio). Outras opções levantadas: Vídeo Pronto, Movimenta, Rodando, Sem Câmera, Pixel em Movimento, Motion Kit, Quadro a Quadro, Logo em Movimento, Pixel Reels, Mexe. Disponibilidade de @ e domínio ainda não conferida.
+## Nome
+**Pixel Motion** (decidido em 09/12/2026). Assinatura: *Pixel Motion · 5 vídeos sem gravar, prontos em 3 dias úteis.*
+- Faz parte da família Pixel: o produto é "Pixel Motion"; o benefício ("sem gravar") vem sempre na frase de baixo, porque "motion" sozinho não diz nada para parte dos donos de negócio.
+- Escrita: **Pixel Motion**, duas palavras, P e M maiúsculos. Nunca "PixelMotion", "Pixel motion" ou "Pixel Motion IA".
+- Endereço: subdomínio do site da Pixel (`motion.pixelmedia.com.br`, sugestão), quando o domínio `pixelmedia.com.br` for registrado. Ainda não registrado.
+- Opções descartadas: Sem Gravar (virou a promessa), Vitrine em Movimento, Vídeo Pronto, Movimenta, Rodando, Sem Câmera, Pixel em Movimento, Motion Kit, Quadro a Quadro, Pixel Reels.
 
 ## Histórico de preço
-- 07/12/2026 · lançado a R$ 499.
+- 07/12/2026 · lançado a R$ 499 (sem nome).
+- 09/12/2026 · ganha o nome Pixel Motion.
 - dez/2026 · oferta de lançamento: R$ 299 para os 10 primeiros.

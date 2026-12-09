@@ -26,8 +26,9 @@ Gestão de anúncios que mede anúncio em venda: diagnóstico antes de investir,
 - **Verba de anúncio:** à parte, paga pelo cliente direto à plataforma.
 
 ## Preço a partir de janeiro de 2027
-- **Tráfego: R$ 1.200/mês** (decisão de 09/12/2026). Clientes fechados até lá: _a definir se mantêm R$ 1.000 até o fim do contrato_.
-- Estratégia e Completo: sem mudança anunciada. _Confirmar antes de enviar proposta em 2027._
+- **Tráfego: R$ 1.200/mês** para contratos novos (decisão de 09/12/2026).
+- **Quem fechou a R$ 1.000 mantém R$ 1.000 até o fim do contrato.** Na renovação, passa a R$ 1.200.
+- **Estratégia (R$ 1.800) e Completo (R$ 3.500 / R$ 4.000) continuam iguais em 2027:** já são os preços novos.
 
 ## Prazo
 Campanhas no ar em até 7 dias úteis depois de receber os acessos. Cada anúncio é aprovado pelo cliente antes de rodar.
@@ -49,4 +50,4 @@ Campanhas no ar em até 7 dias úteis depois de receber os acessos. Cada anúnci
 ## Histórico de preço
 - nov/2026 · Tráfego R$ 1.000/mês (proposta original).
 - 25/11/2026 · planos novos na proposta da 77 Outlet: Estratégia R$ 1.800, Completo R$ 3.500 / R$ 4.000 com design.
-- 09/12/2026 · decidido: Tráfego R$ 1.200/mês a partir de 2027.
+- 09/12/2026 · decidido: Tráfego R$ 1.200/mês a partir de 2027 para contratos novos; quem fechou a R$ 1.000 mantém até o fim do contrato; Estratégia e Completo sem mudança.
