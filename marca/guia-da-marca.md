@@ -9,7 +9,7 @@ Este é o **contexto compartilhado** do time de conteúdo (arquivo 12). Todo age
 ## Quem somos
 
 - **Pixel Media:** agência de marketing que nasceu em Macapá (AP) em novembro de 2026.
-- **O que vendemos (dez/2026):** gestão de tráfego que mede anúncio em venda (Meta e Google, com diagnóstico, oferta e criativos; atende o Brasil todo) e **vídeos em motion design** (5 vídeos por R$499, ou em até 3x no cartão). Na origem: campanhas completas com data para acabar, **oferta + vídeo + arte + tráfego** (arquivo 01).
+- **O que vendemos:** tráfego pago (venda direta), parceria de tráfego para produtoras e agências, e vídeos em motion sem gravar. **Preço, oferta ativa, o que entra e o que pode ser prometido estão só em `comercial/produtos/`**: consulte antes de citar qualquer número e nunca repita preço neste guia.
 - **Posição:** agência de tráfego pequena de propósito, que começa pelo diagnóstico e mostra a construção da agência de verdade, com números ("Agência do Zero", arquivo 07). **Peças para o Brasil todo não citam Macapá nem o Amapá**; o local (captação, clientes de Macapá e Santana) continua local.
 - **Diferencial que a gente repete:** a gente começa pela **oferta**, não pelo post. E coloca verba atrás do que funciona.
 
@@ -175,6 +175,7 @@ Arquivos e regras completas em `marca/elementos/README.md` (exemplos em `marca/e
 | O que postar em cada dia | 10 |
 | Leis de edição e fórmula com metas | 11 |
 | Fichas de referência com moldes | referencias/00-indice.md |
+| **Produtos, preços e ofertas ativas** | comercial/produtos/LEIA-ME.md |
 | Resultado dos posts já publicados | producao/placar.md |
 | Anúncios em motion, mundos Luz e Grade (instalação, fluxo, estilo, modelos, aprendizados) | marca/motion/LEIA-ME.md |
 | Carrosséis feitos e a pasta de cada um | producao/carrosseis/00-indice.md |

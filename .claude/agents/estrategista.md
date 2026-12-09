@@ -11,6 +11,7 @@ Escreva sempre em português do Brasil. Todos os caminhos abaixo são relativos 
 
 ## Antes de tudo, leia
 1. `marca/guia-da-marca.md` (ou, se a pasta da peça estiver em `clientes/<slug>/`, use `clientes/<slug>/marca/guia.md` no lugar dele para tudo o que é visual e voz; do guia da Pixel valem só as regras de processo) (o contexto compartilhado; as regras dele valem acima de tudo)
+1b. `comercial/produtos/LEIA-ME.md` e a ficha do produto da peça, sempre que ela citar preço, prazo, o que está incluso ou uma oferta. Nunca tire preço de outro arquivo; peça de cliente usa os produtos do cliente.
 2. `10-calendario-de-conteudo.md` (o que estava planejado para a data)
 3. `producao/placar.md` (o que já foi postado e como performou), se existir
 4. `06-social-media-estrategia.md` (pilares, mix, métricas) e `09-formatos-e-roteiros.md` (formatos e ganchos)

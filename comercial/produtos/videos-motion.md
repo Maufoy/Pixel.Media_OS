@@ -1,0 +1,55 @@
+# Vídeos em motion (nome a definir)
+
+## O que é
+**5 vídeos em motion design para o negócio do cliente, sem ele precisar gravar.** O cliente manda logo, fotos e a ideia pelo WhatsApp; a Pixel monta roteiro, cenas em motion e trilha. Os vídeos são editados com IA e dirigidos por gente ("Editado com IA. Dirigido por humanos.").
+
+> **Não é vídeo gerado por IA** (avatar, cena inventada em Kling ou Seedance). É motion design e edição, feitos com o mesmo kit dos anúncios da Pixel (`marca/motion/`). A copy não pode deixar o cliente esperar outra coisa.
+
+## Para quem e quem decide
+- Pequeno e médio negócio que precisa postar e anunciar mas não tem vídeo bom: loja, clínica, imobiliária, restaurante, escola, curso. A dor: "vídeo profissional é caro, demora, e eu não sei gravar".
+- Quem decide é o dono.
+
+## O que entra
+- 5 vídeos em motion design, com a logo, as fotos e as cores do cliente.
+- Roteiro, cenas, texto na tela e trilha.
+- 1 rodada de ajuste por vídeo.
+- Entrega em 3 dias úteis.
+
+## O que não entra
+- Gravação, diária, edição de material gravado pelo cliente (os planos Edição e Gravação + diária foram descartados em 09/12/2026).
+- Tráfego (é outro produto; dá para oferecer junto, no WhatsApp).
+- Duração fixa: o tamanho de cada vídeo é combinado no WhatsApp. **Não prometa "de até 1 minuto".**
+
+## Preço e oferta
+- **Preço:** R$ 499 pelos 5 vídeos (cerca de R$ 100 por vídeo).
+- **Oferta ativa: R$ 299 para os 10 primeiros clientes** (R$ 59,80 por vídeo). **Vagas preenchidas: 0 de 10** (09/12/2026). Atualize este número a cada venda.
+- Quando as 10 vagas acabarem: o preço volta a R$ 499, esta ficha muda no mesmo dia e o anúncio da VSL oferta é **pausado**.
+- **Pagamento:** à vista ou em até 3x no cartão (com juros; nunca mostrar valor de parcela).
+
+## Prazo
+3 dias úteis depois de receber o material.
+
+## Promessas
+- **Pode:** "sem precisar gravar"; "pronto em 3 dias úteis"; "com a sua logo e as suas fotos"; mostrar os vídeos de exemplo.
+- **Não pode:** "vídeo feito por IA" no sentido de avatar ou cena inventada; duração fixa; resultado de venda por causa do vídeo; vagas que não existem.
+
+## Argumentos que funcionam
+- "Precisa postar vídeo para vender, mas não gosta de gravar?" (gancho da VSL)
+- "Caro. Demora." contra "Você manda. A gente monta."
+- "Tem *clínica*? Olha o que sai." (série por nicho: um anúncio por nicho)
+- A conta: menos de R$ 100 por vídeo; na oferta, R$ 59,80.
+
+## Onde está
+- Anúncios aprovados (8): `marca/motion/exemplos/videos-ia/` (VSL, VSL oferta, isso vira isso, série por nicho, conversa no WhatsApp, a conta do vídeo).
+- Texto do anúncio da oferta: `marca/motion/exemplos/videos-ia/00b-vsl-oferta-textos.md`.
+- Briefing original: `marca/motion/exemplos/videos-ia/01-briefing.md` (os planos Edição e Gravação de lá estão descartados).
+- CTA: "Chama no WhatsApp".
+
+## Nome (em decisão, 09/12/2026)
+Critérios: fácil de falar no WhatsApp e no anúncio; diz o benefício ou a categoria sem prometer "vídeo de IA"; cabe na capa; conversa com "Pixel" sem depender dela; não envelhece com o preço.
+
+Finalistas: **Pixel Motion** (arquitetura de marca), **Sem Gravar** (o benefício como nome), **Vitrine em Movimento** (para comércio). Outras opções levantadas: Vídeo Pronto, Movimenta, Rodando, Sem Câmera, Pixel em Movimento, Motion Kit, Quadro a Quadro, Logo em Movimento, Pixel Reels, Mexe. Disponibilidade de @ e domínio ainda não conferida.
+
+## Histórico de preço
+- 07/12/2026 · lançado a R$ 499.
+- dez/2026 · oferta de lançamento: R$ 299 para os 10 primeiros.

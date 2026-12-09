@@ -22,8 +22,19 @@ A Pixel Media é uma agência de tráfego e conteúdo. Este repositório guarda 
 
 Abriu esta pasta no Claude Code, o Claude já sabe a marca, o processo e onde cada coisa fica.
 
+## Produtos
+
+| Produto | Para quem | Ficha |
+|---|---|---|
+| **Tráfego pago** | Dono de negócio que quer saber quanto custa cada venda | [trafego-pago.md](comercial/produtos/trafego-pago.md) |
+| **Parceria de tráfego** | Produtoras e agências que vendem conteúdo e precisam de tráfego para os clientes delas | [parceria-trafego.md](comercial/produtos/parceria-trafego.md) |
+| **Vídeos em motion** | Negócio que precisa de vídeo e não quer gravar: 5 vídeos em 3 dias úteis | [videos-motion.md](comercial/produtos/videos-motion.md) |
+
+Preços, ofertas ativas e promessas permitidas ficam **só** no [catálogo](comercial/produtos/LEIA-ME.md). Nenhum outro arquivo repete preço.
+
 ## Sumário
 
+- [Produtos](#produtos)
 - [Começar em um computador novo](#começar-em-um-computador-novo)
 - [Como o repositório está organizado](#como-o-repositório-está-organizado)
 - [Fluxos de trabalho](#fluxos-de-trabalho)
@@ -79,6 +90,8 @@ Pixel Media/
 │   ├── guia-da-marca.md       a fonte da verdade: voz, cores, tipografia, regras (todo agente lê)
 │   ├── logo/ padroes/ elementos/ personagem/ whatsapp/
 │   └── motion/                kit de anúncios em motion (modelos, exemplos, guia, aprendizados)
+├── comercial/
+│   └── produtos/              o catálogo: o que vendemos, preços, ofertas ativas e promessas
 ├── clientes/                  uma pasta por cliente, criada a partir de clientes/_modelo/
 ├── producao/                  peças da própria Pixel: carrosséis, reels, anúncios, placar
 ├── propostas/                 decks e propostas comerciais

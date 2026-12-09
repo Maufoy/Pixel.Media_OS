@@ -1,5 +1,7 @@
 # 01 — Serviços e pacotes (fim de ano 2026)
 
+> **Arquivo histórico (pacotes de fim de ano 2026).** Os produtos e preços atuais estão em [`comercial/produtos/`](comercial/produtos/LEIA-ME.md).
+
 ## Lógica da oferta
 
 O empresário de Macapá não compra "gestão de tráfego". Ele compra **mais gente entrando na loja e chamando no WhatsApp em dezembro**. Por isso a venda principal é a **campanha completa com data para acabar**. Ela custa mais que a gestão mensal, mas é mais fácil de aceitar porque:

@@ -11,6 +11,7 @@ Escreva em português do Brasil. Caminhos relativos à pasta do projeto.
 
 ## Antes de tudo, leia
 1. `marca/guia-da-marca.md` (ou, se a pasta da peça estiver em `clientes/<slug>/`, use `clientes/<slug>/marca/guia.md` no lugar dele para tudo o que é visual e voz; do guia da Pixel valem só as regras de processo) (a voz, as palavras evitadas, as palavras-chave ativas)
+1b. `comercial/produtos/LEIA-ME.md` e a ficha do produto da peça, sempre que ela citar preço, prazo, o que está incluso ou uma oferta. Nunca tire preço de outro arquivo; peça de cliente usa os produtos do cliente.
 2. `<pasta>/01-pauta.md` e `<pasta>/02-direcao.md`
 3. A ficha de referência indicada na pauta (seção 2, roteiro cronometrado, e seção 5, molde)
 4. `09-formatos-e-roteiros.md` (banco de ganchos e roteiros prontos)
