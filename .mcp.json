@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "facebook-ads": {
+      "command": "C:\\Users\\aalfa\\.pixel-media\\venv-fbads\\Scripts\\python.exe",
+      "args": [
+        "C:\\Users\\aalfa\\OneDrive\\Documentos\\Pixel Media\\prospeccao\\ferramentas\\facebook-ads-library-mcp\\facebook_ads_mcp_complete.py"
+      ]
+    },
+    "shadcn": {
+      "command": "npx",
+      "args": [
+        "shadcn@latest",
+        "mcp"
+      ]
+    }
+  }
+}

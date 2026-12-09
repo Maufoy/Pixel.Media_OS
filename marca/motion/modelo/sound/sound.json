@@ -1,0 +1,160 @@
+{
+  "file": "film/assets/score.wav",
+  "seconds": 16.533,
+  "vibe": "driving",
+  "bpm": 180,
+  "key": "A minor",
+  "lufs": -13.8,
+  "truePeak": -2.7,
+  "lowShareUnder150Hz": 0.52,
+  "sfxOverBedDb": 5,
+  "sfx": [
+    {
+      "type": "pop",
+      "event": "moedas começam a cair",
+      "t": 0.3,
+      "peakAt": 0.317,
+      "gainDb": -3
+    },
+    {
+      "type": "pop",
+      "event": "pilha cresce",
+      "t": 0.6,
+      "peakAt": 0.617,
+      "gainDb": -6.5
+    },
+    {
+      "type": "pop",
+      "event": "últimas moedas",
+      "t": 0.9,
+      "peakAt": 0.917,
+      "gainDb": -7.2
+    },
+    {
+      "type": "whoosh",
+      "event": "saída da cena 1",
+      "t": 2.5,
+      "peakAt": 2.517,
+      "gainDb": -6.2
+    },
+    {
+      "type": "whoosh",
+      "event": "card do velocímetro entra",
+      "t": 2.667,
+      "peakAt": 2.683,
+      "gainDb": -6
+    },
+    {
+      "type": "tick",
+      "event": "moeda some no card",
+      "t": 3.2,
+      "peakAt": 3.217,
+      "gainDb": -1.3
+    },
+    {
+      "type": "tick",
+      "event": "moeda some no card",
+      "t": 3.6,
+      "peakAt": 3.617,
+      "gainDb": -0.8
+    },
+    {
+      "type": "tick",
+      "event": "ponteiro preso",
+      "t": 4,
+      "peakAt": 4.017,
+      "gainDb": 6
+    },
+    {
+      "type": "whoosh",
+      "event": "a luz apaga",
+      "t": 4.4,
+      "peakAt": 4.417,
+      "gainDb": -9
+    },
+    {
+      "type": "whoosh",
+      "event": "telas do quiz entram",
+      "t": 5.333,
+      "peakAt": 5.35,
+      "gainDb": -4.2
+    },
+    {
+      "type": "click",
+      "event": "toque em Posts no Instagram",
+      "t": 6,
+      "peakAt": 6.017,
+      "gainDb": -4.7
+    },
+    {
+      "type": "whoosh",
+      "event": "troca de tela",
+      "t": 6.333,
+      "peakAt": 6.35,
+      "gainDb": -4.4
+    },
+    {
+      "type": "click",
+      "event": "toque em R$ 600 a R$ 1.000",
+      "t": 7,
+      "peakAt": 7.017,
+      "gainDb": -4.6
+    },
+    {
+      "type": "whoosh",
+      "event": "troca de tela",
+      "t": 7.333,
+      "peakAt": 7.35,
+      "gainDb": -5.9
+    },
+    {
+      "type": "click",
+      "event": "toque em Eu mesmo",
+      "t": 8,
+      "peakAt": 8.017,
+      "gainDb": -6.2
+    },
+    {
+      "type": "hit",
+      "event": "a luz volta, ? / 10",
+      "t": 9.333,
+      "peakAt": 9.35,
+      "gainDb": -4.2
+    },
+    {
+      "type": "shimmer",
+      "event": "partículas",
+      "t": 10,
+      "peakAt": 10.017,
+      "gainDb": -1.6
+    },
+    {
+      "type": "pop",
+      "event": "card do vazamento",
+      "t": 10.667,
+      "peakAt": 10.683,
+      "gainDb": -1.1
+    },
+    {
+      "type": "pop",
+      "event": "botão chega",
+      "t": 14.333,
+      "peakAt": 14.35,
+      "gainDb": -5.6
+    },
+    {
+      "type": "click",
+      "event": "cursor clica",
+      "t": 15,
+      "peakAt": 15.017,
+      "gainDb": -6.8
+    },
+    {
+      "type": "shimmer",
+      "event": "sweep no botão",
+      "t": 15.167,
+      "peakAt": 15.183,
+      "gainDb": -9.2
+    }
+  ]
+}

@@ -1,0 +1,1786 @@
+<title>Central Pixel Media</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap">
+<style>
+/* Layout: painel de operação da agência — cabeçalho com a marca, abas (barra inferior no celular), uma visão por vez. */
+:root {
+  --bg: #F8F7F6;        /* Papel */
+  --surface: #FFFFFF;
+  --sunken: #EFEDEA;
+  --ink: #0A0909;       /* Tinta */
+  --muted: #6B6762;
+  --line: #E2DFDA;
+  --gold: #C4962A;      /* Ouro: o pixel */
+  --gold-text: #8A6618; /* ouro-profundo para texto sobre papel */
+  --gold-soft: #F4EBD5;
+  --danger: #A8261C;
+  --danger-soft: #F8E2DF;
+  --ok: #2E6F45;
+  --ok-soft: #E1EFE5;
+  --shadow: 0 1px 2px rgba(10,9,9,.06), 0 8px 24px rgba(10,9,9,.06);
+  --f-sans: "DM Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --f-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --f-mono: "DM Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --r: 10px;
+  --hero-gold: #C4962A; /* ouro sobre o bloco escuro da meta */
+  --side-w: 224px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0A0909; --surface: #151312; --sunken: #1F1C1A; --ink: #F8F7F6; --muted: #A39E97; --line: #2B2724;
+    --gold: #C4962A; --gold-text: #DDB55E; --gold-soft: #2A2214; --danger: #F2958B; --danger-soft: #3A1B17;
+    --ok: #86CDA0; --ok-soft: #16281D; --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.3);
+    --hero-gold: #8A6618; /* no escuro o bloco da meta fica claro */
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0A0909; --surface: #151312; --sunken: #1F1C1A; --ink: #F8F7F6; --muted: #A39E97; --line: #2B2724;
+  --gold: #C4962A; --gold-text: #DDB55E; --gold-soft: #2A2214; --danger: #F2958B; --danger-soft: #3A1B17;
+  --ok: #86CDA0; --ok-soft: #16281D; --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.3);
+  --hero-gold: #8A6618;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-sans); font-size: 15px; line-height: 1.45; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); }
+.wrap { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.num { font-variant-numeric: tabular-nums; }
+.mono { font-family: var(--f-mono); }
+.muted { color: var(--muted); }
+em.s { font-family: var(--f-serif); font-style: italic; font-weight: 400; }
+::selection { background: var(--gold-soft); color: var(--ink); }
+html { scrollbar-color: var(--line) transparent; }
+
+/* Cabeçalho */
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); }
+.top-in { display: flex; align-items: center; gap: 20px; padding-block: 12px; }
+.logo { font-weight: 800; font-size: 20px; letter-spacing: -0.02em; color: var(--ink); text-decoration: none; display: inline-flex; align-items: baseline; white-space: nowrap; }
+.px { display: inline-block; width: .32em; height: .32em; background: var(--gold); border-radius: 18%; margin-left: .08em; }
+.day { font-family: var(--f-mono); font-size: 12px; color: var(--gold-text); background: var(--gold-soft); padding: 3px 8px; border-radius: 4px; white-space: nowrap; }
+.tabs { margin-left: auto; display: flex; gap: 2px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.tabs a, .bnav a { text-decoration: none; color: var(--muted); font-weight: 500; }
+.tabs a { padding: 7px 12px; border-radius: 6px; font-size: 14px; }
+.tabs a:hover { color: var(--ink); background: var(--sunken); }
+.tabs a[aria-current="page"] { color: var(--ink); background: var(--surface); box-shadow: inset 0 -2px 0 var(--gold); }
+.bnav { display: none; }
+
+/* Menu lateral (computador): 4 grupos na ordem do trabalho, com o que está pendente em cada item */
+.side { display: none; }
+.side .logo { font-size: 21px; padding: 4px 10px 0; }
+.side .day { align-self: flex-start; margin: 10px 10px 0; }
+.sgroup { display: grid; gap: 2px; margin-top: 22px; }
+.sg-h { font-size: 12px; font-weight: 700; color: var(--muted); padding: 0 10px 6px; }
+.side a.si { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; color: var(--ink); text-decoration: none; font-size: 15px; font-weight: 500; }
+.side a.si i { width: 7px; height: 7px; border-radius: 18%; border: 1.5px solid var(--line); flex: none; }
+.side a.si:hover { background: var(--sunken); }
+.side a.si[aria-current="page"] { background: var(--surface); box-shadow: 0 0 0 1px var(--line); font-weight: 700; }
+.side a.si[aria-current="page"] i { background: var(--gold); border-color: var(--gold); }
+.side a.si span { flex: 1; min-width: 0; }
+.bdg { font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; min-width: 22px; text-align: center; padding: 1px 7px; border-radius: 999px; background: var(--gold-soft); color: var(--gold-text); }
+.bdg.red { background: var(--danger-soft); color: var(--danger); }
+.bdg:empty { display: none; }
+.side .sfoot { margin-top: auto; padding-top: 18px; }
+
+main { padding-block: 24px 64px; }
+.view[hidden] { display: none !important; }
+.vhead { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+.vhead h1 { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; }
+.vhead p { margin: 4px 0 0; color: var(--muted); max-width: 62ch; }
+/* "Como funciona": as regras de cada aba ficam a um clique, sem empurrar o trabalho para baixo */
+details.how { margin-top: 4px; }
+details.how summary { cursor: pointer; color: var(--muted); font-size: 14px; display: inline-flex; align-items: center; gap: 6px; list-style: none; }
+details.how summary::-webkit-details-marker { display: none; }
+details.how summary::before { content: "+"; font-weight: 700; width: 16px; height: 16px; display: inline-grid; place-items: center; border: 1px solid var(--line); border-radius: 4px; font-size: 12px; line-height: 1; }
+details.how[open] summary::before { content: "–"; }
+details.how summary:hover { color: var(--ink); }
+details.how p { margin: 8px 0 0; padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); color: var(--ink); max-width: 72ch; font-size: 14px; }
+
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 18px; min-width: 0; }
+.panel h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; margin-bottom: 12px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.stack { display: grid; gap: 16px; }
+
+/* Botões e campos */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); text-decoration: none; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: 500; font-size: 14px; white-space: nowrap; }
+.btn:hover { border-color: var(--muted); }
+.btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.btn.primary:hover { opacity: .9; }
+.btn.gold { background: var(--gold); color: #0A0909; border-color: var(--gold); font-weight: 700; }
+.btn.sm { padding: 5px 10px; font-size: 13px; border-radius: 6px; }
+.btn.ghost { background: transparent; border-color: transparent; color: var(--muted); }
+.btn.ghost:hover { color: var(--ink); background: var(--sunken); }
+.btn.danger { color: var(--danger); }
+.btn.ghost.danger { color: var(--muted); }
+.btn.ghost.danger:hover, .btn.ghost.danger:focus-visible { color: var(--danger); background: var(--danger-soft); }
+.btn.ghost.danger.armed { color: var(--surface); background: var(--danger); }
+.fsep { width: 1px; align-self: stretch; background: var(--line); margin-inline: 6px; }
+.btn.armed { background: var(--danger); color: var(--surface); border-color: var(--danger); }
+.btn:disabled { opacity: .5; cursor: default; }
+label.f { display: grid; gap: 4px; font-size: 12px; font-weight: 500; color: var(--muted); min-width: 0; }
+.in { width: 100%; border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 8px 10px; font-size: 14px; color: var(--ink); min-width: 0; }
+.in:focus { border-color: var(--gold); outline: none; box-shadow: 0 0 0 3px var(--gold-soft); }
+textarea.in { resize: vertical; min-height: 70px; }
+.chip { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: var(--sunken); color: var(--muted); white-space: nowrap; }
+.chip.gold { background: var(--gold-soft); color: var(--gold-text); }
+.chip.red { background: var(--danger-soft); color: var(--danger); font-weight: 700; }
+.chip.ok { background: var(--ok-soft); color: var(--ok); }
+.filters { display: flex; flex-wrap: wrap; gap: 6px; }
+.filters button { border: 1px solid var(--line); background: transparent; border-radius: 999px; padding: 5px 12px; font-size: 13px; cursor: pointer; color: var(--muted); }
+.filters button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.empty { border: 1px dashed var(--line); border-radius: var(--r); padding: 22px; color: var(--muted); text-align: left; }
+.empty strong { color: var(--ink); display: block; margin-bottom: 4px; }
+
+/* Painel: meta */
+.hero { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 24px; align-items: end; padding: 24px; background: var(--ink); color: var(--bg); border-radius: 14px; margin-bottom: 16px; }
+.hero .eyebrow { font-family: var(--f-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--hero-gold); }
+.hero .big { font-size: clamp(36px, 6vw, 60px); font-weight: 800; letter-spacing: -0.03em; line-height: 1; margin-top: 8px; }
+.hero .of { font-family: var(--f-serif); font-style: italic; font-weight: 400; font-size: .45em; letter-spacing: 0; opacity: .8; }
+.hero-meta { margin-top: 12px; font-size: 14px; opacity: .8; }
+.pxbar { display: grid; grid-template-columns: repeat(20, 1fr); gap: 4px; }
+.pxbar i { aspect-ratio: 1; max-width: 100%; border-radius: 18%; background: color-mix(in srgb, var(--bg) 14%, transparent); }
+.pxbar i.on { background: var(--gold); }
+.pxlegend { display: flex; justify-content: space-between; font-family: var(--f-mono); font-size: 11px; opacity: .6; margin-top: 6px; }
+
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
+.stat .k { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; }
+.stat .v { font-size: 30px; font-weight: 800; letter-spacing: -0.02em; margin-top: 4px; line-height: 1.1; }
+.stat .v small { font-size: 15px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+.stat .sub { font-size: 13px; color: var(--muted); margin-top: 6px; }
+.stat.alert { border-color: var(--danger); }
+.stat.alert .v { color: var(--danger); }
+.slots { display: flex; gap: 5px; margin-top: 10px; flex-wrap: wrap; }
+.slots i { width: 18px; height: 18px; border-radius: 18%; border: 1.5px solid var(--gold); }
+.slots i.used { background: var(--gold); }
+.minibar { height: 6px; border-radius: 3px; background: var(--sunken); margin-top: 10px; overflow: hidden; }
+.minibar b { display: block; height: 100%; background: var(--gold); border-radius: 3px; }
+
+.painel-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.painel-grid .prazos { grid-template-columns: 1fr 1fr; }
+.todo { display: grid; gap: 8px; }
+.tgroup + .tgroup { margin-top: 18px; }
+.tg-h { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; font-size: 14px; }
+.tg-h b { font-weight: 700; }
+.tg-h span { font-size: 12px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+.tg-h.red span { color: var(--danger); }
+.tg-h a { margin-left: auto; font-size: 13px; color: var(--muted); text-decoration: none; }
+.tg-h a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+details.mais summary { cursor: pointer; font-size: 13px; color: var(--muted); padding: 6px 2px; list-style: none; }
+details.mais summary::-webkit-details-marker { display: none; }
+details.mais summary:hover { color: var(--ink); }
+details.mais[open] summary { display: none; }
+details.mais .todo { margin-top: 0; }
+.todo-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; min-width: 0; }
+.todo-item .t { flex: 1; min-width: 0; }
+.todo-item .t b { font-weight: 600; }
+.todo-item .t span { display: block; font-size: 12px; color: var(--muted); }
+.tag { font-family: var(--f-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .05em; padding: 2px 6px; border-radius: 4px; background: var(--sunken); color: var(--muted); flex: none; }
+.tag.red { background: var(--danger-soft); color: var(--danger); }
+.tag.gold { background: var(--gold-soft); color: var(--gold-text); }
+
+.funil { display: grid; gap: 12px; }
+.frow { display: grid; grid-template-columns: 110px minmax(0, 1fr) 76px; gap: 10px; align-items: center; font-size: 14px; }
+.ftrack { position: relative; height: 22px; background: var(--sunken); border-radius: 5px; overflow: hidden; }
+.ftrack .plan { position: absolute; inset: 0 auto 0 0; border-right: 2px dashed var(--muted); opacity: .6; }
+.ftrack .real { position: absolute; inset: 0 auto 0 0; background: var(--gold); border-radius: 5px; }
+.frow .n { text-align: right; font-variant-numeric: tabular-nums; }
+.frow .n b { font-weight: 700; }
+.fnote { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+.prazos { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+.prazo { border-left: 3px solid var(--gold); padding: 6px 0 6px 12px; }
+.prazo.past { border-color: var(--line); opacity: .55; }
+.prazo .d { font-family: var(--f-mono); font-size: 12px; color: var(--gold-text); }
+.prazo.past .d { color: var(--muted); }
+.prazo .t { font-size: 14px; font-weight: 500; margin-top: 2px; }
+
+/* Listas */
+.rows { display: grid; gap: 8px; }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 12px 14px; }
+.row .main { min-width: 0; }
+.row .title { font-weight: 700; overflow-wrap: anywhere; }
+.row .meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; align-items: center; font-size: 13px; color: var(--muted); }
+.row .acts { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; align-items: center; }
+.row.done .title { text-decoration: line-through; color: var(--muted); font-weight: 500; }
+.check { width: 20px; height: 20px; accent-color: var(--gold); flex: none; cursor: pointer; }
+.task { display: flex; align-items: center; gap: 12px; }
+.group-h { font-family: var(--f-mono); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 18px 0 8px; }
+.group-h.red { color: var(--danger); }
+.addbar { display: grid; gap: 10px; align-items: end; margin-bottom: 16px; }
+.addbar.tasks { grid-template-columns: minmax(0, 1fr) 160px auto; }
+.addbar.quente { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) 160px 220px 170px auto; }
+/* contadores: uma faixa só, dividida por linhas finas, em vez de 6 caixas do mesmo peso */
+.counters { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1px; margin-bottom: 20px; background: var(--line); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+.counter { padding: 10px 16px; background: var(--surface); min-width: 0; }
+.counter .k { font-size: 12px; color: var(--muted); }
+.counter .v { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.counter .v small { font-size: 13px; color: var(--muted); font-weight: 500; }
+details.help { background: var(--gold-soft); border-radius: var(--r); padding: 10px 14px; margin-bottom: 16px; font-size: 14px; }
+details.help summary { cursor: pointer; font-weight: 600; color: var(--gold-text); }
+details.help ol { margin: 10px 0 4px; padding-left: 20px; display: grid; gap: 4px; }
+select.in.sm { padding: 5px 8px; font-size: 13px; width: auto; }
+
+/* Leads: quadro */
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+.toolbar .in { width: 220px; }
+.board-scroll { overflow-x: auto; padding-bottom: 8px; margin-inline: -4px; }
+.board { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(230px, 1fr); gap: 12px; padding-inline: 4px; min-width: min-content; }
+.col { background: var(--sunken); border-radius: var(--r); padding: 10px; display: flex; flex-direction: column; gap: 8px; min-height: 160px; }
+.col-h { display: flex; justify-content: space-between; align-items: baseline; padding: 2px 4px 6px; }
+.col-h b { font-size: 13px; }
+.col-h span { font-family: var(--f-mono); font-size: 12px; color: var(--muted); }
+.col.won { background: var(--gold-soft); }
+.card { text-align: left; width: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; cursor: pointer; display: grid; gap: 6px; }
+.card:hover { border-color: var(--gold); }
+.card .nm { font-weight: 700; overflow-wrap: anywhere; }
+.card .ln { font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; }
+.card.lost { opacity: .6; }
+.col-empty { font-size: 12px; color: var(--muted); padding: 6px 4px; }
+
+/* Leads do quiz: funil */
+.qcard[draggable="true"] { cursor: grab; }
+.qcard.arrastando { opacity: .45; }
+.col.alvo { outline: 2px dashed var(--gold); outline-offset: -2px; }
+.qcard .abre { all: unset; cursor: pointer; font-weight: 700; overflow-wrap: anywhere; }
+.qcard .abre:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 4px; }
+.qcard .mv { display: flex; gap: 4px; justify-content: flex-end; }
+.qcard .mv button { border: 1px solid var(--line); background: var(--surface); border-radius: 6px; width: 32px; height: 30px; cursor: pointer; font-size: 15px; line-height: 1; color: var(--muted); }
+.qcard .mv button:hover { color: var(--ink); border-color: var(--muted); }
+.qcard .mv button:disabled { opacity: .35; cursor: default; }
+.nota { font-family: var(--f-mono); font-size: 12px; padding: 2px 7px; border-radius: 4px; font-weight: 500; }
+.nota.f0 { background: var(--sunken); color: var(--muted); }
+.nota.f1 { background: var(--gold-soft); color: var(--gold-text); }
+.nota.f2 { background: var(--gold); color: #0A0909; }
+.qfoco { color: var(--ink) !important; font-size: 12.5px; }
+.contato { display: flex; flex-wrap: wrap; gap: 8px; }
+.contato a { text-decoration: none; color: var(--ink); }
+.contato a.gold { color: #0A0909; }
+.resp { display: grid; margin: 0; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); }
+.resp div { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 10px; padding: 9px 12px; border-top: 1px solid var(--line); font-size: 14px; }
+.resp div:first-child { border-top: 0; }
+.resp dt { color: var(--muted); margin: 0; }
+.resp dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.seg.seis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 480px) { .seg.seis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Clientes */
+.clients { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+.client h3 { font-size: 18px; font-weight: 800; overflow-wrap: anywhere; }
+.client .sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.steps { display: grid; gap: 6px; margin-top: 12px; }
+.steps label { display: flex; gap: 10px; align-items: center; font-size: 14px; cursor: pointer; }
+.steps label.ok span { color: var(--muted); text-decoration: line-through; }
+.client .line { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin-top: 12px; }
+
+/* Prospecção: cartões das lojas */
+.lojas { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); gap: 16px; }
+.loja { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.lj-h { display: flex; justify-content: space-between; align-items: start; gap: 10px; }
+.loja h3 { font-size: 17px; font-weight: 800; overflow-wrap: anywhere; }
+.loja .sub { font-size: 13px; color: var(--muted); margin-top: 2px; overflow-wrap: anywhere; }
+.loja .sub.red { color: var(--danger); font-weight: 700; }
+.lj-tf { display: grid; gap: 10px; }
+.lj-tf b { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+.lj-tf .chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.loja .chip { white-space: normal; }
+.lj-h .chip { white-space: nowrap; flex: none; }
+.loja .resp div { grid-template-columns: 116px minmax(0, 1fr); padding: 7px 10px; font-size: 13px; }
+.loja .pq-msg { margin-top: 0; }
+.loja .acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+
+/* Ajustes */
+.form-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+
+/* Gaveta de edição */
+.overlay { position: fixed; inset: 0; z-index: 40; background: rgba(10,9,9,.45); display: flex; justify-content: flex-end; }
+.overlay[hidden] { display: none; }
+.sheet { background: var(--bg); width: min(560px, 100%); height: 100%; overflow-y: auto; padding: calc(18px + env(safe-area-inset-top, 0px)) max(20px, env(safe-area-inset-right, 0px)) calc(18px + env(safe-area-inset-bottom, 0px)) 20px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 16px; }
+.sheet-h { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.sheet-h h2 { font-size: 22px; font-weight: 800; }
+.sheet .form-grid { grid-template-columns: 1fr 1fr; }
+.sheet .full { grid-column: 1 / -1; }
+.seg { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+.seg label { position: relative; }
+.seg input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.seg span { display: block; text-align: center; padding: 8px 4px; font-size: 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); line-height: 1.2; }
+.seg input:checked + span { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 700; }
+.seg input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 2px; }
+/* rodapé da gaveta preso embaixo: Salvar sempre à vista, mesmo em gavetas longas */
+.sheet-f { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; margin-top: auto; padding-block: 12px calc(4px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); position: sticky; bottom: calc(-18px - env(safe-area-inset-bottom, 0px)); background: var(--bg); z-index: 1; }
+.inline { display: flex; gap: 6px; }
+
+.banner { background: var(--gold-soft); color: var(--gold-text); font-size: 14px; padding-block: 10px; }
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(24px + env(safe-area-inset-bottom, 0px)); z-index: 50; background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 8px; font-size: 14px; box-shadow: var(--shadow); max-width: calc(100% - 32px); }
+
+/* Prospecção: fila do dia, lista e placar */
+.pq-acao { font-family: var(--f-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .05em; padding: 2px 7px; border-radius: 4px; background: var(--sunken); color: var(--muted); white-space: nowrap; }
+.pq-acao.responder { background: var(--gold); color: #0A0909; }
+.pq-acao.fu { background: var(--gold-soft); color: var(--gold-text); }
+.pq-nota { margin-top: 6px; font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.pq-msg { margin-top: 8px; font-size: 14px; min-width: 0; }
+.pq-msg summary { cursor: pointer; color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+.pq-msg p, .pq-txt { white-space: pre-wrap; margin: 6px 0 0; background: var(--sunken); border-radius: 8px; padding: 10px 12px; overflow-wrap: anywhere; font-size: 14px; }
+.pq-hist { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+.placar { display: grid; gap: 16px; }
+.tbwrap { overflow-x: auto; }
+.tb { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+.tb th, .tb td { padding: 7px 10px; border-top: 1px solid var(--line); text-align: right; white-space: nowrap; }
+.tb th:first-child, .tb td:first-child { text-align: left; white-space: normal; min-width: 140px; }
+.tb thead th { font-size: 12px; color: var(--muted); font-weight: 700; border-top: 0; }
+
+/* Calendário editorial: semana em 7 colunas, mix do mês e fila de produção */
+.cal-top { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px; margin-top: 24px; align-items: start; }
+.cal-nav { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+.cal-nav .wk { font-size: 18px; font-weight: 800; letter-spacing: -0.01em; margin-right: auto; }
+.cal-nav .wk small { font-size: 13px; font-weight: 500; color: var(--muted); letter-spacing: 0; margin-left: 6px; }
+.week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+.dayc { background: var(--sunken); border-radius: var(--r); padding: 8px; display: flex; flex-direction: column; gap: 8px; min-height: 150px; min-width: 0; }
+.dayc.hoje { box-shadow: inset 0 0 0 2px var(--gold); }
+.dayc.alvo { outline: 2px dashed var(--gold); outline-offset: -2px; }
+.dayc-h { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; padding: 2px 4px 2px; }
+.dayc-h b { font-size: 13px; }
+.dayc-h span { font-family: var(--f-mono); font-size: 11px; color: var(--muted); white-space: nowrap; }
+.dayc-h span.cheio { color: var(--gold-text); }
+.dayc .col-empty { padding: 2px 4px; }
+.post { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px 9px; display: grid; gap: 6px; min-width: 0; }
+.post[draggable="true"] { cursor: grab; }
+.post.arrastando { opacity: .45; }
+.post:hover { border-color: var(--gold); }
+.post.vaga { border-style: dashed; background: transparent; }
+.post.feito { opacity: .62; }
+.post .hr { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-family: var(--f-mono); font-size: 11px; color: var(--muted); min-width: 0; }
+.post .hr { flex-wrap: wrap; row-gap: 4px; }
+.post .hr .fmt { text-transform: none; letter-spacing: 0; white-space: normal; max-width: 100%; }
+.post .abre { all: unset; cursor: pointer; font-weight: 700; font-size: 13.5px; line-height: 1.3; overflow-wrap: anywhere; }
+.post .abre:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 4px; }
+.post.vaga .abre { color: var(--muted); font-weight: 600; }
+.post .ln { font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px; align-items: center; min-width: 0; overflow-wrap: anywhere; }
+.post .ped { font-size: 12px; color: var(--ink); overflow-wrap: anywhere; }
+.post .ped i { font-style: normal; color: var(--muted); }
+.rot { font-family: var(--f-mono); font-size: 11px; color: var(--muted); overflow-wrap: anywhere; user-select: all; }
+a.rot { color: var(--gold-text); user-select: auto; }
+/* roteiro para ler dentro da Central (texto vem do campo roteiroTexto) */
+.rot-ler { all: unset; cursor: pointer; font-family: var(--f-mono); font-size: 11px; color: var(--gold-text); text-decoration: underline; text-underline-offset: 3px; justify-self: start; }
+.rot-ler:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 4px; }
+details.rtxt-box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 10px 14px; color: var(--ink); }
+details.rtxt-box summary { cursor: pointer; font-weight: 700; font-size: 14px; color: var(--ink); }
+.rtxt { font-size: 14.5px; line-height: 1.55; margin-top: 8px; overflow-wrap: anywhere; max-height: 62vh; overflow-y: auto; padding-right: 4px; }
+.rtxt h4 { font-size: 17px; font-weight: 800; margin: 14px 0 6px; } .rtxt h5 { font-size: 14px; font-weight: 700; margin: 12px 0 4px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.rtxt p { margin: 6px 0; } .rtxt ul, .rtxt ol { margin: 6px 0; padding-left: 20px; } .rtxt li { margin: 3px 0; }
+.rtxt blockquote { margin: 8px 0; padding: 8px 12px; border-left: 3px solid var(--gold); background: var(--sunken); border-radius: 0 6px 6px 0; }
+.rtxt code { font-family: var(--f-mono); font-size: 12.5px; background: var(--sunken); padding: 1px 5px; border-radius: 4px; }
+.rtxt hr { border: 0; border-top: 1px solid var(--line); margin: 12px 0; } .rtxt .tl { font-size: 13px; padding: 4px 0; border-bottom: 1px solid var(--line); }
+.fmt { font-family: var(--f-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .05em; padding: 2px 7px; border-radius: 4px; white-space: nowrap; background: var(--sunken); color: var(--muted); }
+.fmt.reel { background: var(--ink); color: var(--bg); }
+.fmt.motion { background: var(--gold); color: #0A0909; }
+.fmt.carrossel { background: var(--gold-soft); color: var(--gold-text); }
+.fmt.stories { background: transparent; border: 1px solid var(--line); }
+select.st { width: 100%; padding: 4px 6px; font-size: 12px; border-radius: 6px; }
+select.st.s-arte, select.st.s-agendado { background: var(--gold-soft); color: var(--gold-text); border-color: transparent; }
+select.st.s-postado { background: var(--ok-soft); color: var(--ok); border-color: transparent; }
+.mixmeta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.fila-c { display: grid; gap: 6px; }
+.fila-c .todo-item { padding: 8px 10px; }
+.seg.st6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.seg.st3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tb td.l { text-align: left; white-space: normal; }
+.tb tr.wk-h td { background: var(--sunken); font-family: var(--f-mono); font-size: 12px; color: var(--muted); text-align: left; }
+@media (max-width: 1020px) {
+  .week { grid-template-columns: 1fr; }
+  .dayc { min-height: 0; }
+  .cal-top { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) { .seg.st6 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+@media (max-width: 1120px) {
+  .day { display: none; }
+  .tabs a { padding: 7px 9px; }
+}
+@media (max-width: 960px) {
+  .tabs a { padding: 7px 6px; font-size: 13px; white-space: nowrap; }
+}
+@media (max-width: 960px) {
+  .addbar.quente { grid-template-columns: 1fr 1fr; }
+  .addbar.quente .btn { grid-column: 1 / -1; }
+  .counters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .tabs { display: none; }
+  .bnav { display: grid; grid-template-columns: repeat(9, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; background: var(--surface); border-top: 1px solid var(--line); padding: 6px max(6px, env(safe-area-inset-right, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)) max(6px, env(safe-area-inset-left, 0px)); }
+  .bnav a { display: grid; justify-items: center; gap: 3px; font-size: 11px; padding: 4px 0; border-radius: 6px; }
+  .bnav a i { width: 8px; height: 8px; border-radius: 18%; border: 1.5px solid currentColor; }
+  .bnav a[aria-current="page"] { color: var(--ink); }
+  .bnav a[aria-current="page"] i { background: var(--gold); border-color: var(--gold); }
+  main { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+  .grid2 { grid-template-columns: 1fr; }
+  .addbar.tasks { grid-template-columns: 1fr 1fr; }
+  .addbar.tasks .in:first-child { grid-column: 1 / -1; }
+  .row { grid-template-columns: 1fr; }
+  .row .acts { justify-content: flex-start; }
+  .sheet .form-grid { grid-template-columns: 1fr; }
+  .toolbar .in { width: 100%; }
+  .toast { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+  .todo-item { flex-wrap: wrap; }
+  .todo-item .t { flex-basis: calc(100% - 40px); }
+}
+@media (max-width: 480px) {
+  .counters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stats { gap: 10px; }
+  .stat .v { font-size: 24px; }
+  .hero { padding: 18px; }
+  .pxbar { gap: 3px; }
+  .frow { grid-template-columns: 84px minmax(0, 1fr) 64px; font-size: 13px; }
+  .day { display: none; }
+  .seg { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 960px) { .painel-grid { grid-template-columns: 1fr; } }
+/* Computador: menu lateral fixo e o conteúdo ocupando a largura do monitor */
+@media (min-width: 1200px) {
+  body { padding-left: var(--side-w); }
+  .top { display: none; }
+  .side { display: flex; flex-direction: column; position: fixed; z-index: 20; top: 0; bottom: 0; left: 0; width: var(--side-w); overflow-y: auto; padding: 22px 12px 18px; background: var(--bg); border-right: 1px solid var(--line); }
+  main.wrap, .banner .wrap { max-width: 1600px; padding-left: 36px; padding-right: 36px; }
+  main { padding-top: 32px; }
+  .board { grid-auto-columns: minmax(214px, 1fr); }
+  /* listas e formulários numa largura de leitura; quadros, calendário e painel usam a tela toda */
+  #v-tarefas, #v-prosp, #v-quente, #v-clientes, #v-ajustes { max-width: 1240px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .side a.si, .btn { transition: background-color .15s, border-color .15s, color .15s; }
+  .pxbar i.on { transition: background .4s; }
+  .minibar b, .ftrack .real { transition: width .5s ease; }
+}
+</style>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="#painel" aria-label="Pixel Media, ir para o painel">Pixel Media<span class="px" aria-hidden="true"></span></a>
+    <span class="day" data-day>Agência do Zero</span>
+    <nav class="tabs" aria-label="Seções">
+      <a href="#painel" data-v="painel">Painel</a>
+      <a href="#tarefas" data-v="tarefas">Tarefas</a>
+      <a href="#prosp" data-v="prosp">Prospecção</a>
+      <a href="#quente" data-v="quente">Lista quente</a>
+      <a href="#quiz" data-v="quiz">Leads do quiz</a>
+      <a href="#leads" data-v="leads">Leads</a>
+      <a href="#clientes" data-v="clientes">Clientes</a>
+      <a href="#calendario" data-v="calendario">Calendário</a>
+      <a href="#ajustes" data-v="ajustes">Ajustes</a>
+    </nav>
+  </div>
+</header>
+<nav class="side" aria-label="Seções">
+  <a class="logo" href="#painel" aria-label="Pixel Media, ir para o painel">Pixel Media<span class="px" aria-hidden="true"></span></a>
+  <span class="day" data-day>Agência do Zero</span>
+  <div class="sgroup"><span class="sg-h">Hoje</span>
+    <a class="si" href="#painel" data-v="painel"><i></i><span>Painel</span></a>
+    <a class="si" href="#tarefas" data-v="tarefas"><i></i><span>Tarefas</span><b class="bdg" data-b="tarefas"></b></a>
+  </div>
+  <div class="sgroup"><span class="sg-h">Vender</span>
+    <a class="si" href="#prosp" data-v="prosp"><i></i><span>Prospecção</span><b class="bdg" data-b="prosp"></b></a>
+    <a class="si" href="#quente" data-v="quente"><i></i><span>Lista quente</span><b class="bdg" data-b="quente"></b></a>
+    <a class="si" href="#quiz" data-v="quiz"><i></i><span>Leads do quiz</span><b class="bdg" data-b="quiz"></b></a>
+    <a class="si" href="#leads" data-v="leads"><i></i><span>Leads</span><b class="bdg" data-b="leads"></b></a>
+  </div>
+  <div class="sgroup"><span class="sg-h">Entregar</span>
+    <a class="si" href="#clientes" data-v="clientes"><i></i><span>Clientes</span><b class="bdg" data-b="clientes"></b></a>
+    <a class="si" href="#calendario" data-v="calendario"><i></i><span>Calendário</span><b class="bdg" data-b="calendario"></b></a>
+  </div>
+  <div class="sgroup sfoot">
+    <a class="si" href="#ajustes" data-v="ajustes"><i></i><span>Ajustes</span></a>
+  </div>
+</nav>
+<div class="banner" id="banner" hidden><div class="wrap" id="bannerText"></div></div>
+
+<main class="wrap">
+  <!-- PAINEL -->
+  <section class="view" id="v-painel" aria-labelledby="h-painel">
+    <h1 class="sr" id="h-painel" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Painel</h1>
+    <div class="hero">
+      <div>
+        <div class="eyebrow" id="heroEyebrow">Meta da Temporada 1</div>
+        <div class="big num"><span id="heroFat">R$ 0</span> <span class="of">de <span id="heroMeta">R$ 10.000</span></span></div>
+        <div class="hero-meta" id="heroSub">Carregando…</div>
+      </div>
+      <div>
+        <div class="pxbar" id="pxbar" aria-hidden="true"></div>
+        <div class="pxlegend"><span>R$ 0</span><span id="pxMid"></span><span id="pxEnd"></span></div>
+      </div>
+    </div>
+    <div class="stats" id="stats"></div>
+    <div class="painel-grid">
+      <section class="panel"><h2>Para hoje</h2><div id="hoje"></div></section>
+      <div class="stack">
+        <section class="panel"><h2>Funil · real contra planejado</h2><div class="funil" id="funil"></div></section>
+        <section class="panel"><h2>Prazos da temporada</h2><div class="prazos" id="prazos"></div></section>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROSPECÇÃO -->
+  <section class="view" id="v-prosp" hidden>
+    <div class="vhead"><div><h1>Prospecção</h1><details class="how"><summary>Como funciona</summary><p>As lojas que o módulo achou no Google Maps e pesquisou: Macapá e Santana primeiro, e as de fora do Amapá como base. Cada cartão mostra o que a loja tem e o que falta (site, Instagram, pixel, anúncio na Meta e no Google) e a oferta que encaixa. Leia, escreva a sua mensagem no direct do seu perfil e clique em "Mandei mensagem". Os retornos do dia aparecem na outra aba, e o próximo contato se ajusta sozinho quando o status muda. Novas lojas entram quando você pedir ao Claude.</p></details></div></div>
+    <div class="counters" id="pCounters"></div>
+    <div class="toolbar"><div class="filters" id="pModo"></div></div>
+    <div id="pFila"></div>
+    <div id="pTodos" hidden>
+      <div class="toolbar">
+        <div class="filters" id="pFiltros"></div>
+        <input class="in" id="pBusca" type="search" placeholder="Buscar loja, cidade ou nicho" aria-label="Buscar lojas da prospecção">
+      </div>
+      <div class="lojas" id="pLista"></div>
+    </div>
+    <div class="placar" id="pPlacar" hidden></div>
+  </section>
+
+  <!-- TAREFAS -->
+  <section class="view" id="v-tarefas" hidden>
+    <div class="vhead"><div><h1>Tarefas</h1><details class="how"><summary>Como funciona</summary><p>O que precisa sair do papel, dia a dia. A semana atual veio do calendário de fim de ano. As atrasadas e as de hoje também aparecem no Painel.</p></details></div></div>
+    <form class="addbar tasks" id="formTarefa" autocomplete="off">
+      <input class="in" id="tTexto" placeholder="Nova tarefa, por exemplo: mandar proposta para a Ótica Visão" aria-label="Nova tarefa" required>
+      <input class="in" id="tData" type="date" aria-label="Data">
+      <button class="btn primary" type="submit">Adicionar</button>
+    </form>
+    <div id="tarefasList"></div>
+  </section>
+
+  <!-- CALENDÁRIO -->
+  <section class="view" id="v-calendario" hidden>
+    <div class="vhead">
+      <div><h1>Calendário</h1><details class="how"><summary>Como funciona</summary><p>O que vai ao ar no Instagram, dia a dia. São 10 posts por semana: Reel às 19h (seg, ter, qui, sex), carrossel ao meio-dia (ter e qui) e às 11h no sábado, e estático ao meio-dia (seg, qua, sex). A quarta à noite fica de reserva para o fato do dia. Mude o status no próprio cartão. Para mudar a data, arraste o cartão para outro dia ou abra o post. O pedido, o pilar e o roteiro ficam dentro do post.</p></details></div>
+      <button class="btn gold" type="button" data-act="newPost">+ Novo post</button>
+    </div>
+    <div class="counters" id="cCounters"></div>
+    <div class="cal-nav">
+      <div class="wk" id="cWeekH">Semana</div>
+      <div class="filters" id="cModo"></div>
+      <button class="btn sm" type="button" data-act="cPrev" aria-label="Semana anterior">‹ Anterior</button>
+      <button class="btn sm" type="button" data-act="cHoje">Esta semana</button>
+      <button class="btn sm" type="button" data-act="cNext" aria-label="Próxima semana">Próxima ›</button>
+    </div>
+    <div id="cSemana"></div>
+    <div id="cLista" hidden></div>
+    <div class="cal-top">
+      <section class="panel"><h2>Próximos 7 dias · o que falta</h2><div class="fila-c" id="cFila"></div></section>
+      <section class="panel"><h2 id="cMixH">Mix do mês</h2><div class="funil" id="cMix"></div></section>
+    </div>
+  </section>
+
+  <!-- LISTA QUENTE -->
+  <section class="view" id="v-quente" hidden>
+    <div class="vhead"><div><h1>Lista quente</h1><details class="how"><summary>Como funciona</summary><p>Todo mundo que já sabe quem você é. Tipo A é dono e recebe a oferta. Tipo B conhece donos e recebe o pedido de indicação, com 10% se fechar.</p></details></div></div>
+    <div class="counters" id="qCounters"></div>
+    <details class="help">
+      <summary>As 6 fontes para montar a lista em 1 hora</summary>
+      <ol>
+        <li><b>Contatos e conversas do WhatsApp</b>: quem tem negócio ou trabalha em um.</li>
+        <li><b>Grupos de WhatsApp</b> (bairro, igreja, faculdade, família): quem divulga o próprio negócio.</li>
+        <li><b>Instagram pessoal e o antigo @pixel.ai_hub</b>: empresas de Macapá que seguem você ou interagem.</li>
+        <li><b>Onde você gasta dinheiro</b>: barbeiro, academia, restaurante, ótica, pet shop.</li>
+        <li><b>Trabalhos antigos</b>: qualquer pessoa para quem você já fez anúncio, arte ou freela.</li>
+        <li><b>Quem conhece muita gente</b>: contador, corretor, fotógrafo, gente do comércio.</li>
+      </ol>
+    </details>
+    <form class="addbar quente" id="formQuente" autocomplete="off">
+      <label class="f">Nome<input class="in" id="qNome" required placeholder="João"></label>
+      <label class="f">Empresa ou ligação<input class="in" id="qLig" placeholder="Primo, sócio de uma ótica no Centro"></label>
+      <label class="f">Tipo<select class="in" id="qTipo"><option value="A">A · dono</option><option value="B">B · conhece donos</option></select></label>
+      <label class="f">Fonte<select class="in" id="qFonte"></select></label>
+      <label class="f">WhatsApp<input class="in" id="qZap" inputmode="tel" placeholder="(96) 9 9999-0000"></label>
+      <button class="btn primary" type="submit">Adicionar</button>
+    </form>
+    <div class="toolbar"><div class="filters" id="qFilters"></div></div>
+    <div class="rows" id="quenteList"></div>
+  </section>
+
+  <!-- LEADS DO QUIZ -->
+  <section class="view" id="v-quiz" hidden>
+    <div class="vhead">
+      <div><h1>Leads do quiz</h1><details class="how"><summary>Como funciona</summary><p>Quem fez o Vendômetro e deixou nome, e-mail e WhatsApp. Arraste o cartão para outra etapa ou use as setas. Os leads novos chegam da planilha a cada hora.</p></details></div>
+    </div>
+    <div class="counters" id="qzCounters"></div>
+    <div class="toolbar">
+      <input class="in" id="qzBusca" type="search" placeholder="Buscar nome, @ ou e-mail" aria-label="Buscar leads do quiz">
+      <label class="chip" style="cursor:pointer"><input type="checkbox" id="qzPerdidos"> mostrar perdidos</label>
+    </div>
+    <div class="board-scroll"><div class="board" id="qzBoard"></div></div>
+  </section>
+
+  <!-- LEADS -->
+  <section class="view" id="v-leads" hidden>
+    <div class="vhead">
+      <div><h1>Leads</h1><details class="how"><summary>Como funciona</summary><p>Cada empresa fica na etapa mais longe a que já chegou. O próximo follow-up é 2 dias depois do último contato e fica vermelho quando vence.</p></details></div>
+      <button class="btn gold" type="button" data-act="newLead">+ Novo lead</button>
+    </div>
+    <div class="toolbar">
+      <div class="filters" id="lFilters"></div>
+      <input class="in" id="lBusca" type="search" placeholder="Buscar empresa ou dono" aria-label="Buscar leads">
+      <label class="chip" style="cursor:pointer"><input type="checkbox" id="lPerdidos"> mostrar perdidos</label>
+    </div>
+    <div class="board-scroll"><div class="board" id="board"></div></div>
+  </section>
+
+  <!-- CLIENTES -->
+  <section class="view" id="v-clientes" hidden>
+    <div class="vhead"><div><h1>Clientes</h1><details class="how"><summary>Como funciona</summary><p>Leads fechados viram clientes. O checklist segue o onboarding e a linha do tempo de uma campanha: do pagamento de 50% à proposta do Plano Mensal 2027.</p></details></div></div>
+    <div class="clients" id="clientsList"></div>
+  </section>
+
+  <!-- AJUSTES -->
+  <section class="view" id="v-ajustes" hidden>
+    <div class="vhead"><div><h1>Ajustes</h1><details class="how"><summary>Como funciona</summary><p>Meta, capacidade e preços. Tudo no painel e nos leads recalcula a partir daqui.</p></details></div></div>
+    <form id="formCfg" class="stack" autocomplete="off">
+      <section class="panel">
+        <h2>Meta e capacidade</h2>
+        <div class="form-grid">
+          <label class="f">Meta de faturamento (R$)<input class="in num" id="cMeta" type="number" min="0" step="100"></label>
+          <label class="f">Prazo da meta<input class="in" id="cPrazo" type="date"></label>
+          <label class="f">Vagas de Natal<input class="in num" id="cVagas" type="number" min="0" step="1"></label>
+          <label class="f">Abordagens por dia útil<input class="in num" id="cAbord" type="number" min="0" step="1"></label>
+          <label class="f">Ticket médio do funil (R$)<input class="in num" id="cTicket" type="number" min="1" step="10"></label>
+        </div>
+      </section>
+      <section class="panel">
+        <h2>Preços dos pacotes</h2>
+        <div class="form-grid" id="cPrecos"></div>
+      </section>
+      <div><button class="btn primary" type="submit">Salvar ajustes</button></div>
+    </form>
+  </section>
+</main>
+
+<nav class="bnav" aria-label="Seções">
+  <a href="#painel" data-v="painel"><i></i>Painel</a>
+  <a href="#tarefas" data-v="tarefas"><i></i>Tarefas</a>
+  <a href="#prosp" data-v="prosp"><i></i>Prosp.</a>
+  <a href="#quente" data-v="quente"><i></i>Quente</a>
+  <a href="#quiz" data-v="quiz"><i></i>Quiz</a>
+  <a href="#leads" data-v="leads"><i></i>Leads</a>
+  <a href="#clientes" data-v="clientes"><i></i>Clientes</a>
+  <a href="#calendario" data-v="calendario"><i></i>Posts</a>
+  <a href="#ajustes" data-v="ajustes"><i></i>Ajustes</a>
+</nav>
+
+<div class="overlay" id="drawer" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="drTitle">
+    <div class="sheet-h"><h2 id="drTitle">Lead</h2><button class="btn ghost" type="button" data-act="closeDrawer" aria-label="Fechar">Fechar</button></div>
+    <form id="formLead" class="form-grid" autocomplete="off"></form>
+    <div class="sheet-f">
+      <div class="inline"><button class="btn primary" type="submit" form="formLead">Salvar</button><button class="btn" type="button" data-act="closeDrawer">Cancelar</button></div>
+      <button class="btn danger" type="button" id="drDelete">Excluir lead</button>
+    </div>
+  </div>
+</div>
+<div class="overlay" id="drawerQ" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dqTitle">
+    <div class="sheet-h"><h2 id="dqTitle">Lead do quiz</h2><button class="btn ghost" type="button" data-act="closeQ" aria-label="Fechar">Fechar</button></div>
+    <div id="dqBody" class="stack"></div>
+    <div class="sheet-f">
+      <div class="inline"><button class="btn primary" type="button" data-act="saveQ">Salvar</button><button class="btn" type="button" data-act="closeQ">Cancelar</button></div>
+      <button class="btn danger" type="button" id="dqDelete">Excluir lead</button>
+    </div>
+  </div>
+</div>
+<div class="overlay" id="drawerP" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dpTitle">
+    <div class="sheet-h"><h2 id="dpTitle">Lead da prospecção</h2><button class="btn ghost" type="button" data-act="closeP" aria-label="Fechar">Fechar</button></div>
+    <div id="dpBody" class="stack"></div>
+    <div class="sheet-f">
+      <div class="inline"><button class="btn primary" type="button" data-act="saveP">Salvar</button><button class="btn" type="button" data-act="closeP">Cancelar</button></div>
+      <button class="btn danger" type="button" id="dpDelete">Excluir lead</button>
+    </div>
+  </div>
+</div>
+<div class="overlay" id="drawerC" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dcTitle">
+    <div class="sheet-h"><h2 id="dcTitle">Post</h2><button class="btn ghost" type="button" data-act="closeC" aria-label="Fechar">Fechar</button></div>
+    <form id="formPost" class="form-grid" autocomplete="off"></form>
+    <div class="sheet-f">
+      <div class="inline"><button class="btn primary" type="submit" form="formPost">Salvar</button><button class="btn" type="button" data-act="closeC">Cancelar</button></div>
+      <button class="btn danger" type="button" id="dcDelete">Excluir post</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+(() => {
+  // ---------- utilidades ----------
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const pad = (n) => String(n).padStart(2, "0");
+  const iso = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const today = () => iso(new Date());
+  const parse = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+  const addDays = (s, n) => { const d = parse(s); d.setDate(d.getDate() + n); return iso(d); };
+  const between = (a, b) => Math.round((parse(b) - parse(a)) / 864e5);
+  const fmtD = (s) => (s ? `${s.slice(8, 10)}/${s.slice(5, 7)}` : "—");
+  const brl = (n) => "R$ " + Math.round(Number(n) || 0).toLocaleString("pt-BR");
+  const validDate = (s) => typeof s === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s);
+
+  // ---------- regras do negócio (arquivos 01, 02 e 04) ----------
+  const PAC = [
+    { k: "natal", nome: "Campanha de Natal", vaga: true },
+    { k: "temporada", nome: "Temporada Natal + Réveillon", vaga: true },
+    { k: "express", nome: "Campanha Express", vaga: false },
+    { k: "trafego", nome: "Gestão de Tráfego (mensal)", vaga: false },
+    { k: "oferta", nome: "Oferta Pronta", vaga: false },
+  ];
+  const DEF = { meta: 10000, prazo: "2026-12-20", vagas: 8, abordagensDia: 20, ticket: 2500,
+    precos: { natal: 2490, temporada: 3490, express: 1490, trafego: 1000, oferta: 297 } };
+  const NICHOS = [["Estética e beleza", "Natal"], ["Moda e acessórios", "Natal"], ["Alimentação", "Natal"],
+    ["Ótica, eletro e móveis", "Natal"], ["Loja de carro", "Tráfego/2027"], ["Corretor de imóveis", "Tráfego/2027"],
+    ["Escola e curso", "Tráfego/2027"], ["Outro", "Outro"]];
+  const ORIGENS = ["Prospecção ativa", "Lista quente", "Indicação", "Instagram (DM)", "Visita", "Anúncio da Pixel", "Parceiro", "Conteúdo ou live"];
+  const FONTES = ["Contatos do WhatsApp", "Grupos de WhatsApp", "Instagram", "Onde eu gasto", "Trabalho antigo", "Conhece muita gente"];
+  const RESULTADOS = ["Sem resposta", "Interessado", "Indicou alguém", "Sem interesse agora", "Já tem agência"];
+  const ETAPAS = ["Abordado", "Conversa", "Raio-X feito", "Proposta enviada", "Fechado"];
+  const PROD = [["pag50", "Pagamento de 50%"], ["grupo", "Grupo no WhatsApp"], ["briefing", "Briefing"],
+    ["oferta", "Oferta aprovada"], ["acessos", "Acessos liberados (Meta e Instagram)"], ["gravacao", "Gravação"],
+    ["edicao", "Edição dos vídeos e artes"], ["aprovacao", "Aprovação do cliente (1 rodada)"],
+    ["noar", "No ar + 2ª parcela"], ["relatorio", "Relatório final"], ["plano2027", "Proposta do Plano Mensal 2027"]];
+  const DIA1 = "2026-11-06";
+  const ETAPAS_Q = ["Novo", "Contatado", "Em conversa", "Qualificado", "Call agendada", "Proposta enviada", "Fechado"];
+  const FECHADO_Q = ETAPAS_Q.length;
+  // respostas do Vendômetro, na ordem da planilha
+  const PERG_Q = ["Maior problema", "Como te encontram", "Tempo de resposta", "De 10, quantos compram", "Fotos e vídeos", "Quem cuida do Instagram", "Verba mensal"];
+  // calendário editorial (arquivo 06: 4 pilares, mix 40/40/20 contado no mês)
+  const FMT_C = [["reel", "Reel"], ["motion", "Carrossel em movimento"], ["carrossel", "Carrossel estático"], ["estatico", "Post estático"], ["stories", "Stories"]];
+  const FMT_CURTO = { reel: "Reel", motion: "Carrossel mov.", carrossel: "Carrossel", estatico: "Estático", stories: "Stories" };
+  const PIL_C = [["D", "Diagnóstico"], ["L", "Lead qualificado"], ["E", "Ecossistema"], ["S", "Sem milagre"]];
+  const ETAPA_C = [["topo", "Topo", 40], ["meio", "Meio", 40], ["fundo", "Fundo", 20]];
+  const ST_C = ["ideia", "roteiro", "aprovado", "arte", "agendado", "postado"];
+  const FALTA_C = { ideia: "falta o roteiro", roteiro: "falta aprovar o roteiro", aprovado: "falta gravar, editar ou fazer a arte", arte: "pronto: falta agendar", agendado: "agendado", postado: "postado" };
+  const DIAS_C = ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"];
+  const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+
+  // ---------- estado ----------
+  const S = { cfg: structuredClone(DEF), leads: [], quente: [], tarefas: [], quiz: [], prosp: [], cal: [], db: null,
+    ready: { leads: false, quente: false, tarefas: false, cfg: false, quiz: false, prosp: false, cal: false },
+    cModo: "semana", cWeek: null, drawerC: null,
+    pModo: "lojas", pFrente: "Local", pGrupo: "todos", pBusca: "", drawerP: null, qzBusca: "", qzPerdidos: false, drawerQ: null,
+    qFilter: "todos", lFrente: "todas", lBusca: "", lPerdidos: false, drawer: null, cfgDirty: false };
+
+  const frente = (n) => (NICHOS.find((x) => x[0] === n) || [, ""])[1];
+  const pac = (k) => PAC.find((p) => p.k === k);
+  const preco = (k) => Number(S.cfg.precos?.[k] ?? 0);
+  function mergeCfg(d) {
+    const c = { ...DEF, ...(d || {}) };
+    c.precos = { ...DEF.precos, ...((d && d.precos) || {}) };
+    return c;
+  }
+  function leadInfo(l) {
+    const et = Math.min(5, Math.max(1, Number(l.etapa) || 1));
+    const fechado = et === 5 && !l.perdido;
+    const temValor = l.valor !== undefined && l.valor !== null && l.valor !== "";
+    const valor = temValor ? Number(l.valor) : (l.pacote ? preco(l.pacote) : 0);
+    const fu = !l.perdido && et < 5 && validDate(l.ultimoContato) ? addDays(l.ultimoContato, 2) : null;
+    return { et, fechado, valor, fu, vencido: !!fu && fu <= today() };
+  }
+  function quenteInfo(q) {
+    const base = validDate(q.ultimo) ? q.ultimo : (validDate(q.enviadoEm) ? q.enviadoEm : null);
+    const encerrado = !!q.leadId || !!q.respondeu || (q.resultado && q.resultado !== "Sem resposta");
+    const fu = base && !encerrado ? addDays(base, 2) : null;
+    return { fu, vencido: !!fu && fu <= today() };
+  }
+  function metrics() {
+    const t = today();
+    const L = S.leads.map((l) => ({ l, ...leadInfo(l) }));
+    const fechados = L.filter((x) => x.fechado);
+    const fat = fechados.reduce((a, x) => a + x.valor, 0);
+    const vagasUsadas = fechados.filter((x) => pac(x.l.pacote)?.vaga).length;
+    const qEnviadas = S.quente.filter((q) => validDate(q.enviadoEm));
+    const pEnv = S.prosp.filter((p) => validDate(p.enviadoEm) && !p.leadId);
+    const pFila = S.prosp.length ? filaP() : [];
+    const abord = L.length + qEnviadas.filter((q) => !q.leadId).length + pEnv.length;
+    const real = [abord, L.filter((x) => x.et >= 2).length, L.filter((x) => x.et >= 3).length, L.filter((x) => x.et >= 4).length, fechados.length];
+    const f = Math.ceil(S.cfg.meta / Math.max(1, S.cfg.ticket));
+    const r = Math.ceil(f / 0.3), c = Math.ceil(r / 0.15), a = Math.ceil(c / 0.4);
+    const plan = [a, c, r, r, f];
+    const hoje = L.filter((x) => x.l.primeiroContato === t).length + qEnviadas.filter((q) => q.enviadoEm === t && !q.leadId).length
+      + pEnv.filter((p) => p.enviadoEm === t).length;
+    const vencLeads = L.filter((x) => x.vencido);
+    const vencQ = S.quente.map((q) => ({ q, ...quenteInfo(q) })).filter((x) => x.vencido);
+    return { L, fechados, fat, vagasUsadas, real, plan, hoje, vencLeads, vencQ, pFila };
+  }
+
+  // ---------- dados (capacidade db) ----------
+  async function write(fn, ok) {
+    if (!S.db) { toast("Sem conexão com os dados. Abra a página pelo link do claude.ai."); return false; }
+    try { await fn(S.db); if (ok) toast(ok); return true; }
+    catch (e) {
+      const code = e && e.code;
+      toast(code === "quota_exceeded" ? "O espaço de dados está cheio. Exclua itens antigos e tente de novo."
+        : code === "invalid_argument" ? "Você não tem permissão para editar estes dados."
+        : "Não salvou (" + (code || "erro") + "). Tente de novo em alguns segundos.");
+      return false;
+    }
+  }
+  const allReady = () => Object.values(S.ready).every(Boolean);
+
+  async function connect() {
+    let db = null;
+    try { db = window.claude && window.claude.use ? await window.claude.use("db") : null; } catch (e) { db = null; }
+    if (!db) { banner("Para salvar e ver seus dados, abra esta página pelo link do claude.ai com a sua conta. Aqui ela aparece vazia."); return; }
+    S.db = db;
+    const timer = setTimeout(() => { if (!allReady()) banner("Ainda não consegui carregar os dados. A página continua tentando; confira sua conexão."); }, 10000);
+    const done = (k, snap) => { if (snap.metadata && snap.metadata.fromCache) return; S.ready[k] = true; if (allReady()) { clearTimeout(timer); banner(""); } };
+    const fail = (e) => { clearTimeout(timer); banner("Os dados pararam de sincronizar (" + (e && e.code) + "). Recarregue a página."); };
+    db.collection("leads").onSnapshot((s) => { S.leads = s.docs.map((d) => ({ id: d.id, ...d.data() })); done("leads", s); renderData(); }, fail);
+    db.collection("quente").onSnapshot((s) => { S.quente = s.docs.map((d) => ({ id: d.id, ...d.data() })); done("quente", s); renderData(); }, fail);
+    db.collection("tarefas").onSnapshot((s) => { S.tarefas = s.docs.map((d) => ({ id: d.id, ...d.data() })); done("tarefas", s); renderData(); }, fail);
+    db.collection("quiz").onSnapshot((s) => { S.quiz = s.docs.map((d) => ({ id: d.id, ...d.data() })); done("quiz", s); renderData(); if (S.drawerQ) fillQ(); }, fail);
+    db.collection("prospeccao").onSnapshot((s) => { S.prosp = s.docs.map((d) => ({ id: d.id, ...d.data() })); done("prosp", s); renderData(); if (S.drawerP && !S.drawerP.dirty) fillP(); }, fail);
+    db.collection("calendario").onSnapshot((s) => { S.cal = s.docs.map((d) => ({ id: d.id, ...d.data() })); done("cal", s); renderData(); }, fail);
+    db.doc("config/geral").onSnapshot((s) => { S.cfg = mergeCfg(s.exists ? s.data() : null); done("cfg", s); if (!S.cfgDirty) fillCfg(); renderData(); }, fail);
+  }
+
+  // ---------- interface comum ----------
+  function banner(t) { $("#banner").hidden = !t; $("#bannerText").textContent = t; }
+  let toastT;
+  function toast(t) { const el = $("#toast"); el.textContent = t; el.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => (el.hidden = true), 3200); }
+  const opts = (arr, sel, blank) => (blank ? `<option value="">${esc(blank)}</option>` : "") + arr.map((v) => {
+    const [val, lab] = Array.isArray(v) ? v : [v, v];
+    return `<option value="${esc(val)}"${String(val) === String(sel ?? "") ? " selected" : ""}>${esc(lab)}</option>`;
+  }).join("");
+
+  const VIEWS = ["painel", "prosp", "tarefas", "calendario", "quente", "quiz", "leads", "clientes", "ajustes"];
+  function route() {
+    const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "painel";
+    VIEWS.forEach((x) => ($("#v-" + x).hidden = x !== v));
+    document.querySelectorAll("[data-v]").forEach((a) => { if (a.dataset.v === v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    window.scrollTo(0, 0);
+  }
+
+  // ---------- PAINEL ----------
+  function renderPainel(m) {
+    const t = today(), c = S.cfg;
+    const dia = between(DIA1, t) + 1;
+    document.querySelectorAll("[data-day]").forEach((el) => (el.textContent = dia >= 1 ? `Agência do Zero · Dia ${dia}` : "Agência do Zero"));
+    const pct = c.meta > 0 ? m.fat / c.meta : 0;
+    const dias = validDate(c.prazo) ? Math.max(0, between(t, c.prazo)) : 0;
+    $("#heroEyebrow").textContent = `Meta da Temporada 1 · até ${fmtD(c.prazo)}`;
+    $("#heroFat").textContent = brl(m.fat);
+    $("#heroMeta").textContent = brl(c.meta);
+    $("#heroSub").textContent = `${Math.round(pct * 100)}% da meta · ${m.fat >= c.meta ? "meta batida" : "faltam " + brl(c.meta - m.fat)} · ${dias} ${dias === 1 ? "dia" : "dias"} até o prazo`;
+    const on = Math.min(20, Math.floor(pct * 20));
+    $("#pxbar").innerHTML = Array.from({ length: 20 }, (_, i) => `<i class="${i < on ? "on" : ""}"></i>`).join("");
+    $("#pxMid").textContent = brl(c.meta / 2); $("#pxEnd").textContent = brl(c.meta);
+
+    const restantes = Math.max(0, c.vagas - m.vagasUsadas);
+    const venc = m.vencLeads.length + m.vencQ.length + m.pFila.filter((x) => x.a === "Follow-up 1" || x.a === "Follow-up 2").length;
+    const ticket = m.fechados.length ? m.fat / m.fechados.length : 0;
+    $("#stats").innerHTML = `
+      <div class="panel stat"><div class="k">Vagas de Natal</div><div class="v num">${restantes} <small>de ${c.vagas} livres</small></div>
+        <div class="slots" aria-hidden="true">${Array.from({ length: c.vagas }, (_, i) => `<i class="${i < m.vagasUsadas ? "used" : ""}"></i>`).join("")}</div></div>
+      <div class="panel stat"><div class="k">Abordagens hoje</div><div class="v num">${m.hoje} <small>de ${c.abordagensDia}</small></div>
+        <div class="minibar"><b style="width:${Math.min(100, (m.hoje / Math.max(1, c.abordagensDia)) * 100)}%"></b></div></div>
+      <div class="panel stat${venc ? " alert" : ""}"><div class="k">Follow-ups vencidos</div><div class="v num">${venc}</div>
+        <div class="sub">${venc ? "Estão no Para hoje, abaixo." : "Tudo em dia."}</div></div>
+      <div class="panel stat"><div class="k">Clientes fechados</div><div class="v num">${m.fechados.length}</div>
+        <div class="sub">${m.fechados.length ? "Ticket médio " + brl(ticket) : "O primeiro está a caminho."}</div></div>`;
+
+    // Para hoje: um bloco por tipo de trabalho, 5 itens à vista e o resto a um clique
+    const G = { post: [], prosp: [], tarefa: [], fu: [], quiz: [] };
+    const nP = (a) => m.pFila.filter((x) => x.a === a).length;
+    const partesP = [[nP("Responder hoje"), "para responder"], [nP("Follow-up 1") + nP("Follow-up 2"), "follow-ups"], [nP("Retomar"), "para retomar"],
+      [nP("Encerrar"), "para encerrar"], [nP("Enviar"), "para enviar"]].filter((x) => x[0]).map((x) => x[0] + " " + x[1]);
+    S.cal.filter((p) => validDate(p.data) && p.data <= t && p.status !== "postado" && !p.vaga)
+      .sort((a, b) => (a.data + (a.hora || "")).localeCompare(b.data + (b.hora || ""))).forEach((p) =>
+      G.post.push(`<div class="todo-item"><div class="t"><b>${esc(p.titulo || "Post")}</b><span>Instagram · ${esc(FMT_CURTO[p.formato] || "")} · ${p.data < t ? "era para " + fmtD(p.data) : "hoje"}${p.hora ? " às " + esc(p.hora) : ""} · ${esc(p.status || "ideia")}</span></div>${p.data < t ? '<span class="tag red">atrasado</span>' : '<span class="tag gold">post</span>'}<button class="btn sm" data-act="cPostei" data-id="${esc(p.id)}">Postei</button><button class="btn sm ghost" data-act="openPost" data-id="${esc(p.id)}">Abrir</button></div>`));
+    if (partesP.length) G.prosp.push(`<div class="todo-item"><div class="t"><b>Fila do dia</b><span>${esc(partesP.join(" · "))}</span></div>${nP("Responder hoje") ? '<span class="tag red">resposta</span>' : ""}<a class="btn sm" href="#prosp">Abrir a fila</a></div>`);
+    S.tarefas.filter((x) => !x.feito && validDate(x.data) && x.data <= t).sort((a, b) => a.data.localeCompare(b.data)).forEach((x) =>
+      G.tarefa.push(`<div class="todo-item"><input type="checkbox" class="check" data-act="toggleTask" data-id="${esc(x.id)}" aria-label="Concluir tarefa"><div class="t"><b>${esc(x.texto)}</b><span>Tarefa · ${fmtD(x.data)}</span></div>${x.data < t ? '<span class="tag red">atrasada</span>' : '<span class="tag gold">hoje</span>'}</div>`));
+    m.vencLeads.forEach((x) =>
+      G.fu.push(`<div class="todo-item"><div class="t"><b>${esc(x.l.empresa || "Lead sem nome")}</b><span>Follow-up do lead · ${esc(ETAPAS[x.et - 1])} · venceu ${fmtD(x.fu)}</span></div><button class="btn sm" data-act="leadContact" data-id="${esc(x.l.id)}">Falei hoje</button><button class="btn sm ghost" data-act="openLead" data-id="${esc(x.l.id)}">Abrir</button></div>`));
+    S.quiz.filter((q) => etQ(q) === 1 && !q.perdido).sort((a, b) => String(a.chegouEm || "").localeCompare(String(b.chegouEm || ""))).forEach((q) =>
+      G.quiz.push(`<div class="todo-item"><div class="t"><b>${esc(q.nome || "Lead do quiz")}</b><span>Lead novo do Vendômetro · nota ${esc(q.nota)}/10 · chegou ${fmtD(String(q.chegouEm || "").slice(0, 10))}</span></div>${zapLink(q) ? `<a class="btn sm gold" href="${esc(zapLink(q))}" target="_blank" rel="noopener" data-act="qzZap" data-id="${esc(q.id)}">WhatsApp</a>` : ""}<button class="btn sm ghost" data-act="openQ" data-id="${esc(q.id)}">Abrir</button></div>`));
+    m.vencQ.forEach((x) =>
+      G.fu.push(`<div class="todo-item"><div class="t"><b>${esc(x.q.nome)}</b><span>Follow-up da lista quente · venceu ${fmtD(x.fu)}</span></div><button class="btn sm" data-act="qContact" data-id="${esc(x.q.id)}">Falei hoje</button></div>`));
+    const falta = Math.max(0, c.abordagensDia - m.hoje);
+    const atrasadas = S.tarefas.filter((x) => !x.feito && validDate(x.data) && x.data < t).length;
+    const bloco = (titulo, arr, link, red) => {
+      if (!arr.length) return "";
+      const vis = arr.slice(0, 5), resto = arr.slice(5);
+      return `<div class="tgroup"><div class="tg-h${red ? " red" : ""}"><b>${titulo}</b><span>${arr.length}</span>${link ? `<a href="#${link[0]}">${link[1]}</a>` : ""}</div>
+        <div class="todo">${vis.join("")}</div>${resto.length ? `<details class="mais"><summary>Mostrar mais ${resto.length}</summary><div class="todo" style="margin-top:8px">${resto.join("")}</div></details>` : ""}</div>`;
+    };
+    const html = bloco("Posts do Instagram", G.post, ["calendario", "Ver o calendário"], G.post.some((s) => s.includes("atrasado")))
+      + bloco("Prospecção", G.prosp, null, nP("Responder hoje") > 0)
+      + bloco(atrasadas ? "Tarefas atrasadas e de hoje" : "Tarefas de hoje", G.tarefa, ["tarefas", "Ver todas"], atrasadas > 0)
+      + bloco("Follow-ups vencidos", G.fu, ["leads", "Ver os leads"], true)
+      + bloco("Leads novos do quiz", G.quiz, ["quiz", "Ver o quadro"], false);
+    $("#hoje").innerHTML = html ? html +
+      (falta ? `<div class="fnote" style="margin-top:14px">E ainda faltam ${falta} abordagens para a meta do dia.</div>` : "")
+      : `<div class="empty"><strong>Nada vencido.</strong>${falta ? `Faltam ${falta} abordagens para a meta de hoje. Comece pela lista quente ou cadastre um lead novo.` : "Meta de abordagens do dia batida."}</div>`;
+
+    // Funil
+    const labels = ["Abordagens", "Conversas", "Raio-X feitos", "Propostas", "Fechamentos"];
+    const max = Math.max(m.plan[0], m.real[0], 1);
+    $("#funil").innerHTML = labels.map((lb, i) => {
+      const w = (v) => Math.max(0, Math.min(100, (v / max) * 100));
+      return `<div class="frow"><span>${lb}</span><div class="ftrack" title="Real ${m.real[i]} · planejado ${m.plan[i]}"><div class="real" style="width:${w(m.real[i])}%"></div><div class="plan" style="width:${w(m.plan[i])}%"></div></div><span class="n"><b>${m.real[i]}</b> / ${m.plan[i]}</span></div>`;
+    }).join("") + `<div class="fnote">Barra dourada = real. Tracejado = planejado para ${brl(c.meta)}, com ticket de ${brl(c.ticket)} (40% respondem, 15% viram Raio-X, 30% fecham).</div>`;
+
+    // Prazos
+    const P = [["2026-11-24", "Último dia para fechar Natal com estreia em 01/12"],
+      ["2026-11-27", "Black Friday: a Pixel não vende, vira gancho para o Natal"],
+      ["2026-11-30", "Fim da venda da Campanha de Natal"],
+      ["2026-12-01", "Campanhas de Natal no ar"],
+      ["2026-12-18", "2ª parcela do 13º · live de Natal · fim da venda do Express de Réveillon"],
+      [c.prazo, `Meta da Temporada 1: ${brl(c.meta)}`],
+      ["2026-12-31", "Réveillon · fechar a recorrência de janeiro"]].filter((p) => validDate(p[0])).sort((a, b) => a[0].localeCompare(b[0]));
+    $("#prazos").innerHTML = P.map(([d, tx]) => {
+      const n = between(t, d);
+      const quando = n < 0 ? "passou" : n === 0 ? "hoje" : n === 1 ? "amanhã" : `em ${n} dias`;
+      return `<div class="prazo${n < 0 ? " past" : ""}"><div class="d">${fmtD(d)} · ${quando}</div><div class="t">${esc(tx)}</div></div>`;
+    }).join("");
+  }
+
+  // ---------- TAREFAS ----------
+  function renderTarefas() {
+    const t = today();
+    const abertas = S.tarefas.filter((x) => !x.feito);
+    const grupos = [
+      ["Atrasadas", abertas.filter((x) => validDate(x.data) && x.data < t), "red"],
+      ["Hoje", abertas.filter((x) => x.data === t), ""],
+      ["Próximas", abertas.filter((x) => validDate(x.data) && x.data > t), ""],
+      ["Sem data", abertas.filter((x) => !validDate(x.data)), ""],
+    ];
+    const row = (x) => `<div class="row${x.feito ? " done" : ""}"><div class="main task"><input type="checkbox" class="check" data-act="toggleTask" data-id="${esc(x.id)}" ${x.feito ? "checked" : ""} aria-label="Concluir tarefa"><div><div class="title">${esc(x.texto)}</div>${validDate(x.data) ? `<div class="meta"><span class="mono">${fmtD(x.data)}</span></div>` : ""}</div></div><div class="acts"><button class="btn sm ghost danger" data-del="tarefas:${esc(x.id)}">Excluir</button></div></div>`;
+    const sortD = (a, b) => (a.data || "9").localeCompare(b.data || "9") || (a.criadoEm || 0) - (b.criadoEm || 0);
+    let html = grupos.filter((g) => g[1].length).map(([h, arr, cls]) => `<div class="group-h ${cls}">${h} · ${arr.length}</div><div class="rows">${arr.sort(sortD).map(row).join("")}</div>`).join("");
+    const feitas = S.tarefas.filter((x) => x.feito).sort((a, b) => (b.data || "").localeCompare(a.data || ""));
+    if (feitas.length) html += `<details style="margin-top:18px"><summary class="group-h" style="cursor:pointer;display:inline">Feitas · ${feitas.length}</summary><div class="rows" style="margin-top:8px">${feitas.map(row).join("")}</div></details>`;
+    $("#tarefasList").innerHTML = html || `<div class="empty"><strong>Nenhuma tarefa ainda.</strong>Escreva a primeira acima, por exemplo "Mandar proposta para a Ótica Visão", e escolha a data.</div>`;
+  }
+
+  // ---------- LISTA QUENTE ----------
+  function renderQuente() {
+    const Q = S.quente;
+    const enviadas = Q.filter((q) => validDate(q.enviadoEm)).length;
+    const cnt = [["Nomes", Q.length, " de 30"], ["Tipo A", Q.filter((q) => q.tipo === "A").length, ""], ["Tipo B", Q.filter((q) => q.tipo === "B").length, ""],
+      ["Enviadas", enviadas, ""], ["Responderam", Q.filter((q) => q.respondeu).length, ""], ["Indicações", Q.filter((q) => q.resultado === "Indicou alguém").length, ""]];
+    $("#qCounters").innerHTML = cnt.map(([k, v, s]) => `<div class="counter"><div class="k">${k}</div><div class="v">${v}<small>${s}</small></div></div>`).join("");
+    const F = [["todos", "Todos"], ["A", "Tipo A"], ["B", "Tipo B"], ["nao", "Não enviados"], ["fu", "Follow-up vencido"]];
+    $("#qFilters").innerHTML = F.map(([k, l]) => `<button type="button" data-qf="${k}" aria-pressed="${S.qFilter === k}">${l}</button>`).join("");
+    let list = Q.map((q) => ({ q, ...quenteInfo(q) }));
+    if (S.qFilter === "A" || S.qFilter === "B") list = list.filter((x) => x.q.tipo === S.qFilter);
+    if (S.qFilter === "nao") list = list.filter((x) => !validDate(x.q.enviadoEm));
+    if (S.qFilter === "fu") list = list.filter((x) => x.vencido);
+    list.sort((a, b) => (b.vencido - a.vencido) || (!!validDate(a.q.enviadoEm) - !!validDate(b.q.enviadoEm)) || (a.q.criadoEm || 0) - (b.q.criadoEm || 0));
+    $("#quenteList").innerHTML = list.length ? list.map(({ q, fu, vencido }) => {
+      const status = !validDate(q.enviadoEm) ? `<span class="chip">não enviada</span>` : `<span class="chip">enviada ${fmtD(q.enviadoEm)}</span>`;
+      const fuChip = fu ? `<span class="chip ${vencido ? "red" : ""}">follow-up ${fmtD(fu)}</span>` : "";
+      const lead = q.leadId ? `<span class="chip ok">virou lead</span>` : "";
+      return `<div class="row"><div class="main"><div class="title">${esc(q.nome)}${q.ligacao ? ` <span class="muted" style="font-weight:400">· ${esc(q.ligacao)}</span>` : ""}</div>
+        <div class="meta"><span class="chip ${q.tipo === "A" ? "gold" : ""}">${q.tipo === "B" ? "B · conhece donos" : "A · dono"}</span>${q.fonte ? `<span class="chip">${esc(q.fonte)}</span>` : ""}${status}${fuChip}${lead}${q.whatsapp ? `<span class="mono" style="user-select:all">${esc(q.whatsapp)}</span>` : ""}</div></div>
+        <div class="acts">
+          ${!validDate(q.enviadoEm) ? `<button class="btn sm" data-act="qSent" data-id="${esc(q.id)}">Enviei hoje</button>` : ""}
+          <label class="chip" style="cursor:pointer"><input type="checkbox" data-act="qResp" data-id="${esc(q.id)}" ${q.respondeu ? "checked" : ""}> respondeu</label>
+          <select class="in sm" data-act="qRes" data-id="${esc(q.id)}" aria-label="Resultado">${opts(RESULTADOS, q.resultado || "Sem resposta")}</select>
+          ${q.tipo === "B" ? `<button class="btn sm" data-act="qIndica" data-id="${esc(q.id)}">Registrar indicação</button>` : ""}
+          ${!q.leadId && q.tipo !== "B" ? `<button class="btn sm gold" data-act="qLead" data-id="${esc(q.id)}">Virar lead</button>` : ""}
+          <button class="btn sm ghost danger" data-del="quente:${esc(q.id)}">Excluir</button>
+        </div></div>`;
+    }).join("") : `<div class="empty"><strong>${Q.length ? "Ninguém neste filtro." : "Sua lista quente começa aqui."}</strong>${Q.length ? "Troque o filtro acima." : "Abra as 6 fontes acima e cadastre cada pessoa no formulário. A meta é 30 nomes hoje."}</div>`;
+  }
+
+  // ---------- LEADS ----------
+  function renderLeads() {
+    const F = [["todas", "Todas as frentes"], ["Natal", "Frente Natal"], ["Tráfego/2027", "Frente Tráfego/2027"]];
+    $("#lFilters").innerHTML = F.map(([k, l]) => `<button type="button" data-lf="${k}" aria-pressed="${S.lFrente === k}">${l}</button>`).join("");
+    const busca = S.lBusca.trim().toLowerCase();
+    let L = S.leads.map((l) => ({ l, ...leadInfo(l) }));
+    if (S.lFrente !== "todas") L = L.filter((x) => frente(x.l.nicho) === S.lFrente);
+    if (busca) L = L.filter((x) => `${x.l.empresa || ""} ${x.l.dono || ""}`.toLowerCase().includes(busca));
+    const card = (x) => {
+      const p = pac(x.l.pacote);
+      return `<button type="button" class="card${x.l.perdido ? " lost" : ""}" data-act="openLead" data-id="${esc(x.l.id)}">
+        <span class="nm">${esc(x.l.empresa || "Lead sem nome")}</span>
+        <span class="ln">${x.l.nicho ? esc(x.l.nicho) : "sem nicho"}${x.l.dono ? " · " + esc(x.l.dono) : ""}</span>
+        ${p ? `<span class="ln"><span class="chip gold">${esc(p.nome)}</span><span class="num">${brl(x.valor)}</span></span>` : ""}
+        <span class="ln">${x.fu ? `<span class="chip ${x.vencido ? "red" : ""}">contato ${fmtD(x.fu)}</span>` : ""}${x.l.perdido ? `<span class="chip">perdido</span>` : ""}${x.l.proximoPasso ? `<span>${esc(x.l.proximoPasso)}</span>` : ""}</span>
+      </button>`;
+    };
+    const ativos = L.filter((x) => !x.l.perdido);
+    const sortL = (a, b) => (b.vencido - a.vencido) || (a.fu || "9").localeCompare(b.fu || "9");
+    let cols = ETAPAS.map((et, i) => {
+      const arr = ativos.filter((x) => x.et === i + 1).sort(sortL);
+      const soma = i === 4 ? ` · ${brl(arr.reduce((a, x) => a + x.valor, 0))}` : "";
+      return `<div class="col${i === 4 ? " won" : ""}"><div class="col-h"><b>${i + 1}. ${et}</b><span>${arr.length}${soma}</span></div>${arr.map(card).join("") || `<div class="col-empty">${i === 0 ? "Cadastre quem você abordou hoje." : "Nenhum lead aqui."}</div>`}</div>`;
+    }).join("");
+    if (S.lPerdidos) {
+      const perd = L.filter((x) => x.l.perdido);
+      cols += `<div class="col"><div class="col-h"><b>Perdidos</b><span>${perd.length}</span></div>${perd.map(card).join("") || `<div class="col-empty">Nenhum.</div>`}</div>`;
+    }
+    $("#board").innerHTML = cols;
+  }
+
+  // ---------- gaveta do lead ----------
+  function openLead(id, preset) {
+    const l = id ? S.leads.find((x) => x.id === id) : null;
+    if (id && !l) return;
+    const t = today();
+    const d = l || { empresa: "", nicho: "", dono: "", whatsapp: "", instagram: "", anuncia: "", origem: "", primeiroContato: t, etapa: 1,
+      pacote: "", valor: "", ultimoContato: t, proximoPasso: "", obs: "", perdido: false, motivo: "", ...(preset || {}) };
+    S.drawer = { id: id || null, from: preset && preset._from ? preset._from : null };
+    $("#drTitle").textContent = l ? (l.empresa || "Lead") : "Novo lead";
+    $("#drDelete").hidden = !l;
+    $("#drDelete").dataset.del = l ? "leads:" + l.id : "";
+    $("#drDelete").textContent = "Excluir lead"; $("#drDelete").classList.remove("armed");
+    const et = Number(d.etapa) || 1;
+    $("#formLead").innerHTML = `
+      <label class="f full">Empresa<input class="in" id="fEmpresa" value="${esc(d.empresa)}" required placeholder="Studio Bella"></label>
+      <label class="f">Nicho<select class="in" id="fNicho">${opts(NICHOS.map((n) => n[0]), d.nicho, "Escolha")}</select></label>
+      <label class="f">Dono ou decisor<input class="in" id="fDono" value="${esc(d.dono)}"></label>
+      <label class="f">WhatsApp<input class="in" id="fZap" inputmode="tel" value="${esc(d.whatsapp)}"></label>
+      <label class="f">Instagram<input class="in" id="fInsta" value="${esc(d.instagram)}" placeholder="@empresa"></label>
+      <label class="f">Origem<select class="in" id="fOrigem">${opts(ORIGENS, d.origem, "Escolha")}</select></label>
+      <label class="f">Já anuncia?<select class="in" id="fAnuncia">${opts([["", "Não sei"], ["Sim", "Sim"], ["Não", "Não"]], d.anuncia)}</select></label>
+      <div class="f full"><span>Etapa (a mais longe a que chegou)</span><div class="seg" role="radiogroup" aria-label="Etapa">${ETAPAS.map((e, i) => `<label><input type="radio" name="fEtapa" value="${i + 1}" ${et === i + 1 ? "checked" : ""}><span>${i + 1}. ${e}</span></label>`).join("")}</div></div>
+      <label class="f">Pacote<select class="in" id="fPacote">${opts(PAC.map((p) => [p.k, `${p.nome} · ${brl(preco(p.k))}`]), d.pacote, "Ainda não definido")}</select></label>
+      <label class="f">Valor fechado, se diferente (R$)<input class="in num" id="fValor" type="number" min="0" step="10" value="${esc(d.valor ?? "")}" placeholder="preço de tabela"></label>
+      <label class="f">1º contato<input class="in" id="fPrimeiro" type="date" value="${esc(d.primeiroContato || "")}"></label>
+      <label class="f">Último contato<span class="inline"><input class="in" id="fUltimo" type="date" value="${esc(d.ultimoContato || "")}"><button class="btn sm" type="button" data-act="ultimoHoje">Hoje</button></span></label>
+      <label class="f full">Próximo passo<input class="in" id="fPasso" value="${esc(d.proximoPasso)}" placeholder="Mandar áudio de follow-up e confirmar até sexta"></label>
+      <label class="f full">Observações<textarea class="in" id="fObs">${esc(d.obs)}</textarea></label>
+      <label class="f" style="display:flex;align-items:center;gap:8px;color:var(--ink)"><input type="checkbox" class="check" id="fPerdido" ${d.perdido ? "checked" : ""}> Perdido</label>
+      <label class="f">Motivo da perda<input class="in" id="fMotivo" value="${esc(d.motivo)}" placeholder="Achou caro, já tem agência…"></label>`;
+    $("#drawer").hidden = false;
+    setTimeout(() => $("#fEmpresa").focus(), 30);
+  }
+  function closeDrawer() { $("#drawer").hidden = true; S.drawer = null; }
+
+  async function saveLead(e) {
+    e.preventDefault();
+    if (!S.drawer) return;
+    const v = (id) => $(id).value.trim();
+    const valor = v("#fValor");
+    const body = {
+      empresa: v("#fEmpresa"), nicho: v("#fNicho"), dono: v("#fDono"), whatsapp: v("#fZap"), instagram: v("#fInsta"),
+      origem: v("#fOrigem"), anuncia: v("#fAnuncia"), etapa: Number((document.querySelector('input[name="fEtapa"]:checked') || {}).value || 1),
+      pacote: v("#fPacote"), valor: valor === "" ? null : Number(valor), primeiroContato: v("#fPrimeiro"), ultimoContato: v("#fUltimo"),
+      proximoPasso: v("#fPasso"), obs: v("#fObs"), perdido: $("#fPerdido").checked, motivo: v("#fMotivo"),
+    };
+    if (!body.empresa) { toast("Escreva o nome da empresa."); return; }
+    const old = S.drawer.id ? S.leads.find((x) => x.id === S.drawer.id) : null;
+    body.prod = (old && old.prod) || {};
+    body.noAr = (old && old.noAr) || "";
+    body.criadoEm = (old && old.criadoEm) || Date.now();
+    if (old && Number(old.etapa) !== 5 && body.etapa === 5 && !body.perdido) body.fechadoEm = today();
+    else if (old && old.fechadoEm) body.fechadoEm = old.fechadoEm;
+    else if (!old && body.etapa === 5) body.fechadoEm = today();
+    const from = S.drawer.from;
+    const id = S.drawer.id;
+    const ok = await write(async (db) => {
+      const ref = id ? db.doc("leads/" + id) : db.collection("leads").doc();
+      await ref.set(body);
+      if (from && from.kind === "lead") await db.doc("quente/" + from.id).update({ leadId: ref.id, respondeu: true, resultado: "Interessado" });
+      if (from && from.kind === "indica") await db.doc("quente/" + from.id).update({ respondeu: true, resultado: "Indicou alguém" });
+    }, body.etapa === 5 && !(old && Number(old.etapa) === 5) && !body.perdido ? "Fechado! O cliente já está na aba Clientes." : "Lead salvo.");
+    if (ok) closeDrawer();
+  }
+
+  // ---------- LEADS DO QUIZ ----------
+  const dig = (s) => String(s || "").replace(/\D/g, "");
+  const fone = (s) => { const d = dig(s).replace(/^55(?=\d{10,11}$)/, ""); return d.length >= 10 ? `(${d.slice(0, 2)}) ${d.slice(2, d.length - 4)}-${d.slice(-4)}` : (s || ""); };
+  const zapLink = (q) => dig(q.whatsapp).length >= 12 ? "https://wa.me/" + dig(q.whatsapp) + "?text=" + encodeURIComponent(`Oi, ${String(q.nome || "").split(" ")[0]}! Aqui é da Pixel Media. Vi que você fez o Vendômetro e tirou ${q.nota}/10. Posso te mostrar o que eu faria primeiro no seu negócio?`) : "";
+  const faixaN = (n) => (Number(n) >= 8 ? 2 : Number(n) >= 4 ? 1 : 0);
+  const verbaAlta = (q) => /1\.000 a|3\.000/.test(String((q.respostas || {})["Verba mensal"] || ""));
+  const etQ = (q) => Math.min(FECHADO_Q, Math.max(1, Number(q.etapa) || 1));
+  const semPonto = (v) => String(v || "").replace(/ \(\d\)$/, "");
+  function renderQuiz() {
+    const Q = S.quiz, t = today();
+    const cnt = [["Leads", Q.length], ["Chegaram hoje", Q.filter((q) => String(q.chegouEm || "").slice(0, 10) === t).length],
+      ["Sem contato", Q.filter((q) => etQ(q) === 1 && !q.perdido).length], ["Qualificados", Q.filter((q) => etQ(q) >= 4 && etQ(q) < FECHADO_Q && !q.perdido).length],
+      ["Verba de R$ 1.000+", Q.filter((q) => verbaAlta(q) && !q.perdido).length], ["Fechados", Q.filter((q) => etQ(q) === FECHADO_Q && !q.perdido).length]];
+    $("#qzCounters").innerHTML = cnt.map(([k, v]) => `<div class="counter"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("");
+    const busca = S.qzBusca.trim().toLowerCase();
+    let L = Q;
+    if (busca) L = L.filter((q) => `${q.nome || ""} ${q.instagram || ""} ${q.email || ""}`.toLowerCase().includes(busca));
+    const card = (q) => {
+      const et = etQ(q), r = q.respostas || {};
+      return `<div class="card qcard${q.perdido ? " lost" : ""}" draggable="true" data-qid="${esc(q.id)}">
+        <button type="button" class="abre" data-act="openQ" data-id="${esc(q.id)}">${esc(q.nome || "Sem nome")}</button>
+        <span class="ln"><span class="nota f${faixaN(q.nota)}">${esc(q.nota)}/10</span>${q.nicho ? esc(q.nicho) : ""}${q.instagram ? " · " + esc(q.instagram) : ""}</span>
+        ${r["Maior problema"] ? `<span class="ln qfoco">${esc(semPonto(r["Maior problema"]))}</span>` : ""}
+        <span class="ln">${r["Verba mensal"] ? `<span class="chip${verbaAlta(q) ? " gold" : ""}">${esc(semPonto(r["Verba mensal"]))}</span>` : ""}<span class="mono">${fmtD(String(q.chegouEm || "").slice(0, 10))}</span>${q.perdido ? `<span class="chip">perdido</span>` : ""}</span>
+        <span class="mv"><button type="button" data-act="moveQ" data-id="${esc(q.id)}" data-dir="-1" aria-label="Voltar uma etapa" ${et === 1 ? "disabled" : ""}>‹</button><button type="button" data-act="moveQ" data-id="${esc(q.id)}" data-dir="1" aria-label="Avançar uma etapa" ${et === FECHADO_Q ? "disabled" : ""}>›</button></span>
+      </div>`;
+    };
+    const ativos = L.filter((q) => !q.perdido);
+    // dentro de cada etapa: quem tem verba de R$ 1.000+ primeiro, depois o mais recente
+    const ord = (a, b) => (verbaAlta(b) - verbaAlta(a)) || String(b.chegouEm || "").localeCompare(String(a.chegouEm || ""));
+    let cols = ETAPAS_Q.map((et, i) => {
+      const arr = ativos.filter((q) => etQ(q) === i + 1).sort(ord);
+      return `<div class="col${i === FECHADO_Q - 1 ? " won" : ""}" data-etapa="${i + 1}"><div class="col-h"><b>${i + 1}. ${et}</b><span>${arr.length}</span></div>${arr.map(card).join("") || `<div class="col-empty">${i === 0 ? (Q.length ? "Nenhum lead novo." : "Os leads do Vendômetro aparecem aqui.") : "Arraste um lead para cá."}</div>`}</div>`;
+    }).join("");
+    if (S.qzPerdidos) {
+      const perd = L.filter((q) => q.perdido);
+      cols += `<div class="col"><div class="col-h"><b>Perdidos</b><span>${perd.length}</span></div>${perd.map(card).join("") || `<div class="col-empty">Nenhum.</div>`}</div>`;
+    }
+    $("#qzBoard").innerHTML = cols;
+  }
+  function moveQ(id, et) {
+    const q = S.quiz.find((x) => x.id === id); if (!q) return;
+    et = Math.min(FECHADO_Q, Math.max(1, et)); if (et === etQ(q)) return;
+    const body = { etapa: et, atualizadoEm: Date.now() };
+    if (et >= 2 && !q.ultimoContato) body.ultimoContato = today();
+    write((db) => db.doc("quiz/" + id).update(body), `${q.nome || "Lead"} foi para ${ETAPAS_Q[et - 1]}.`);
+  }
+  function openQ(id) {
+    if (!S.quiz.find((x) => x.id === id)) return;
+    S.drawerQ = { id }; fillQ();
+    $("#drawerQ").hidden = false;
+    $("#dqDelete").dataset.del = "quiz:" + id; $("#dqDelete").textContent = "Excluir lead"; $("#dqDelete").classList.remove("armed");
+  }
+  function fillQ() {
+    const q = S.quiz.find((x) => x.id === (S.drawerQ && S.drawerQ.id)); if (!q) { closeQ(); return; }
+    const r = q.respostas || {}, et = etQ(q), o = q.origem || {}, tel = dig(q.whatsapp);
+    $("#dqTitle").textContent = q.nome || "Lead do quiz";
+    $("#dqBody").innerHTML = `
+      <div class="contato">
+        ${zapLink(q) ? `<a class="btn gold" href="${esc(zapLink(q))}" target="_blank" rel="noopener" data-act="qzZap" data-id="${esc(q.id)}">Chamar no WhatsApp</a>` : ""}
+        ${tel ? `<a class="btn" href="tel:+${esc(tel)}">Ligar</a>` : ""}
+        ${q.email ? `<a class="btn" href="mailto:${esc(q.email)}?subject=${encodeURIComponent("Seu resultado no Vendômetro")}">E-mail</a>` : ""}
+        ${q.instagram ? `<a class="btn" href="https://instagram.com/${esc(String(q.instagram).replace(/^@/, ""))}" target="_blank" rel="noopener">Instagram</a>` : ""}
+      </div>
+      <dl class="resp">
+        <div><dt>Nota</dt><dd><span class="nota f${faixaN(q.nota)}">${esc(q.nota)}/10</span> ${esc(q.faixa || "")}</dd></div>
+        <div><dt>E-mail</dt><dd style="user-select:all">${esc(q.email || "—")}</dd></div>
+        <div><dt>WhatsApp</dt><dd style="user-select:all">${esc(fone(q.whatsapp) || "—")}</dd></div>
+        <div><dt>Negócio</dt><dd>${esc(q.nicho || "—")}</dd></div>
+        ${PERG_Q.map((k) => `<div><dt>${esc(k)}</dt><dd>${esc(semPonto(r[k]) || "—")}</dd></div>`).join("")}
+        <div><dt>Chegou em</dt><dd>${esc(fmtD(String(q.chegouEm || "").slice(0, 10)))}${o.utm_content ? " · anúncio " + esc(o.utm_content) : o.utm_source ? " · " + esc(o.utm_source) : ""}</dd></div>
+      </dl>
+      <div class="f"><span class="muted" style="font-size:12px;font-weight:500">Etapa</span><div class="seg seis" role="radiogroup" aria-label="Etapa">${ETAPAS_Q.map((e, i) => `<label><input type="radio" name="dqEtapa" value="${i + 1}" ${et === i + 1 ? "checked" : ""}><span>${i + 1}. ${e}</span></label>`).join("")}</div></div>
+      <div class="form-grid">
+        <label class="f">Último contato<span class="inline"><input class="in" id="dqUltimo" type="date" value="${esc(q.ultimoContato || "")}"><button class="btn sm" type="button" data-act="dqHoje">Hoje</button></span></label>
+        <label class="f">Próximo passo<input class="in" id="dqPasso" value="${esc(q.proximoPasso || "")}" placeholder="Marcar a call para quinta"></label>
+        <label class="f full">Observações<textarea class="in" id="dqObs">${esc(q.obs || "")}</textarea></label>
+        <label class="f" style="display:flex;align-items:center;gap:8px;color:var(--ink)"><input type="checkbox" class="check" id="dqPerdido" ${q.perdido ? "checked" : ""}> Perdido</label>
+        <label class="f">Motivo da perda<input class="in" id="dqMotivo" value="${esc(q.motivo || "")}" placeholder="Sem verba agora, já tem agência…"></label>
+      </div>
+      ${et === FECHADO_Q && !q.clienteId ? `<div class="panel" style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap"><span>Fechou? Leve para a aba Clientes para seguir o checklist de produção.</span><button class="btn gold sm" type="button" data-act="qzCliente" data-id="${esc(q.id)}">Levar para Clientes</button></div>` : q.clienteId ? `<span class="chip ok">já está em Clientes</span>` : ""}`;
+  }
+  function closeQ() { $("#drawerQ").hidden = true; S.drawerQ = null; }
+  async function saveQ() {
+    const id = S.drawerQ && S.drawerQ.id; if (!id) return;
+    const body = { etapa: Number((document.querySelector('input[name="dqEtapa"]:checked') || {}).value || 1),
+      ultimoContato: $("#dqUltimo").value, proximoPasso: $("#dqPasso").value.trim(), obs: $("#dqObs").value.trim(),
+      perdido: $("#dqPerdido").checked, motivo: $("#dqMotivo").value.trim(), atualizadoEm: Date.now() };
+    const ok = await write((db) => db.doc("quiz/" + id).update(body), "Lead salvo.");
+    if (ok) closeQ();
+  }
+  async function toCliente(id) {
+    const q = S.quiz.find((x) => x.id === id); if (!q) return;
+    const t = today();
+    await write(async (db) => {
+      const ref = db.collection("leads").doc();
+      await ref.set({ empresa: q.instagram || q.nome || "Lead do quiz", nicho: "Outro", dono: q.nome || "", whatsapp: fone(q.whatsapp), instagram: q.instagram || "",
+        origem: "Anúncio da Pixel", anuncia: "", etapa: 5, pacote: "trafego", valor: null, primeiroContato: String(q.chegouEm || "").slice(0, 10) || t,
+        ultimoContato: t, proximoPasso: "", obs: `Veio do Vendômetro (nota ${q.nota}/10). E-mail: ${q.email || "—"}`, perdido: false, motivo: "",
+        prod: {}, noAr: "", criadoEm: Date.now(), fechadoEm: t });
+      await db.doc("quiz/" + id).update({ clienteId: ref.id });
+    }, "Pronto: o cliente está na aba Clientes.");
+  }
+
+  // ---------- PROSPECÇÃO (módulo prospeccao/, coleção "prospeccao") ----------
+  // O Claude importa a pesquisa e a escrita; status, datas, observações e histórico só mudam aqui.
+  const ST_P = ["Novo", "Mensagem enviada", "Follow-up 1 enviado", "Follow-up 2 enviado", "Respondeu", "Em conversa",
+    "Reunião marcada", "Proposta enviada", "Fechou", "Não agora", "Sem resposta", "Sem interesse", "Não é WhatsApp"];
+  // dias até o próximo contato quando o status muda (null apaga a data; quem não está aqui não mexe)
+  const PROX_P = { "Novo": null, "Mensagem enviada": 3, "Follow-up 1 enviado": 4, "Follow-up 2 enviado": 7, "Respondeu": 0,
+    "Em conversa": 2, "Proposta enviada": 3, "Não agora": 30, "Fechou": null, "Sem resposta": null, "Sem interesse": null, "Não é WhatsApp": null };
+  const ENV_P = ST_P.filter((s) => s !== "Novo" && s !== "Não é WhatsApp");
+  const RESP_P = ["Respondeu", "Em conversa", "Reunião marcada", "Proposta enviada", "Fechou", "Não agora", "Sem interesse"];
+  const ETAPA_P = { "Respondeu": 2, "Em conversa": 2, "Reunião marcada": 3, "Proposta enviada": 4, "Fechou": 5 };
+  const NICHO_P = { "Moda": "Moda e acessórios", "Veículos": "Loja de carro", "Imóveis": "Corretor de imóveis", "Escolas": "Escola e curso" };
+  const ORDEM_P = ["Responder hoje", "Follow-up 1", "Follow-up 2", "Retomar", "Encerrar", "Enviar"];
+  const TIT_P = { "Responder hoje": "Responder hoje", "Follow-up 1": "Follow-up 1 · 3 dias depois do envio", "Follow-up 2": "Follow-up 2 · a despedida",
+    "Retomar": "Retomar", "Encerrar": "Encerrar", "Enviar": "Enviar hoje · maior prioridade primeiro" };
+  const BTN_P = { "Mensagem enviada": "Enviei", "Follow-up 1 enviado": "Enviei o follow-up", "Follow-up 2 enviado": "Enviei a despedida", "Sem resposta": "Marcar sem resposta" };
+  const RETOMA_P = { "Proposta enviada": "Proposta sem resposta. Pergunte o que ficou em dúvida.", "Não agora": "Pediu para falar depois. Retome com uma ideia nova.",
+    "Reunião marcada": "Dia da reunião. Confirme o horário.", "Em conversa": "Conversa parada. Retome." };
+  const stP = (p) => (ST_P.includes(p.status) ? p.status : "Novo");
+  const diaUtil = (s) => (parse(s).getDay() === 0 ? addDays(s, 1) : s);   // domingo vira segunda
+  const chatP = (p, txt) => (dig(p.whatsapp).length >= 12 ? "https://wa.me/" + dig(p.whatsapp) + (txt ? "?text=" + encodeURIComponent(txt) : "") : "");
+  const igP = (p) => String(p.instagram || "").replace(/^@/, "").split(/\s/)[0];
+  // canal desde 22/11: direct do Instagram para quem tem @; WhatsApp só para quem não tem
+  const dmP = (p) => (igP(p) ? "https://ig.me/m/" + igP(p) : "");
+  const linkP = (p, txt) => (igP(p) ? dmP(p) : chatP(p, txt));
+  function copiar(txt) {   // execCommand funciona dentro do clique mesmo quando a página não tem acesso à área de transferência
+    const ta = document.createElement("textarea"); ta.value = txt; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;opacity:0";
+    document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand("copy"); } catch (e) { ok = false; } ta.remove();
+    if (!ok && navigator.clipboard) { navigator.clipboard.writeText(txt).catch(() => {}); ok = true; }
+    return ok;
+  }
+  const passouP = (p) => new Set([...(Array.isArray(p.hist) ? p.hist.map((h) => h && h.s) : []), stP(p)]);
+  const temP = (p, lista) => { const s = passouP(p); return lista.some((x) => s.has(x)); };
+  const pctP = (a, b) => (b ? Math.round((100 * a) / b) + "%" : "—");
+  const grpP = (p) => { const s = stP(p); return s === "Novo" ? "novo" : ["Mensagem enviada", "Follow-up 1 enviado", "Follow-up 2 enviado"].includes(s) ? "andamento"
+    : RESP_P.includes(s) && s !== "Sem interesse" ? "resp" : "fim"; };
+
+  function filaP() {
+    const t = today(), itens = [];
+    S.prosp.forEach((p) => {
+      if (p.leadId) return;   // já está no funil de vendas
+      const st = stP(p), venceu = !validDate(p.proximo) || p.proximo <= t;
+      if (st === "Respondeu") itens.push({ a: "Responder hoje", p, nota: p.obs || `Responda ainda hoje. Se pediu o material, peça ao Claude: "monta a entrega de ${p.empresa}".`, url: linkP(p, "") });
+      else if (st === "Mensagem enviada" && venceu) itens.push({ a: "Follow-up 1", p, txt: p.fu1, k: "fu1", url: linkP(p, p.fu1), prox: "Follow-up 1 enviado" });
+      else if (st === "Follow-up 1 enviado" && venceu) itens.push({ a: "Follow-up 2", p, txt: p.fu2, k: "fu2", url: linkP(p, p.fu2), prox: "Follow-up 2 enviado" });
+      else if (st === "Follow-up 2 enviado" && venceu) itens.push({ a: "Encerrar", p, nota: "Sem resposta depois dos 2 follow-ups. Marque sem resposta e não chame de novo.", url: "", prox: "Sem resposta" });
+      else if (RETOMA_P[st] && validDate(p.proximo) && p.proximo <= t) itens.push({ a: "Retomar", p, nota: (p.obs ? p.obs + " · " : "") + RETOMA_P[st], url: linkP(p, "") });
+    });
+    // desde 24/11 o André escolhe quem abordar na aba Lojas e escreve a mensagem: a fila só traz retornos
+    return itens.sort((a, b) => ORDEM_P.indexOf(a.a) - ORDEM_P.indexOf(b.a));
+  }
+  function mudaP(p, st) {
+    const t = today();
+    const body = { status: st, atualizadoEm: Date.now(), hist: [...(Array.isArray(p.hist) ? p.hist : []), { s: st, em: t }] };
+    if (ENV_P.includes(st) && !validDate(p.enviadoEm)) body.enviadoEm = t;
+    if (st === "Novo") body.enviadoEm = "";
+    if (st in PROX_P) body.proximo = PROX_P[st] === null ? "" : diaUtil(addDays(t, PROX_P[st]));
+    return body;
+  }
+  function setP(id, st) {
+    const p = S.prosp.find((x) => x.id === id); if (!p || stP(p) === st) return;
+    const b = mudaP(p, st);
+    write((db) => db.doc("prospeccao/" + id).update(b), `${p.empresa || "Lead"}: ${st}${b.proximo ? ". Próximo contato em " + fmtD(b.proximo) : ""}.`);
+  }
+
+  function renderProsp() {
+    const P = S.prosp;
+    const env = P.filter((p) => temP(p, ENV_P)).length, resp = P.filter((p) => temP(p, RESP_P)).length;
+    const cnt = [["Lojas", P.length], ["Ainda não abordadas", P.filter((p) => stP(p) === "Novo").length], ["Abordadas", env],
+      ["Responderam", resp], ["Taxa de resposta", pctP(resp, env)], ["No funil de vendas", P.filter((p) => p.leadId).length]];
+    $("#pCounters").innerHTML = cnt.map(([k, v]) => `<div class="counter"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("");
+    $("#pModo").innerHTML = [["lojas", "Lojas"], ["fila", "Retornos do dia"], ["placar", "Placar"]]
+      .map(([k, l]) => `<button type="button" data-pm="${k}" aria-pressed="${S.pModo === k}">${l}</button>`).join("");
+    $("#pFila").hidden = S.pModo !== "fila"; $("#pTodos").hidden = S.pModo !== "lojas"; $("#pPlacar").hidden = S.pModo !== "placar";
+    if (!P.length) {
+      $("#pFila").hidden = false; $("#pTodos").hidden = true; $("#pPlacar").hidden = true;
+      $("#pFila").innerHTML = `<div class="empty"><strong>Nenhuma loja na prospecção ainda.</strong>Peça ao Claude para captar leads: ele pesquisa as empresas no Google Maps e traz para cá o que cada uma tem e o que falta.</div>`;
+      return;
+    }
+    if (S.pModo === "fila") renderFilaP(); else if (S.pModo === "lojas") renderTodosP(); else renderPlacarP();
+  }
+  function itemP(x) {
+    const p = x.p, cls = { "Responder hoje": "responder", "Follow-up 1": "fu", "Follow-up 2": "fu", "Retomar": "fu" }[x.a] || "";
+    const chips = [`<span class="pq-acao ${cls}">${esc(x.a)}</span>`, `<span class="chip">${esc(p.frente || "")}</span>`,
+      p.nota ? `<span class="chip${p.nota === "Quente" ? " gold" : ""}">${esc(p.nota)} · ${esc(p.prioridade ?? "")}</span>` : "",
+      p.nicho ? `<span>${esc(p.nicho)}</span>` : "", validDate(p.enviadoEm) ? `<span class="chip">enviada ${fmtD(p.enviadoEm)}</span>` : "",
+      x.a === "Enviar" && p.semGancho ? `<span class="chip red">sem gancho: pesquise antes de enviar</span>` : "",
+      igP(p) ? `<span class="chip">@${esc(igP(p))}</span>` : `<span class="chip">WhatsApp</span>`].join("");
+    const corrido = String(x.txt || "").replace(/\s+/g, " ").trim();
+    const corpo = x.nota ? `<div class="pq-nota">${esc(x.nota)}</div>`
+      : corrido ? `<details class="pq-msg"><summary>${esc(corrido.slice(0, 120))}${corrido.length > 120 ? "…" : ""}</summary><p>${esc(x.txt)}</p></details>` : "";
+    const zap = !x.url ? ""
+      : igP(p) ? `<button class="btn sm gold" type="button" data-act="pDm" data-id="${esc(p.id)}">Abrir o direct</button>`
+      : `<a class="btn sm gold" href="${esc(x.url)}" target="_blank" rel="noopener">${x.txt ? "Abrir com a mensagem" : "Abrir conversa"}</a>`;
+    const feito = x.prox ? `<button class="btn sm primary" type="button" data-act="pSt" data-id="${esc(p.id)}" data-st="${esc(x.prox)}">${esc(BTN_P[x.prox])}</button>` : "";
+    const resp = ["Follow-up 1", "Follow-up 2", "Encerrar"].includes(x.a) ? `<button class="btn sm" type="button" data-act="pSt" data-id="${esc(p.id)}" data-st="Respondeu">Respondeu</button>` : "";
+    return `<div class="row"><div class="main"><div class="title">${esc(p.empresa || "Sem nome")} <span class="muted" style="font-weight:400">· ${esc(p.cidade || "")}</span></div>
+      <div class="meta">${chips}</div>${corpo}</div>
+      <div class="acts">${zap}${feito}${resp}<button class="btn sm ghost" type="button" data-act="openP" data-id="${esc(p.id)}">Abrir</button></div></div>`;
+  }
+  function renderFilaP() {
+    const itens = filaP();
+    if (!itens.length) { $("#pFila").innerHTML = `<div class="empty"><strong>Fila vazia.</strong>Nenhum envio, follow-up ou resposta pendente hoje.</div>`; return; }
+    $("#pFila").innerHTML = ORDEM_P.map((a) => [a, itens.filter((x) => x.a === a)]).filter((g) => g[1].length)
+      .map(([a, arr]) => `<div class="group-h${a === "Responder hoje" ? " red" : ""}">${esc(TIT_P[a])} · ${arr.length}</div><div class="rows">${arr.map(itemP).join("")}</div>`).join("");
+  }
+  const listaP = (s) => String(s || "").split(/;\s*/).map((x) => x.trim()).filter(Boolean);
+  // cartão da loja: o que ela tem e o que falta, para o André escrever a própria abordagem
+  function lojaP(p) {
+    const ig = igP(p), site = /^https?:/.test(p.site || "") ? p.site : "", st = stP(p), t = today();
+    const venc = validDate(p.proximo) && p.proximo <= t;
+    const linha = (k, v) => (v ? `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>` : "");
+    const chips = (arr, cls) => arr.length ? arr.map((x) => `<span class="chip${cls}">${esc(x)}</span>`).join("") : `<span class="muted">nada anotado</span>`;
+    const google = [p.avaliacao ? `nota ${p.avaliacao} (${p.avaliacoes || 0} avaliações)` : "", p.posicao || ""].filter(Boolean).join(" · ");
+    const dm = ig ? `<button class="btn sm gold" type="button" data-act="pDm" data-id="${esc(p.id)}">Abrir o direct</button>`
+      : chatP(p, "") ? `<a class="btn sm gold" href="${esc(chatP(p, ""))}" target="_blank" rel="noopener">Abrir o WhatsApp</a>` : "";
+    return `<article class="loja">
+      <div class="lj-h"><div><h3>${esc(p.empresa || "Sem nome")}</h3><div class="sub">${esc(p.nicho || "")} · ${esc(p.cidade || "")}${ig ? ` · @${esc(ig)}` : ""}</div></div>
+        <span class="chip${grpP(p) === "resp" ? " ok" : st === "Novo" ? "" : " gold"}">${esc(st === "Novo" ? "Não abordada" : st)}</span></div>
+      <div class="lj-tf"><div><b>Tem</b><div class="chips">${chips(listaP(p.tem), "")}</div></div><div><b>Falta</b><div class="chips">${chips(listaP(p.falta), " gold")}</div></div></div>
+      <dl class="resp">${linha("Site", site ? site.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "") + (p.siteCelular ? " · " + p.siteCelular : "") : "não tem")}${linha("Anúncios na Meta", p.anuncios)}${linha("Google Ads", p.googleAds)}${linha("No Google", google)}${linha("Oferta que encaixa", p.oferta)}</dl>
+      ${p.resumo ? `<details class="pq-msg"><summary>Resumo e o que eu vi</summary><p>${esc(p.resumo + (p.gancho ? "\n\n" + p.gancho : ""))}</p></details>` : ""}
+      ${validDate(p.proximo) && st !== "Novo" ? `<div class="sub${venc ? " red" : ""}">próximo contato ${fmtD(p.proximo)}</div>` : ""}
+      <div class="acts">${dm}${ig ? `<a class="btn sm" href="https://instagram.com/${esc(ig)}" target="_blank" rel="noopener">Ver perfil</a>` : ""}${site ? `<a class="btn sm" href="${esc(site)}" target="_blank" rel="noopener">Site</a>` : ""}
+        ${st === "Novo" ? `<button class="btn sm primary" type="button" data-act="pSt" data-id="${esc(p.id)}" data-st="Mensagem enviada">Mandei mensagem</button>` : ""}
+        <button class="btn sm ghost" type="button" data-act="openP" data-id="${esc(p.id)}">Detalhes</button></div>
+    </article>`;
+  }
+  function renderTodosP() {
+    const F = [["Local", "Macapá e Santana"], ["Nacional", "Fora do Amapá"], ["todas", "Todas"]];
+    const G = [["todos", "Todas"], ["novo", "Não abordadas"], ["andamento", "Abordadas"], ["resp", "Responderam"], ["fim", "Encerradas"]];
+    $("#pFiltros").innerHTML = F.map(([k, l]) => `<button type="button" data-pf="${k}" aria-pressed="${S.pFrente === k}">${l}</button>`).join("")
+      + `<span class="fsep" aria-hidden="true"></span>` + G.map(([k, l]) => `<button type="button" data-pg="${k}" aria-pressed="${S.pGrupo === k}">${l}</button>`).join("");
+    const busca = S.pBusca.trim().toLowerCase();
+    let L = S.prosp;
+    if (S.pFrente !== "todas") L = L.filter((p) => p.frente === S.pFrente);
+    if (S.pGrupo !== "todos") L = L.filter((p) => grpP(p) === S.pGrupo);
+    if (busca) L = L.filter((p) => `${p.empresa || ""} ${p.cidade || ""} ${p.nicho || ""} ${p.categoria || ""}`.toLowerCase().includes(busca));
+    L = [...L].sort((a, b) => (Number(b.prioridade) || 0) - (Number(a.prioridade) || 0));
+    $("#pLista").innerHTML = L.length ? L.map(lojaP).join("") : `<div class="empty"><strong>Nenhuma loja neste filtro.</strong>Troque os filtros acima.</div>`;
+  }
+  function renderPlacarP() {
+    const P = S.prosp;
+    const cab = ["", "Leads", "Enviadas", "Responderam", "Taxa de resposta", "Reunião", "Proposta", "Fechou"];
+    const linha = (nome, ls) => { const e = ls.filter((p) => temP(p, ENV_P)).length, r = ls.filter((p) => temP(p, RESP_P)).length;
+      return [nome, ls.length, e, r, pctP(r, e), ls.filter((p) => temP(p, ["Reunião marcada", "Proposta enviada", "Fechou"])).length,
+        ls.filter((p) => temP(p, ["Proposta enviada", "Fechou"])).length, ls.filter((p) => temP(p, ["Fechou"])).length]; };
+    const por = (f) => P.reduce((g, p) => { const k = f(p) || "(sem)"; (g[k] = g[k] || []).push(p); return g; }, {});
+    const tabela = (titulo, linhas, nota, cabs) => `<section class="panel"><h2>${esc(titulo)}</h2><div class="tbwrap"><table class="tb"><thead><tr>${(cabs || cab).map((c) => `<th scope="col">${esc(c)}</th>`).join("")}</tr></thead><tbody>${linhas.map((l) => `<tr>${l.map((v) => `<td>${esc(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>${nota ? `<div class="fnote">${esc(nota)}</div>` : ""}</section>`;
+    const fr = por((p) => p.frente), ni = por((p) => `${p.frente} · ${p.nicho}`), no = por((p) => p.nota), ga = por((p) => (p.semGancho ? "Sem gancho" : "Com gancho"));
+    const ordem = (g, pref) => Object.keys(g).sort((a, b) => ((pref || []).indexOf(a) + 1 || 99) - ((pref || []).indexOf(b) + 1 || 99) || a.localeCompare(b)).map((k) => linha(k, g[k]));
+    // semana a semana, pelo histórico de cada lead (cada lead conta uma vez por tipo de mudança na semana)
+    const sem = {};
+    const segunda = (s) => { const d = parse(s); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return iso(d); };
+    P.forEach((p) => (Array.isArray(p.hist) ? p.hist : []).forEach((h) => {
+      if (!h || !validDate(h.em)) return;
+      const k = segunda(h.em), w = (sem[k] = sem[k] || { env: new Set(), fu: new Set(), resp: new Set(), reu: new Set(), fec: new Set() });
+      if (h.s === "Mensagem enviada") w.env.add(p.id);
+      if (/^Follow-up/.test(h.s)) w.fu.add(p.id + h.s);
+      if (h.s === "Respondeu") w.resp.add(p.id);
+      if (h.s === "Reunião marcada") w.reu.add(p.id);
+      if (h.s === "Fechou") w.fec.add(p.id);
+    }));
+    const semanas = Object.keys(sem).sort().reverse().map((k) => { const w = sem[k]; return [`semana de ${fmtD(k)}`, w.env.size, w.fu.size, w.resp.size, w.reu.size, w.fec.size]; });
+    $("#pPlacar").innerHTML = tabela("Por frente", [...ordem(fr, ["Local", "Nacional"]), linha("Total", P)])
+      + tabela("Por nicho", ordem(ni))
+      + tabela("Por nota", ordem(no, ["Quente", "Morno", "Frio"]), "Se os Quentes não responderem mais que os Mornos, a pontuação da prioridade precisa de ajuste.")
+      + tabela("Com gancho e sem gancho", ordem(ga, ["Com gancho", "Sem gancho"]))
+      + (semanas.length ? tabela("Semana a semana", semanas, "", ["", "Enviadas", "Follow-ups", "Respostas", "Reuniões", "Fechou"])
+        : `<section class="panel"><h2>Semana a semana</h2><div class="empty">Começa a contar quando o primeiro status mudar.</div></section>`);
+  }
+
+  // gaveta do lead da prospecção
+  function openP(id) {
+    if (!S.prosp.find((x) => x.id === id)) return;
+    S.drawerP = { id, dirty: false }; fillP();
+    $("#drawerP").hidden = false;
+    $("#dpDelete").dataset.del = "prospeccao:" + id; $("#dpDelete").textContent = "Excluir lead"; $("#dpDelete").classList.remove("armed");
+  }
+  function fillP() {
+    const p = S.prosp.find((x) => x.id === (S.drawerP && S.drawerP.id)); if (!p) { closeP(); return; }
+    const st = stP(p);
+    S.drawerP.st0 = st; S.drawerP.prox0 = p.proximo || "";
+    $("#dpTitle").textContent = p.empresa || "Lead da prospecção";
+    const dado = (k, v) => (v ? `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>` : "");
+    const bloco = (k, v) => (v ? `<div class="f"><span class="muted" style="font-size:12px;font-weight:500">${esc(k)}</span><p class="pq-txt">${esc(v)}</p></div>` : "");
+    const abrir = chatP(p, st === "Novo" ? p.mensagem : "");
+    const funil = p.leadId ? `<span class="chip ok">já está no funil de vendas (aba Leads)</span>`
+      : RESP_P.includes(st) && st !== "Sem interesse" && st !== "Não agora" ? `<div class="panel" style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap"><span>A conversa andou? Leve para o funil de vendas e siga até o fechamento na aba Leads.</span><button class="btn gold sm" type="button" data-act="pLead" data-id="${esc(p.id)}">Levar para o funil de vendas</button></div>` : "";
+    const hist = (Array.isArray(p.hist) ? p.hist : []).filter((h) => h && h.s);
+    $("#dpBody").innerHTML = `
+      <div class="contato">
+        ${igP(p) ? `<button class="btn gold" type="button" data-act="pDm" data-id="${esc(p.id)}">Abrir o direct</button>`
+          : abrir ? `<a class="btn gold" href="${esc(abrir)}" target="_blank" rel="noopener">${st === "Novo" ? "Abrir com a mensagem" : "Abrir conversa"}</a>` : ""}
+        ${igP(p) ? `<a class="btn" href="https://instagram.com/${esc(igP(p))}" target="_blank" rel="noopener">Ver perfil</a>` : ""}
+        ${/^https?:/.test(p.site || "") ? `<a class="btn" href="${esc(p.site)}" target="_blank" rel="noopener">Site</a>` : ""}
+      </div>
+      <div class="meta" style="display:flex;flex-wrap:wrap;gap:6px;font-size:13px;color:var(--muted)"><span class="chip">${esc(p.frente || "")}</span>${p.nota ? `<span class="chip${p.nota === "Quente" ? " gold" : ""}">${esc(p.nota)} · ${esc(p.prioridade ?? "")}</span>` : ""}<span>${esc(p.nicho || "")} · ${esc(p.cidade || "")}</span>${p.semGancho ? `<span class="chip red">sem gancho</span>` : ""}</div>
+      <div class="form-grid">
+        <label class="f">Status<select class="in" id="dpStatus">${opts(ST_P, st)}</select></label>
+        <label class="f">Próximo contato<input class="in" id="dpProx" type="date" value="${esc(p.proximo || "")}"></label>
+        <label class="f full">Observações (cole aqui o que o lead respondeu)<textarea class="in" id="dpObs">${esc(p.obs || "")}</textarea></label>
+      </div>
+      <div class="fnote">Ao mudar o status, o próximo contato se ajusta: 3 dias depois do envio, mais 4 depois do 1º follow-up e mais 7 depois do 2º. Em conversa volta em 2 dias, proposta em 3 e "não agora" em 30. Em reunião marcada, escreva a data da reunião.</div>
+      ${funil}
+      ${bloco("Resumo", p.resumo)}${bloco("Gancho e fontes", p.gancho)}${bloco("Mensagem", p.mensagem)}${bloco("Follow-up 1", p.fu1)}${bloco("Follow-up 2", p.fu2)}${bloco("Oportunidades", p.oportunidades)}${bloco("Oferta", p.oferta)}
+      <dl class="resp">
+        ${dado("Telefone", p.telefone)}${dado("Telefone comercial", p.telComercial)}${dado("Telefone CNPJ", p.telCnpj)}${dado("Dono", p.dono)}${dado("Empresa na Receita", p.receita)}${dado("CNPJ", p.cnpj)}
+        ${dado("Avaliação no Google", p.avaliacao ? `${p.avaliacao} (${p.avaliacoes || 0} avaliações)` : "")}${dado("Posição no Google", p.posicao)}${dado("Anúncios na Meta", p.anuncios)}${dado("Google Ads", p.googleAds)}
+        ${dado("Site no celular", p.siteCelular)}${dado("Tem", p.tem)}${dado("Falta", p.falta)}${dado("Motivos da prioridade", p.motivos)}${dado("Enviado em", validDate(p.enviadoEm) ? fmtD(p.enviadoEm) : "")}${dado("Lote", p.lote)}
+      </dl>
+      ${hist.length ? `<div class="f"><span class="muted" style="font-size:12px;font-weight:500">Histórico</span><div class="pq-hist">${hist.map((h) => `<span><span class="mono">${fmtD(h.em)}</span> · ${esc(h.s)}</span>`).join("")}</div></div>` : ""}`;
+  }
+  function closeP() { $("#drawerP").hidden = true; S.drawerP = null; }
+  async function saveP() {
+    const d = S.drawerP; if (!d) return;
+    const p = S.prosp.find((x) => x.id === d.id); if (!p) return;
+    const st = $("#dpStatus").value, prox = $("#dpProx").value;
+    const body = st !== d.st0 ? mudaP(p, st) : { atualizadoEm: Date.now() };
+    body.obs = $("#dpObs").value.trim();
+    if (prox !== d.prox0) body.proximo = validDate(prox) ? prox : "";
+    const ok = await write((db) => db.doc("prospeccao/" + d.id).update(body), "Lead salvo.");
+    if (ok) closeP();
+  }
+  async function toLeadP(id) {
+    const p = S.prosp.find((x) => x.id === id); if (!p || p.leadId) return;
+    const t = today(), et = ETAPA_P[stP(p)] || 2, of = String(p.oferta || "");
+    const pacote = /Campanha de Natal/.test(of) ? "natal" : /Temporada/.test(of) ? "temporada" : /Express/.test(of) ? "express"
+      : /Gestão de Tráfego/.test(of) ? "trafego" : /Oferta Pronta/.test(of) ? "oferta" : "";
+    const body = { empresa: p.empresa || "Lead da prospecção", nicho: NICHOS.some((n) => n[0] === p.nicho) ? p.nicho : (NICHO_P[p.nicho] || "Outro"),
+      dono: String(p.dono || "").replace(/\s*\(.*\)\s*$/, ""), whatsapp: fone(p.whatsapp || p.telefone), instagram: igP(p) ? "@" + igP(p) : "",
+      origem: "Prospecção ativa", anuncia: /\d+ ativo/.test(String(p.anuncios || "")) ? "Sim" : "Não", etapa: et, pacote, valor: null,
+      primeiroContato: validDate(p.enviadoEm) ? p.enviadoEm : t, ultimoContato: t, proximoPasso: "",
+      obs: [`Veio da prospecção ativa (${p.frente || ""}, ${p.cidade || ""}).`, p.resumo, p.obs].filter(Boolean).join("\n\n"),
+      perdido: false, motivo: "", prod: {}, noAr: "", criadoEm: Date.now() };
+    if (et === 5) body.fechadoEm = t;
+    const ok = await write(async (db) => {
+      const ref = db.collection("leads").doc();
+      await ref.set(body);
+      await db.doc("prospeccao/" + id).update({ leadId: ref.id, atualizadoEm: Date.now() });
+    }, `Pronto: ${body.empresa} está na aba Leads, na etapa ${ETAPAS[et - 1]}.`);
+    if (ok) closeP();
+  }
+
+  // ---------- CALENDÁRIO (coleção "calendario") ----------
+  const segundaC = (s) => { const d = parse(s); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return iso(d); };
+  const semanaPadrao = () => { const t = today(); return parse(t).getDay() === 0 ? addDays(t, 1) : segundaC(t); }; // domingo abre a semana seguinte
+  const pilNome = (k) => (PIL_C.find((p) => p[0] === k) || [, ""])[1];
+  const etNome = (k) => (ETAPA_C.find((e) => e[0] === k) || [, ""])[1];
+  const stC = (p) => (ST_C.includes(p.status) ? p.status : "ideia");
+  const ordC = (a, b) => ((a.data || "") + (a.hora || "")).localeCompare((b.data || "") + (b.hora || ""));
+  const rotC = (p) => { const r = p.roteiro || ""; return p.roteiroTexto ? `<button type="button" class="rot-ler" data-act="openPost" data-id="${esc(p.id)}">ler roteiro</button>`
+    : !r ? "" : /^https?:\/\//.test(r) ? `<a class="rot" href="${esc(r)}" target="_blank" rel="noopener">abrir roteiro</a>`
+    : `<span class="rot" title="Arquivo na pasta do projeto">${esc(r)}</span>`; };
+  // markdown simples do roteiro: títulos, listas, citações, tabelas (uma linha por fileira), negrito, itálico e código
+  function mdC(src) {
+    const inl = (t) => esc(t).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/(^|[\s(])[*_]([^*_\n]+)[*_](?=[\s.,;:!?)]|$)/g, "$1<i>$2</i>");
+    let out = "", lista = "";
+    const fecha = () => { if (lista) { out += `</${lista}>`; lista = ""; } };
+    String(src || "").split(/\r?\n/).forEach((l) => {
+      let m;
+      if (!l.trim()) { fecha(); return; }
+      if ((m = l.match(/^(#{1,6})\s+(.*)/))) { fecha(); out += m[1].length <= 2 ? `<h4>${inl(m[2])}</h4>` : `<h5>${inl(m[2])}</h5>`; return; }
+      if (/^\s*(-{3,}|\*{3,})\s*$/.test(l)) { fecha(); out += "<hr>"; return; }
+      if (/^\s*\|/.test(l)) { fecha(); if (/^[\s|:-]+$/.test(l)) return; out += `<div class="tl">${l.split("|").map((c) => c.trim()).filter(Boolean).map(inl).join(" · ")}</div>`; return; }
+      if ((m = l.match(/^\s*>\s?(.*)/))) { fecha(); out += `<blockquote>${inl(m[1])}</blockquote>`; return; }
+      if ((m = l.match(/^\s*[-*]\s+(.*)/))) { if (lista !== "ul") { fecha(); out += "<ul>"; lista = "ul"; } out += `<li>${inl(m[1])}</li>`; return; }
+      if ((m = l.match(/^\s*\d+[.)]\s+(.*)/))) { if (lista !== "ol") { fecha(); out += "<ol>"; lista = "ol"; } out += `<li>${inl(m[1])}</li>`; return; }
+      fecha(); out += `<p>${inl(l)}</p>`;
+    });
+    fecha(); return out;
+  }
+  const stSel = (p) => `<select class="in st s-${stC(p)}" data-act="cSt" data-id="${esc(p.id)}" aria-label="Status de ${esc(p.titulo || "post")}">${opts(ST_C, stC(p))}</select>`;
+
+  function renderCal() {
+    const t = today();
+    if (!S.cWeek) S.cWeek = semanaPadrao();
+    const ini = S.cWeek, fim = addDays(ini, 6), quinta = addDays(ini, 3);
+    const mes = quinta.slice(0, 7), mesNome = MESES[Number(quinta.slice(5, 7)) - 1];
+    const C = [...S.cal].sort(ordC);
+    const doMes = C.filter((p) => String(p.data || "").slice(0, 7) === mes);
+    const daSemana = C.filter((p) => p.data >= ini && p.data <= fim);
+    const futuros = C.filter((p) => p.data >= t);
+    const cnt = [["Nesta semana", daSemana.length], [`Em ${mesNome}`, doMes.length],
+      ["Prontos para sair", futuros.filter((p) => ["arte", "agendado"].includes(stC(p))).length],
+      [`Postados em ${mesNome}`, doMes.filter((p) => stC(p) === "postado").length],
+      ["Vagas sem peça", futuros.filter((p) => p.vaga).length],
+      ["Atrasados", C.filter((p) => validDate(p.data) && p.data < t && stC(p) !== "postado").length]];
+    $("#cCounters").innerHTML = cnt.map(([k, v]) => `<div class="counter"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("");
+
+    // mix do mês: real (barra dourada) contra a meta 40/40/20 (tracejado)
+    $("#cMixH").textContent = `Mix de ${mesNome} · meta 40/40/20`;
+    const tot = doMes.length;
+    $("#cMix").innerHTML = ETAPA_C.map(([k, lb, meta]) => {
+      const n = doMes.filter((p) => p.etapa === k).length, pc = tot ? Math.round((100 * n) / tot) : 0;
+      return `<div class="frow"><span>${lb}</span><div class="ftrack" title="${n} posts · ${pc}% · meta ${meta}%"><div class="real" style="width:${pc}%"></div><div class="plan" style="width:${meta}%"></div></div><span class="n"><b>${n}</b> · ${pc}%</span></div>`;
+    }).join("") + `<div class="mixmeta">${PIL_C.map(([k, nm]) => `<span class="chip">${k} · ${esc(nm)} <b class="num">${doMes.filter((p) => p.pilar === k).length}</b></span>`).join("")}</div>
+      <div class="mixmeta">${FMT_C.map(([k, nm]) => [nm, doMes.filter((p) => p.formato === k).length]).filter((x) => x[1]).map(([nm, n]) => `<span class="chip">${esc(nm)} <b class="num">${n}</b></span>`).join("")}</div>
+      <div class="fnote">${tot ? `${tot} posts em ${mesNome}. Barra dourada = real; tracejado = meta.` : `Nenhum post em ${mesNome} ainda.`}</div>`;
+
+    // o que falta nos próximos 7 dias
+    const ate = addDays(t, 6);
+    const fila = C.filter((p) => validDate(p.data) && p.data <= ate && !["agendado", "postado"].includes(stC(p)));
+    $("#cFila").innerHTML = fila.length ? fila.slice(0, 12).map((p) => {
+      const atras = p.data < t;
+      return `<div class="todo-item"><div class="t"><b>${esc(p.titulo || "Post")}</b><span>${DIAS_C[(parse(p.data).getDay() + 6) % 7]} ${fmtD(p.data)}${p.hora ? " · " + esc(p.hora) : ""} · ${esc(FMT_CURTO[p.formato] || "")} · ${p.vaga ? "vaga sem peça" : esc(FALTA_C[stC(p)])}</span></div>${atras ? '<span class="tag red">atrasado</span>' : p.vaga ? '<span class="tag">vaga</span>' : `<span class="tag${stC(p) === "arte" ? " gold" : ""}">${esc(stC(p))}</span>`}<button class="btn sm ghost" data-act="openPost" data-id="${esc(p.id)}">Abrir</button></div>`;
+    }).join("") + (fila.length > 12 ? `<div class="fnote">E mais ${fila.length - 12}.</div>` : "")
+      : `<div class="empty"><strong>Nada pendente.</strong>Os posts dos próximos 7 dias estão agendados ou postados.</div>`;
+
+    $("#cWeekH").innerHTML = `${fmtD(ini)} a ${fmtD(fim)}<small>${daSemana.length} ${daSemana.length === 1 ? "post" : "posts"}</small>`;
+    $("#cModo").innerHTML = [["semana", "Semana"], ["lista", "Lista"]].map(([k, l]) => `<button type="button" data-cm="${k}" aria-pressed="${S.cModo === k}">${l}</button>`).join("");
+    $("#cSemana").hidden = S.cModo !== "semana"; $("#cLista").hidden = S.cModo !== "lista";
+    document.querySelectorAll('[data-act="cPrev"],[data-act="cNext"],[data-act="cHoje"]').forEach((b) => (b.hidden = S.cModo !== "semana"));
+
+    if (!S.cal.length) {
+      const vazio = `<div class="empty"><strong>Nenhum post no calendário ainda.</strong>Cada post aparece aqui no dia em que vai ao ar, com formato, pilar, etapa, pedido, status e o link do roteiro. Use "+ Novo post" para criar o primeiro.</div>`;
+      $("#cSemana").innerHTML = vazio; $("#cLista").innerHTML = vazio; return;
+    }
+    if (S.cModo === "semana") {
+      $("#cSemana").innerHTML = `<div class="week">${DIAS_C.map((dn, i) => {
+        const d = addDays(ini, i), ps = daSemana.filter((p) => p.data === d);
+        return `<div class="dayc${d === t ? " hoje" : ""}" data-dia="${d}"><div class="dayc-h"><b>${dn} ${fmtD(d)}</b><span class="${ps.length ? "cheio" : ""}">${ps.length ? ps.length + (ps.length === 1 ? " post" : " posts") : "sem post"}</span></div>${ps.map(cardC).join("") || (i === 6 ? "" : `<div class="col-empty">Arraste um post para cá.</div>`)}</div>`;
+      }).join("")}</div>`;
+    } else {
+      const grupos = {};
+      C.forEach((p) => { const k = validDate(p.data) ? segundaC(p.data) : "sem data"; (grupos[k] = grupos[k] || []).push(p); });
+      $("#cLista").innerHTML = `<div class="tbwrap"><table class="tb"><thead><tr>${["Dia", "Hora", "Formato", "Peça", "Pilar", "Etapa", "Pedido", "Status", "Roteiro"].map((c) => `<th scope="col" style="text-align:left">${c}</th>`).join("")}</tr></thead><tbody>${
+        Object.keys(grupos).sort().map((k) => `<tr class="wk-h"><td colspan="9">${k === "sem data" ? "Sem data" : `Semana de ${fmtD(k)} a ${fmtD(addDays(k, 6))} · ${grupos[k].length} posts`}</td></tr>` + grupos[k].map((p) =>
+          `<tr><td class="l">${validDate(p.data) ? DIAS_C[(parse(p.data).getDay() + 6) % 7] + " " + fmtD(p.data) : "—"}</td><td class="l">${esc(p.hora || "")}</td><td class="l"><span class="fmt ${esc(p.formato || "")}">${esc(FMT_CURTO[p.formato] || "—")}</span></td>
+          <td class="l"><button type="button" class="btn ghost sm" style="white-space:normal;text-align:left;padding:2px 4px;color:var(--ink);font-weight:${p.vaga ? 500 : 700}" data-act="openPost" data-id="${esc(p.id)}">${esc(p.titulo || "Post")}</button></td>
+          <td class="l">${esc(p.pilar || "")} · ${esc(pilNome(p.pilar))}</td><td class="l">${esc(etNome(p.etapa))}</td><td class="l">${esc(p.pedido || "")}</td><td class="l" style="min-width:120px">${stSel(p)}</td><td class="l">${rotC(p)}</td></tr>`).join("")).join("")
+      }</tbody></table></div>`;
+    }
+  }
+  function cardC(p) {
+    const st = stC(p);
+    return `<div class="post${p.vaga ? " vaga" : ""}${st === "postado" ? " feito" : ""}" draggable="true" data-pid="${esc(p.id)}">
+      <div class="hr"><span>${esc(p.hora || "—")}</span><span class="fmt ${esc(p.formato || "")}">${esc(FMT_CURTO[p.formato] || "—")}</span></div>
+      <button type="button" class="abre" data-act="openPost" data-id="${esc(p.id)}" title="${esc([pilNome(p.pilar), etNome(p.etapa), p.pedido ? "Pedido: " + p.pedido : ""].filter(Boolean).join(" · "))}">${esc(p.titulo || "Post")}</button>
+      ${p.roteiroTexto ? `<button type="button" class="rot-ler" data-act="openPost" data-id="${esc(p.id)}">ler roteiro</button>` : ""}
+      ${stSel(p)}
+    </div>`;
+  }
+  function openPost(id, preset) {
+    const p = id ? S.cal.find((x) => x.id === id) : null;
+    if (id && !p) return;
+    const d = p || { titulo: "", data: preset && preset.data ? preset.data : today(), hora: "12:00", formato: "estatico", pilar: "D", etapa: "topo", pedido: "", status: "ideia", roteiro: "", obs: "", vaga: false };
+    S.drawerC = { id: id || null };
+    $("#dcTitle").textContent = p ? (p.titulo || "Post") : "Novo post";
+    $("#dcDelete").hidden = !p;
+    $("#dcDelete").dataset.del = p ? "calendario:" + p.id : "";
+    $("#dcDelete").textContent = "Excluir post"; $("#dcDelete").classList.remove("armed");
+    const st = stC(d);
+    $("#formPost").innerHTML = `${p && p.roteiroTexto ? `
+      <details class="rtxt-box full" open><summary>Roteiro</summary><div class="rtxt">${mdC(p.roteiroTexto)}</div></details>` : ""}
+      <label class="f full">O que vai ao ar<input class="in" id="kTitulo" value="${esc(d.titulo)}" required placeholder="L1 · Conversa não é cliente"></label>
+      <label class="f">Dia<input class="in" id="kData" type="date" value="${esc(d.data || "")}" required></label>
+      <label class="f">Horário<input class="in" id="kHora" type="time" value="${esc(d.hora || "")}"></label>
+      <label class="f">Formato<select class="in" id="kFormato">${opts(FMT_C, d.formato)}</select></label>
+      <label class="f">Pilar<select class="in" id="kPilar">${opts(PIL_C.map(([k, n]) => [k, k + " · " + n]), d.pilar)}</select></label>
+      <div class="f full"><span>Etapa do funil</span><div class="seg st3" role="radiogroup" aria-label="Etapa do funil">${ETAPA_C.map(([k, lb]) => `<label><input type="radio" name="kEtapa" value="${k}" ${d.etapa === k ? "checked" : ""}><span>${lb}</span></label>`).join("")}</div></div>
+      <div class="f full"><span>Status</span><div class="seg st6" role="radiogroup" aria-label="Status">${ST_C.map((s) => `<label><input type="radio" name="kStatus" value="${s}" ${st === s ? "checked" : ""}><span>${s}</span></label>`).join("")}</div></div>
+      <label class="f full">Pedido ou palavra-chave<input class="in" id="kPedido" value="${esc(d.pedido || "")}" placeholder="RAIOX · Vendômetro no link da bio · envio ao sócio"></label>
+      <label class="f full">Roteiro (arquivo do projeto ou link)<input class="in" id="kRoteiro" value="${esc(d.roteiro || "")}" placeholder="14-banco-de-roteiros.md · L1"></label>
+      <label class="f full">Observações<textarea class="in" id="kObs">${esc(d.obs || "")}</textarea></label>
+      <label class="f full" style="display:flex;align-items:center;gap:8px;color:var(--ink)"><input type="checkbox" class="check" id="kVaga" ${d.vaga ? "checked" : ""}> Vaga: o espaço está reservado, mas a peça ainda não existe</label>`;
+    $("#drawerC").hidden = false;
+    if (!(p && p.roteiroTexto)) setTimeout(() => $("#kTitulo").focus(), 30); // com roteiro, abre na leitura (sem pular para o campo)
+  }
+  function closeC() { $("#drawerC").hidden = true; S.drawerC = null; }
+  async function savePost(e) {
+    e.preventDefault();
+    if (!S.drawerC) return;
+    const v = (id) => $(id).value.trim();
+    const body = { titulo: v("#kTitulo"), data: v("#kData"), hora: v("#kHora"), formato: v("#kFormato"), pilar: v("#kPilar"),
+      etapa: (document.querySelector('input[name="kEtapa"]:checked') || {}).value || "topo",
+      status: (document.querySelector('input[name="kStatus"]:checked') || {}).value || "ideia",
+      pedido: v("#kPedido"), roteiro: v("#kRoteiro"), obs: v("#kObs"), vaga: $("#kVaga").checked, atualizadoEm: Date.now() };
+    if (!body.titulo) { toast("Escreva o que vai ao ar."); return; }
+    if (!validDate(body.data)) { toast("Escolha o dia do post."); return; }
+    const id = S.drawerC.id, old = id ? S.cal.find((x) => x.id === id) : null;
+    body.criadoEm = (old && old.criadoEm) || Date.now();
+    if (old && old.roteiroTexto && body.roteiro === old.roteiro) body.roteiroTexto = old.roteiroTexto; // set() substitui o post inteiro: guarda o texto do roteiro
+    if (body.status === "postado" && !(old && old.postadoEm)) body.postadoEm = today(); else if (old && old.postadoEm) body.postadoEm = old.postadoEm;
+    const ok = await write((db) => (id ? db.doc("calendario/" + id) : db.collection("calendario").doc()).set(body), id ? "Post salvo." : "Post criado.");
+    if (ok) { closeC(); S.cWeek = segundaC(body.data); renderCal(); }
+  }
+  function setStC(id, st) {
+    const p = S.cal.find((x) => x.id === id); if (!p || stC(p) === st) return;
+    const b = { status: st, atualizadoEm: Date.now() };
+    if (st === "postado" && !p.postadoEm) b.postadoEm = today();
+    write((db) => db.doc("calendario/" + id).update(b), `${p.titulo || "Post"}: ${st}.`);
+  }
+  function moveC(id, dia) {
+    const p = S.cal.find((x) => x.id === id); if (!p || p.data === dia || !validDate(dia)) return;
+    write((db) => db.doc("calendario/" + id).update({ data: dia, atualizadoEm: Date.now() }), `${p.titulo || "Post"} foi para ${fmtD(dia)}.`);
+  }
+
+  // ---------- CLIENTES ----------
+  function renderClientes() {
+    const C = S.leads.map((l) => ({ l, ...leadInfo(l) })).filter((x) => x.fechado)
+      .sort((a, b) => (a.l.noAr || "9").localeCompare(b.l.noAr || "9"));
+    $("#clientsList").innerHTML = C.length ? C.map(({ l, valor }) => {
+      const p = pac(l.pacote);
+      const prod = l.prod || {};
+      const feitos = PROD.filter(([k]) => prod[k]).length;
+      return `<section class="panel client"><h3>${esc(l.empresa)}</h3>
+        <div class="sub">${p ? esc(p.nome) + " · " : ""}<span class="num">${brl(valor)}</span>${l.dono ? " · " + esc(l.dono) : ""}${l.whatsapp ? ` · <span class="mono" style="user-select:all">${esc(l.whatsapp)}</span>` : ""}</div>
+        <div class="minibar" title="${feitos} de ${PROD.length} etapas"><b style="width:${(feitos / PROD.length) * 100}%"></b></div>
+        <div class="sub">${feitos} de ${PROD.length} etapas${l.fechadoEm ? " · fechado em " + fmtD(l.fechadoEm) : ""}</div>
+        <div class="line"><label class="f">No ar em<input class="in" type="date" data-act="noAr" data-id="${esc(l.id)}" value="${esc(l.noAr || "")}"></label>
+          <button class="btn sm ghost" data-act="openLead" data-id="${esc(l.id)}">Editar lead</button></div>
+        <div class="steps">${PROD.map(([k, lb]) => `<label class="${prod[k] ? "ok" : ""}"><input type="checkbox" class="check" data-act="prod" data-id="${esc(l.id)}" data-k="${k}" ${prod[k] ? "checked" : ""}><span>${esc(lb)}</span></label>`).join("")}</div>
+      </section>`;
+    }).join("") : `<div class="empty"><strong>Nenhum cliente fechado ainda.</strong>Quando um lead chegar na etapa 5 (Fechado), ele aparece aqui com o checklist de produção, do pagamento de 50% ao relatório final.</div>`;
+  }
+
+  // ---------- AJUSTES ----------
+  function fillCfg() {
+    const c = S.cfg;
+    $("#cMeta").value = c.meta; $("#cPrazo").value = c.prazo; $("#cVagas").value = c.vagas; $("#cAbord").value = c.abordagensDia; $("#cTicket").value = c.ticket;
+    $("#cPrecos").innerHTML = PAC.map((p) => `<label class="f">${esc(p.nome)} (R$)<input class="in num" type="number" min="0" step="10" id="cP-${p.k}" value="${esc(c.precos[p.k])}"></label>`).join("");
+  }
+  async function saveCfg(e) {
+    e.preventDefault();
+    const n = (id, d) => { const x = Number($(id).value); return Number.isFinite(x) && $(id).value !== "" ? x : d; };
+    const c = { meta: n("#cMeta", DEF.meta), prazo: validDate($("#cPrazo").value) ? $("#cPrazo").value : DEF.prazo, vagas: Math.round(n("#cVagas", DEF.vagas)),
+      abordagensDia: Math.round(n("#cAbord", DEF.abordagensDia)), ticket: Math.max(1, n("#cTicket", DEF.ticket)), precos: {} };
+    PAC.forEach((p) => (c.precos[p.k] = n("#cP-" + p.k, DEF.precos[p.k])));
+    const ok = await write((db) => db.doc("config/geral").set(c), "Ajustes salvos.");
+    if (ok) S.cfgDirty = false;
+  }
+
+  // ---------- render ----------
+  function renderData() {
+    const m = metrics();
+    renderPainel(m); renderProsp(); renderTarefas(); renderCal(); renderQuente(); renderQuiz(); renderLeads(); renderClientes(); renderBadges(m);
+  }
+  // contagem do que está pendente em cada item do menu lateral (vermelho = atrasado)
+  function renderBadges(m) {
+    const t = today();
+    const tAtr = S.tarefas.filter((x) => !x.feito && validDate(x.data) && x.data < t).length;
+    const tHoje = S.tarefas.filter((x) => !x.feito && x.data === t).length;
+    const cAtr = S.cal.filter((p) => validDate(p.data) && p.data < t && stC(p) !== "postado" && !p.vaga).length;
+    const cHoje = S.cal.filter((p) => p.data === t && stC(p) !== "postado" && !p.vaga).length;
+    const resp = m.pFila.filter((x) => x.a === "Responder hoje").length;
+    const B = {
+      tarefas: [tAtr + tHoje, tAtr > 0],
+      prosp: [m.pFila.length, resp > 0],
+      quente: [m.vencQ.length, true],
+      quiz: [S.quiz.filter((q) => etQ(q) === 1 && !q.perdido).length, false],
+      leads: [m.vencLeads.length, true],
+      clientes: [m.fechados.length, false],
+      calendario: [cAtr + cHoje, cAtr > 0],
+    };
+    document.querySelectorAll("[data-b]").forEach((el) => {
+      const [n, red] = B[el.dataset.b] || [0, false];
+      el.textContent = n ? n : "";
+      el.classList.toggle("red", !!n && red);
+      el.title = n ? `${n} ${el.dataset.b === "clientes" ? "em produção" : "pendente" + (n === 1 ? "" : "s")}` : "";
+    });
+  }
+
+  // ---------- eventos ----------
+  const armed = new Map();
+  document.addEventListener("click", async (e) => {
+    const del = e.target.closest("[data-del]");
+    if (del && del.dataset.del) {
+      const key = del.dataset.del;
+      if (!armed.has(del)) {
+        const prev = del.textContent; del.textContent = "Confirmar exclusão"; del.classList.add("armed");
+        armed.set(del, setTimeout(() => { del.textContent = prev; del.classList.remove("armed"); armed.delete(del); }, 3500));
+        return;
+      }
+      clearTimeout(armed.get(del)); armed.delete(del);
+      const [col, id] = key.split(":");
+      const ok = await write((db) => db.doc(col + "/" + id).delete(), "Excluído.");
+      if (ok && col === "leads") closeDrawer();
+      if (ok && col === "quiz") closeQ();
+      if (ok && col === "prospeccao") closeP();
+      if (ok && col === "calendario") closeC();
+      return;
+    }
+    const cm = e.target.closest("[data-cm]"); if (cm) { S.cModo = cm.dataset.cm; renderCal(); return; }
+    const qf = e.target.closest("[data-qf]"); if (qf) { S.qFilter = qf.dataset.qf; renderQuente(); return; }
+    const lf = e.target.closest("[data-lf]"); if (lf) { S.lFrente = lf.dataset.lf; renderLeads(); return; }
+    const pm = e.target.closest("[data-pm]"); if (pm) { S.pModo = pm.dataset.pm; renderProsp(); return; }
+    const pf = e.target.closest("[data-pf]"); if (pf) { S.pFrente = pf.dataset.pf; renderProsp(); return; }
+    const pg = e.target.closest("[data-pg]"); if (pg) { S.pGrupo = pg.dataset.pg; renderProsp(); return; }
+    const el = e.target.closest("[data-act]"); if (!el) return;
+    const id = el.dataset.id, act = el.dataset.act, t = today();
+    if (act === "newPost") { openPost(null, { data: S.cWeek && S.cWeek > t ? S.cWeek : t }); return; }
+    if (act === "openPost") { openPost(id); return; }
+    if (act === "closeC") { closeC(); return; }
+    if (act === "cPostei") { setStC(id, "postado"); return; }
+    if (act === "cPrev" || act === "cNext") { S.cWeek = addDays(S.cWeek || semanaPadrao(), act === "cPrev" ? -7 : 7); renderCal(); return; }
+    if (act === "cHoje") { S.cWeek = semanaPadrao(); renderCal(); return; }
+    if (act === "openP") { openP(id); return; }
+    if (act === "closeP") { closeP(); return; }
+    if (act === "saveP") { saveP(); return; }
+    if (act === "pSt") { setP(id, el.dataset.st); return; }
+    if (act === "pDm") {
+      const p = S.prosp.find((x) => x.id === id); if (!p || !dmP(p)) return;
+      const txt = el.dataset.k ? String(p[el.dataset.k] || "") : "";
+      const ok = txt ? copiar(txt) : true;
+      window.open(dmP(p), "_blank", "noopener");
+      if (txt) toast(ok ? "Mensagem copiada. Cole no direct, envie e volte para clicar em Enviei." : "Não consegui copiar. Abra a mensagem no cartão e copie à mão.");
+      return;
+    }
+    if (act === "pLead") { toLeadP(id); return; }
+    if (act === "openQ") { e.preventDefault(); openQ(id); return; }
+    if (act === "closeQ") { closeQ(); return; }
+    if (act === "saveQ") { saveQ(); return; }
+    if (act === "dqHoje") { $("#dqUltimo").value = t; return; }
+    if (act === "moveQ") { const q = S.quiz.find((x) => x.id === id); if (q) moveQ(id, etQ(q) + Number(el.dataset.dir)); return; }
+    if (act === "qzCliente") { toCliente(id); return; }
+    if (act === "qzZap") { const q = S.quiz.find((x) => x.id === id); if (q && etQ(q) === 1) write((db) => db.doc("quiz/" + id).update({ etapa: 2, ultimoContato: t, atualizadoEm: Date.now() })); return; }
+    if (act === "newLead") openLead(null);
+    else if (act === "openLead") openLead(id);
+    else if (act === "closeDrawer") closeDrawer();
+    else if (act === "ultimoHoje") $("#fUltimo").value = t;
+    else if (act === "leadContact") write((db) => db.doc("leads/" + id).update({ ultimoContato: t }), "Contato registrado. Próximo follow-up em 2 dias.");
+    else if (act === "qContact") write((db) => db.doc("quente/" + id).update({ ultimo: t }), "Contato registrado.");
+    else if (act === "qSent") write((db) => db.doc("quente/" + id).update({ enviadoEm: t }), "Mensagem registrada. Follow-up em 2 dias.");
+    else if (act === "qLead" || act === "qIndica") {
+      const q = S.quente.find((x) => x.id === id); if (!q) return;
+      if (act === "qLead") openLead(null, { empresa: q.ligacao || q.nome, dono: q.nome, whatsapp: q.whatsapp || "", origem: "Lista quente", etapa: 2, primeiroContato: q.enviadoEm || t, ultimoContato: t, _from: { kind: "lead", id } });
+      else openLead(null, { origem: "Indicação", etapa: 1, obs: `Indicação de ${q.nome}${q.ligacao ? " (" + q.ligacao + ")" : ""}. Se fechar, ${q.nome} recebe 10%.`, _from: { kind: "indica", id } });
+    }
+  });
+  document.addEventListener("change", (e) => {
+    const el = e.target.closest("[data-act]"); if (!el) return;
+    const id = el.dataset.id, act = el.dataset.act;
+    if (act === "cSt") { setStC(id, el.value); return; }
+    if (act === "toggleTask") write((db) => db.doc("tarefas/" + id).update({ feito: el.checked }));
+    else if (act === "qResp") write((db) => db.doc("quente/" + id).update({ respondeu: el.checked }));
+    else if (act === "qRes") write((db) => db.doc("quente/" + id).update({ resultado: el.value }));
+    else if (act === "prod") write((db) => db.doc("leads/" + id).update({ prod: { [el.dataset.k]: el.checked } }));
+    else if (act === "noAr") write((db) => db.doc("leads/" + id).update({ noAr: el.value }), "Data de estreia salva.");
+  });
+  $("#formTarefa").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const texto = $("#tTexto").value.trim(); if (!texto) return;
+    const ok = await write((db) => db.collection("tarefas").add({ texto, data: $("#tData").value || "", feito: false, criadoEm: Date.now() }), "Tarefa adicionada.");
+    if (ok) $("#tTexto").value = "";
+  });
+  $("#formQuente").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const nome = $("#qNome").value.trim(); if (!nome) return;
+    const body = { nome, ligacao: $("#qLig").value.trim(), tipo: $("#qTipo").value, fonte: $("#qFonte").value, whatsapp: $("#qZap").value.trim(),
+      enviadoEm: "", respondeu: false, resultado: "Sem resposta", criadoEm: Date.now() };
+    const ok = await write((db) => db.collection("quente").add(body), `${nome} entrou na lista.`);
+    if (ok) { $("#qNome").value = ""; $("#qLig").value = ""; $("#qZap").value = ""; $("#qNome").focus(); }
+  });
+  $("#formLead").addEventListener("submit", saveLead);
+  $("#formPost").addEventListener("submit", savePost);
+  $("#drawerC").addEventListener("click", (e) => { if (e.target.id === "drawerC") closeC(); });
+  // calendário: arrastar o cartão para outro dia da semana (computador); no celular, muda o dia na gaveta
+  let postArrastado = null;
+  $("#cSemana").addEventListener("dragstart", (e) => { const c = e.target.closest(".post"); if (!c) return; postArrastado = c.dataset.pid; c.classList.add("arrastando"); e.dataTransfer.effectAllowed = "move"; e.dataTransfer.setData("text/plain", postArrastado); });
+  $("#cSemana").addEventListener("dragend", (e) => { const c = e.target.closest(".post"); if (c) c.classList.remove("arrastando"); document.querySelectorAll("#cSemana .dayc.alvo").forEach((x) => x.classList.remove("alvo")); postArrastado = null; });
+  $("#cSemana").addEventListener("dragover", (e) => { const d = e.target.closest(".dayc[data-dia]"); if (!d || !postArrastado) return; e.preventDefault(); document.querySelectorAll("#cSemana .dayc.alvo").forEach((x) => { if (x !== d) x.classList.remove("alvo"); }); d.classList.add("alvo"); });
+  $("#cSemana").addEventListener("drop", (e) => { const d = e.target.closest(".dayc[data-dia]"); if (!d || !postArrastado) return; e.preventDefault(); d.classList.remove("alvo"); moveC(postArrastado, d.dataset.dia); });
+  $("#formCfg").addEventListener("submit", saveCfg);
+  $("#formCfg").addEventListener("input", () => (S.cfgDirty = true));
+  $("#lBusca").addEventListener("input", (e) => { S.lBusca = e.target.value; renderLeads(); });
+  $("#lPerdidos").addEventListener("change", (e) => { S.lPerdidos = e.target.checked; renderLeads(); });
+  $("#qzBusca").addEventListener("input", (e) => { S.qzBusca = e.target.value; renderQuiz(); });
+  $("#qzPerdidos").addEventListener("change", (e) => { S.qzPerdidos = e.target.checked; renderQuiz(); });
+  $("#drawerQ").addEventListener("click", (e) => { if (e.target.id === "drawerQ") closeQ(); });
+  $("#drawerP").addEventListener("click", (e) => { if (e.target.id === "drawerP") closeP(); });
+  $("#drawerP").addEventListener("input", () => { if (S.drawerP) S.drawerP.dirty = true; });
+  $("#pBusca").addEventListener("input", (e) => { S.pBusca = e.target.value; renderProsp(); });
+  // arrastar e soltar entre etapas (computador); no celular, as setas do cartão
+  let arrastado = null;
+  $("#qzBoard").addEventListener("dragstart", (e) => { const c = e.target.closest(".qcard"); if (!c) return; arrastado = c.dataset.qid; c.classList.add("arrastando"); e.dataTransfer.effectAllowed = "move"; e.dataTransfer.setData("text/plain", arrastado); });
+  $("#qzBoard").addEventListener("dragend", (e) => { const c = e.target.closest(".qcard"); if (c) c.classList.remove("arrastando"); document.querySelectorAll("#qzBoard .col.alvo").forEach((x) => x.classList.remove("alvo")); arrastado = null; });
+  $("#qzBoard").addEventListener("dragover", (e) => { const col = e.target.closest(".col[data-etapa]"); if (!col || !arrastado) return; e.preventDefault(); document.querySelectorAll("#qzBoard .col.alvo").forEach((x) => { if (x !== col) x.classList.remove("alvo"); }); col.classList.add("alvo"); });
+  $("#qzBoard").addEventListener("drop", (e) => { const col = e.target.closest(".col[data-etapa]"); if (!col || !arrastado) return; e.preventDefault(); col.classList.remove("alvo"); moveQ(arrastado, Number(col.dataset.etapa)); });
+  $("#drawer").addEventListener("click", (e) => { if (e.target.id === "drawer") closeDrawer(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#drawer").hidden) closeDrawer(); if (e.key === "Escape" && !$("#drawerQ").hidden) closeQ(); if (e.key === "Escape" && !$("#drawerP").hidden) closeP(); if (e.key === "Escape" && !$("#drawerC").hidden) closeC(); });
+  window.addEventListener("hashchange", route);
+
+  // ---------- início ----------
+  $("#qFonte").innerHTML = opts(FONTES, FONTES[0]);
+  $("#tData").value = today();
+  fillCfg();
+  route();
+  renderData();
+  connect();
+})();
+</script>

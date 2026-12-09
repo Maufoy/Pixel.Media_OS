@@ -1,0 +1,60 @@
+{
+ "duracao": 17,
+ "pasta": "sfx",
+ "cues": [
+  {
+   "arquivo": "sub.mp3",
+   "at": 0.02,
+   "ganho": 0.8,
+   "pico": 0
+  },
+  {
+   "arquivo": "whoosh.mp3",
+   "at": 0.34,
+   "ganho": 0.5
+  },
+  {
+   "arquivo": "hit.mp3",
+   "at": 3.0,
+   "ganho": 0.9,
+   "corte": [
+    0,
+    2.5
+   ]
+  },
+  {
+   "arquivo": "whoosh.mp3",
+   "at": 8.9,
+   "ganho": 0.55
+  },
+  {
+   "arquivo": "impacto.mp3",
+   "at": 10.75,
+   "ganho": 0.9,
+   "corte": [
+    0,
+    2.5
+   ]
+  },
+  {
+   "arquivo": "pop.mp3",
+   "at": 11.75,
+   "ganho": 0.45
+  },
+  {
+   "arquivo": "pop.mp3",
+   "at": 12.5,
+   "ganho": 0.45
+  },
+  {
+   "arquivo": "pop.mp3",
+   "at": 14.5,
+   "ganho": 0.5
+  },
+  {
+   "arquivo": "click.mp3",
+   "at": 15.25,
+   "ganho": 0.7
+  }
+ ]
+}

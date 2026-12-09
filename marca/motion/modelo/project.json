@@ -1,0 +1,17 @@
+{
+  "title": "Modelo anuncio motion Pixel",
+  "slug": "modelo-anuncio-motion",
+  "format": "9:16",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "renderer": "hyperframes",
+  "remotionProject": null,
+  "hyperframes": "0.8.188",
+  "brand": {
+    "library": "brand",
+    "domain": "pixel-media-painel"
+  },
+  "created": "2026-12-07T17:37:20.813Z",
+  "theme": "glass"
+}

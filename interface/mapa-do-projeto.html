@@ -1,0 +1,504 @@
+<title>Mapa da Pixel Media</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap">
+<style>
+/* Layout: cabeçalho de marca, depois o fluxograma inteiro (uma figura larga), linha do tempo, e as peças etapa por etapa na mesma ordem do desenho. */
+:root {
+  --bg: #F8F7F6;          /* Papel */
+  --fg: #0A0909;          /* Tinta */
+  --text: #333333;        /* Tinta 2 */
+  --muted: #6B6B6B;       /* Grafite */
+  --card: #FFFFFF;
+  --band: #F0EDE8;
+  --line: #E2DED8;
+  --gold: #C4962A;        /* Ouro: só o pixel e o laço do resultado */
+  --gold-em: #A07820;     /* Ouro escuro: palavra em destaque no título */
+  --gold-text: #8A6618;   /* Ouro profundo: texto dourado pequeno */
+  --sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0A0909; --fg: #F8F7F6; --text: #D8D4CF; --muted: #9B968F;
+    --card: #141211; --band: #1A1716; --line: #2B2725;
+    --gold: #C4962A; --gold-em: #C4962A; --gold-text: #D2A646;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0A0909; --fg: #F8F7F6; --text: #D8D4CF; --muted: #9B968F;
+  --card: #141211; --band: #1A1716; --line: #2B2725;
+  --gold: #C4962A; --gold-em: #C4962A; --gold-text: #D2A646;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 40px 72px;
+}
+.wrap { max-width: 1200px; margin: 0 auto; display: grid; gap: 64px; }
+a { color: inherit; }
+a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+
+.rotulo {
+  font-weight: 500;
+  font-variation-settings: "opsz" 9;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  font-size: 13px;
+  color: var(--muted);
+}
+h1, h2, h3 { color: var(--fg); margin: 0; text-wrap: balance; letter-spacing: -0.03em; }
+h1 { font-size: clamp(36px, 6vw, 64px); font-weight: 800; line-height: 1.02; }
+h2 { font-size: clamp(26px, 3.4vw, 36px); font-weight: 800; line-height: 1.1; }
+h3 { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+em.it {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.1em;
+  letter-spacing: -0.01em;
+  color: var(--gold-em);
+}
+p { margin: 0; }
+
+/* Cabeçalho */
+.marca { display: flex; align-items: baseline; gap: 2px; font-weight: 800; font-size: 20px; color: var(--fg); letter-spacing: -0.03em; }
+.marca i { display: inline-block; width: 0.32em; height: 0.32em; background: var(--gold); border-radius: 18%; margin-left: 1px; }
+.head { display: grid; gap: 28px; }
+.eyebrow { display: flex; align-items: center; gap: 10px; }
+.eyebrow::before { content: ""; width: 22px; height: 2px; background: var(--gold); }
+.lead { font-size: 19px; max-width: 62ch; color: var(--text); }
+
+.numeros { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.numeros > div { background: var(--card); padding: 18px 20px; display: grid; gap: 4px; align-content: start; }
+.numeros b { font-weight: 800; font-size: 30px; color: var(--fg); font-variant-numeric: tabular-nums; letter-spacing: -0.03em; line-height: 1.1; }
+@media (max-width: 760px) { .numeros { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Seções */
+.secao { display: grid; gap: 24px; }
+.secao-head { display: grid; gap: 8px; max-width: 70ch; }
+
+/* Fluxograma */
+figure { margin: 0; display: grid; gap: 14px; }
+.fluxo-scroll { overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 12px; -webkit-overflow-scrolling: touch; }
+.fluxo { display: block; width: 100%; min-width: 1000px; height: auto; color: var(--fg); font-family: var(--sans); }
+figcaption { font-size: 14px; color: var(--muted); max-width: 80ch; }
+.dica-scroll { display: none; }
+@media (max-width: 1040px) { .dica-scroll { display: block; } }
+
+.fluxo .no rect { fill: var(--card); stroke: var(--line); stroke-width: 1.2; transition: stroke 0.15s; }
+.fluxo .no:hover rect, .fluxo .no:focus-visible rect { stroke: var(--gold); stroke-width: 2; }
+.fluxo .no:focus-visible { outline: none; }
+.fluxo .nt { fill: var(--fg); font-size: 14px; font-weight: 700; letter-spacing: -0.01em; }
+.fluxo .ns { fill: var(--muted); font-size: 11.5px; }
+.fluxo .etapa-n { fill: var(--muted); font-size: 12px; font-weight: 500; font-variation-settings: "opsz" 9; font-variant-numeric: tabular-nums; }
+.fluxo .etapa { fill: var(--fg); font-size: 16px; font-weight: 800; letter-spacing: -0.02em; }
+.fluxo .edge { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+.fluxo .tick { fill: none; stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 2 4; opacity: 0.8; }
+.fluxo .laco { fill: none; stroke: var(--gold); stroke-width: 2; stroke-dasharray: 7 5; }
+.fluxo .mk { fill: var(--muted); }
+.fluxo .mk-ouro { fill: var(--gold); }
+.fluxo .rot { fill: var(--muted); font-size: 11px; font-weight: 500; font-variation-settings: "opsz" 9; }
+.fluxo .rot-ouro { fill: var(--gold-text); font-size: 12.5px; font-weight: 700; }
+.fluxo .base rect { fill: var(--band); stroke: var(--line); stroke-width: 1.2; }
+.fluxo .base:hover rect, .fluxo .base:focus-visible rect { stroke: var(--gold); stroke-width: 2; }
+
+/* Linha do tempo */
+.tempo { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); position: relative; }
+.tempo::before { content: ""; position: absolute; left: 0; right: 0; top: 7px; height: 1px; background: var(--line); }
+.tempo li { position: relative; padding: 28px 14px 0 0; display: grid; gap: 4px; align-content: start; min-width: 0; }
+.tempo li::before { content: ""; position: absolute; top: 2px; left: 0; width: 11px; height: 11px; border-radius: 18%; background: var(--card); border: 1.5px solid var(--muted); }
+.tempo li.hoje::before { background: var(--fg); border-color: var(--fg); }
+.tempo li.chave::before { background: var(--gold); border-color: var(--gold); }
+.tempo .data { font-weight: 800; color: var(--fg); font-size: 17px; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.tempo .oque { font-size: 14px; color: var(--text); line-height: 1.4; }
+@media (max-width: 900px) {
+  .tempo { grid-template-columns: 1fr; gap: 18px; }
+  .tempo::before { left: 5px; right: auto; top: 6px; bottom: 6px; width: 1px; height: auto; }
+  .tempo li { padding: 0 0 0 30px; }
+  .tempo li::before { top: 6px; }
+}
+
+/* Etapas */
+.etapas { display: grid; gap: 16px; }
+.etapa-bloco {
+  display: grid; grid-template-columns: minmax(200px, 260px) minmax(0, 1fr); gap: 28px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 28px;
+  scroll-margin-top: 24px; transition: border-color 0.2s;
+}
+.etapa-bloco:target { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
+.etapa-id { display: grid; gap: 8px; align-content: start; }
+.etapa-id p { font-size: 15px; color: var(--muted); }
+.pecas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.peca { display: grid; gap: 6px; align-content: start; min-width: 0; border-top: 1px solid var(--line); padding-top: 14px; }
+.peca h4 { margin: 0; font-size: 16px; color: var(--fg); font-weight: 700; letter-spacing: -0.01em; }
+.peca p { font-size: 14.5px; line-height: 1.5; }
+.fonte { font-size: 12.5px; color: var(--muted); font-weight: 500; font-variation-settings: "opsz" 9; letter-spacing: 0.02em; overflow-wrap: anywhere; }
+.fonte a { color: var(--gold-text); text-decoration: underline; text-underline-offset: 2px; }
+.full { grid-column: 1 / -1; }
+@media (max-width: 860px) {
+  .etapa-bloco { grid-template-columns: 1fr; gap: 18px; padding: 22px; }
+  .pecas { grid-template-columns: 1fr; gap: 18px; }
+}
+
+.tabela-scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; min-width: 520px; }
+th, td { text-align: left; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 500; font-variation-settings: "opsz" 9; letter-spacing: 0.02em; color: var(--muted); font-size: 12.5px; }
+td.preco { font-weight: 800; color: var(--fg); font-variant-numeric: tabular-nums; white-space: nowrap; }
+td b { color: var(--fg); }
+
+.base-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.base-card { background: var(--band); border: 1px solid var(--line); border-radius: 20px; padding: 26px; display: grid; gap: 12px; align-content: start; scroll-margin-top: 24px; }
+.base-card:target { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
+.base-card ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 14.5px; }
+.base-card li b { color: var(--fg); }
+@media (max-width: 760px) { .base-grid { grid-template-columns: 1fr; } }
+
+.pend { list-style: none; margin: 0; padding: 0; display: grid; border-top: 1px solid var(--line); }
+.pend li { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+.pend .chip { justify-self: start; font-size: 12px; font-weight: 500; font-variation-settings: "opsz" 9; letter-spacing: 0.02em; color: var(--fg); border: 1px solid var(--line); background: var(--card); border-radius: 6px; padding: 2px 8px; }
+.pend span:last-child { font-size: 15px; }
+@media (max-width: 520px) { .pend li { grid-template-columns: 1fr; gap: 6px; } }
+
+footer { font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 18px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+</style>
+
+<div class="wrap">
+
+  <header class="head">
+    <div class="marca" aria-label="Pixel Media">Pixel Media<i></i></div>
+    <div style="display:grid; gap:16px">
+      <div class="eyebrow rotulo">Mapa do projeto · atualizado em 12/11/2026</div>
+      <h1>Como a Pixel Media <em class="it">funciona</em></h1>
+      <p class="lead">Todas as peças do projeto num desenho só: de onde vem o cliente, como ele compra, como a gente entrega e como o resultado volta para atrair o próximo.</p>
+    </div>
+    <div class="numeros">
+      <div><b>R$ 10.000</b><span class="rotulo">meta de vendas até 20/12</span></div>
+      <div><b>8 vagas</b><span class="rotulo">campanhas completas de Natal</span></div>
+      <div><b>24/11</b><span class="rotulo">último dia para fechar Natal e Temporada</span></div>
+      <div><b>01/12</b><span class="rotulo">campanhas de Natal no ar</span></div>
+    </div>
+  </header>
+
+  <section class="secao" aria-labelledby="t-fluxo">
+    <div class="secao-head">
+      <span class="rotulo">O fluxograma</span>
+      <h2 id="t-fluxo">Do primeiro contato ao <em class="it">contrato</em> de janeiro</h2>
+    </div>
+    <figure>
+      <div class="fluxo-scroll">
+        <svg class="fluxo" viewBox="0 0 1276 500" role="img" aria-label="Fluxograma da Pixel Media em cinco etapas: atrair, captar, vender, entregar e manter. Prospecção, anúncios e conteúdo viram conversa no WhatsApp, que leva ao Raio-X, à proposta e ao fechamento. A campanha passa por onboarding, produção e entra no ar; depois vêm o relatório, a gestão de tráfego mensal e o case, que volta para os anúncios e o conteúdo. A Central Pixel Media registra todas as etapas, e a fábrica de conteúdo alimenta o Instagram.">
+          <defs>
+            <marker id="seta" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+              <path class="mk" d="M0,0 L8,4 L0,8 z"/>
+            </marker>
+            <marker id="seta-ouro" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+              <path class="mk-ouro" d="M0,0 L10,5 L0,10 z"/>
+            </marker>
+          </defs>
+
+          <!-- Cabeçalhos das etapas -->
+          <text class="etapa-n" x="40" y="34">01</text><text class="etapa" x="62" y="34">Atrair</text>
+          <text class="etapa-n" x="290" y="34">02</text><text class="etapa" x="312" y="34">Captar</text>
+          <text class="etapa-n" x="540" y="34">03</text><text class="etapa" x="562" y="34">Vender</text>
+          <text class="etapa-n" x="790" y="34">04</text><text class="etapa" x="812" y="34">Entregar</text>
+          <text class="etapa-n" x="1040" y="34">05</text><text class="etapa" x="1062" y="34">Manter</text>
+
+          <!-- Laço do resultado (ouro) -->
+          <path class="laco" d="M1250 352 H1262 V78 H16 V352 H38" marker-end="url(#seta-ouro)"/>
+          <path class="laco" d="M16 242 H38" marker-end="url(#seta-ouro)"/>
+          <text class="rot-ouro" x="640" y="68" text-anchor="middle">O resultado volta como prova: portfólio, conteúdo e o anúncio “Uma loja, um Natal” (com autorização)</text>
+
+          <!-- Setas -->
+          <path class="edge" d="M250 132 H289" marker-end="url(#seta)"/>
+          <path class="edge" d="M250 242 H289" marker-end="url(#seta)"/>
+          <path class="edge" d="M250 352 H289" marker-end="url(#seta)"/>
+          <path class="edge" d="M500 132 H520"/>
+          <path class="edge" d="M500 242 H520"/>
+          <path class="edge" d="M500 352 H520 V132 H539" marker-end="url(#seta)"/>
+          <text class="rot" x="0" y="0" text-anchor="middle" transform="translate(515 297) rotate(-90)">WhatsApp</text>
+          <path class="edge" d="M645 164 V209" marker-end="url(#seta)"/>
+          <path class="edge" d="M645 274 V319" marker-end="url(#seta)"/>
+          <path class="edge" d="M750 352 H789" marker-end="url(#seta)"/>
+          <path class="edge" d="M895 320 V275" marker-end="url(#seta)"/>
+          <path class="edge" d="M895 210 V165" marker-end="url(#seta)"/>
+          <path class="edge" d="M1000 132 H1039" marker-end="url(#seta)"/>
+          <path class="edge" d="M1145 164 V209" marker-end="url(#seta)"/>
+          <path class="edge" d="M1145 274 V319" marker-end="url(#seta)"/>
+          <path class="edge" d="M145 432 V385" marker-end="url(#seta)"/>
+          <text class="rot" x="153" y="414">alimenta</text>
+
+          <!-- Registros na Central -->
+          <path class="tick" d="M395 384 V432"/>
+          <path class="tick" d="M645 384 V432"/>
+          <path class="tick" d="M895 384 V432"/>
+          <path class="tick" d="M1145 384 V432"/>
+
+          <!-- 01 Atrair -->
+          <a class="no" href="#atrair"><rect x="40" y="100" width="210" height="64" rx="12"/><text class="nt" x="56" y="128">Prospecção ativa</text><text class="ns" x="56" y="147">lista quente · DM · visita</text></a>
+          <a class="no" href="#atrair"><rect x="40" y="210" width="210" height="64" rx="12"/><text class="nt" x="56" y="238">Anúncios da Pixel</text><text class="ns" x="56" y="257">Meta + Google · ~R$ 70/dia</text></a>
+          <a class="no" href="#atrair"><rect x="40" y="320" width="210" height="64" rx="12"/><text class="nt" x="56" y="348">Conteúdo no Instagram</text><text class="ns" x="56" y="367">4 pilares · Reels · carrossel</text></a>
+
+          <!-- 02 Captar -->
+          <a class="no" href="#captar"><rect x="290" y="100" width="210" height="64" rx="12"/><text class="nt" x="306" y="128">Resposta à abordagem</text><text class="ns" x="306" y="147">o lead topa conversar</text></a>
+          <a class="no" href="#captar"><rect x="290" y="210" width="210" height="64" rx="12"/><text class="nt" x="306" y="238">Quiz de Natal</text><text class="ns" x="306" y="257">nota de 0 a 12 + contato</text></a>
+          <a class="no" href="#captar"><rect x="290" y="320" width="210" height="64" rx="12"/><text class="nt" x="306" y="348">Palavra-chave na DM</text><text class="ns" x="306" y="367">mensagem automática</text></a>
+
+          <!-- 03 Vender -->
+          <a class="no" href="#vender"><rect x="540" y="100" width="210" height="64" rx="12"/><text class="nt" x="556" y="128">Raio-X gratuito</text><text class="ns" x="556" y="147">20 min com a apresentação</text></a>
+          <a class="no" href="#vender"><rect x="540" y="210" width="210" height="64" rx="12"/><text class="nt" x="556" y="238">Proposta no mesmo dia</text><text class="ns" x="556" y="257">2 opções · follow-up até D7</text></a>
+          <a class="no" href="#vender"><rect x="540" y="320" width="210" height="64" rx="12"/><text class="nt" x="556" y="348">Fechamento</text><text class="ns" x="556" y="367">50% reserva · 50% no ar</text></a>
+
+          <!-- 04 Entregar (sobe) -->
+          <a class="no" href="#entregar"><rect x="790" y="320" width="210" height="64" rx="12"/><text class="nt" x="806" y="348">Onboarding</text><text class="ns" x="806" y="367">em 48h após a 1ª parcela</text></a>
+          <a class="no" href="#entregar"><rect x="790" y="210" width="210" height="64" rx="12"/><text class="nt" x="806" y="238">Produção</text><text class="ns" x="806" y="257">freelancer · vídeos + artes</text></a>
+          <a class="no" href="#entregar"><rect x="790" y="100" width="210" height="64" rx="12"/><text class="nt" x="806" y="128">Campanha no ar</text><text class="ns" x="806" y="147">ajuste a cada 3–4 dias</text></a>
+
+          <!-- 05 Manter -->
+          <a class="no" href="#manter"><rect x="1040" y="100" width="210" height="64" rx="12"/><text class="nt" x="1056" y="128">Relatório final</text><text class="ns" x="1056" y="147">26–30/12 · proposta 2027</text></a>
+          <a class="no" href="#manter"><rect x="1040" y="210" width="210" height="64" rx="12"/><text class="nt" x="1056" y="238">Gestão de Tráfego</text><text class="ns" x="1056" y="257">R$ 1.000/mês · jan 2027</text></a>
+          <a class="no" href="#manter"><rect x="1040" y="320" width="210" height="64" rx="12"/><text class="nt" x="1056" y="348">Vira case</text><text class="ns" x="1056" y="367">com autorização do cliente</text></a>
+
+          <!-- Base -->
+          <a class="base" href="#fabrica"><rect x="40" y="432" width="210" height="56" rx="12"/><text class="nt" x="56" y="456">Fábrica de conteúdo</text><text class="ns" x="56" y="474">time de IA · roteiros · marca</text></a>
+          <a class="base" href="#central"><rect x="290" y="432" width="960" height="56" rx="12"/><text class="nt" x="306" y="456">Central Pixel Media</text><text class="ns" x="306" y="474">registra cada passo: lista quente · leads nas etapas 1 a 5 · checklist de produção · no ar · meta de R$ 10.000</text></a>
+        </svg>
+      </div>
+      <figcaption>O caminho segue as setas. Tudo o que entra pela esquerda vira conversa no WhatsApp e chega ao Raio-X. A entrega sobe do onboarding até a campanha no ar, e a etapa Manter desce até o case. A linha dourada é o laço: o case volta para os anúncios e o conteúdo e atrai o próximo cliente. As linhas pontilhadas mostram onde cada etapa é registrada na Central. Toque em qualquer caixa para ver os detalhes.<span class="dica-scroll"> No celular, arraste o desenho para o lado.</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="secao" aria-labelledby="t-tempo">
+    <div class="secao-head">
+      <span class="rotulo">Linha do tempo</span>
+      <h2 id="t-tempo">O que acontece <em class="it">quando</em></h2>
+    </div>
+    <ol class="tempo">
+      <li class="hoje"><span class="data">12/11</span><span class="oque">Hoje: prospecção, quiz e anúncios rodando</span></li>
+      <li class="chave"><span class="data">24/11</span><span class="oque">Último dia para fechar Natal e Temporada</span></li>
+      <li class="chave"><span class="data">01/12</span><span class="oque">Campanhas de Natal no ar</span></li>
+      <li><span class="data">30/11–18/12</span><span class="oque">Venda da Campanha Express (Natal tardio e Réveillon)</span></li>
+      <li class="chave"><span class="data">20/12</span><span class="oque">Meta de R$ 10.000 e fim da Temporada 1 da série (Dia 45)</span></li>
+      <li><span class="data">26–30/12</span><span class="oque">Relatórios finais e reuniões de renovação</span></li>
+      <li><span class="data">Jan/2027</span><span class="oque">Gestão de Tráfego mensal para quem renovou</span></li>
+    </ol>
+  </section>
+
+  <section class="secao" aria-labelledby="t-pecas">
+    <div class="secao-head">
+      <span class="rotulo">As peças</span>
+      <h2 id="t-pecas">Cada caixa, com o <em class="it">arquivo</em> que a explica</h2>
+    </div>
+
+    <div class="etapas">
+
+      <article class="etapa-bloco" id="atrair">
+        <div class="etapa-id">
+          <span class="rotulo">01</span>
+          <h3>Atrair</h3>
+          <p>Fazer o empresário de Macapá conhecer a Pixel.</p>
+        </div>
+        <div class="pecas">
+          <div class="peca">
+            <h4>Prospecção ativa</h4>
+            <p>Primeiro a lista quente, depois 20 abordagens por dia (DM e WhatsApp), visitas em 2 tardes por semana e parceiros com 10% de comissão. Duas frentes: Natal (estética, moda, alimentação, ótica/eletro/móveis) e Tráfego/2027 (carros, imóveis, escolas).</p>
+            <span class="fonte">02-estrutura-de-vendas.md · 03-scripts-e-proposta.md</span>
+          </div>
+          <div class="peca">
+            <h4>Anúncios da Pixel</h4>
+            <p>Duas ideias aprovadas: “O 13º tem dono” (roteiros B1 e B3) e “Uma loja, um Natal”. Verba de ~R$ 70/dia, entrando por fases. Todos levam ao Quiz de Natal.</p>
+            <span class="fonte">13-anuncios-da-pixel.md · producao/anuncio-B-13-tem-dono/</span>
+          </div>
+          <div class="peca">
+            <h4>Conteúdo no Instagram</h4>
+            <p>Quatro pilares: diagnóstico antes do anúncio, lead qualificado, o ecossistema inteiro vende, sem milagre. Mix de 40% topo, 40% meio e 20% fundo. Série “Agência do Zero” com placar público.</p>
+            <span class="fonte">06 a 10 · 14-banco-de-roteiros.md</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="etapa-bloco" id="captar">
+        <div class="etapa-id">
+          <span class="rotulo">02</span>
+          <h3>Captar</h3>
+          <p>Transformar atenção em conversa no WhatsApp.</p>
+        </div>
+        <div class="pecas">
+          <div class="peca">
+            <h4>Resposta à abordagem</h4>
+            <p>Quando o lead responde, a conversa segue no WhatsApp com os scripts e o contato entra na Central.</p>
+            <span class="fonte">03-scripts-e-proposta.md</span>
+          </div>
+          <div class="peca">
+            <h4>Quiz de Natal</h4>
+            <p>Destino dos anúncios. São 7 perguntas e uma nota de 0 a 12. Pede nome, @ e WhatsApp (o evento Lead do pixel), grava na planilha, avisa por e-mail e leva ao WhatsApp com a mensagem pronta.</p>
+            <span class="fonte"><a href="https://maufoy.github.io/pixel-co-site/quiz-natal/" target="_blank" rel="noopener">Abrir o quiz</a> · quiz-natal/LEIA-ME.md</span>
+          </div>
+          <div class="peca">
+            <h4>Palavra-chave na DM</h4>
+            <p>Cada post pede um comentário com uma palavra. A mensagem automática (escrita pelo redator do time) abre a conversa.</p>
+            <span class="fonte">12-time-de-conteudo-ia.md</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="etapa-bloco" id="vender">
+        <div class="etapa-id">
+          <span class="rotulo">03</span>
+          <h3>Vender</h3>
+          <p>Raio-X de 20 minutos e proposta no mesmo dia.</p>
+        </div>
+        <div class="pecas">
+          <div class="peca">
+            <h4>Raio-X gratuito</h4>
+            <p>Instagram, Biblioteca de Anúncios (dele e de um concorrente) e Google Meu Negócio, mais uma ideia de oferta pronta. É conduzido com a apresentação comercial.</p>
+            <span class="fonte"><a href="https://claude.ai/artifact/RKQKJKCjR5Zbm768akoKyz" target="_blank" rel="noopener">Apresentação Comercial</a> · 18 slides</span>
+          </div>
+          <div class="peca">
+            <h4>Proposta e follow-up</h4>
+            <p>Duas opções lado a lado. Follow-up em D1, D3, D5 e D7, com respostas prontas para as objeções.</p>
+            <span class="fonte">03-scripts-e-proposta.md · <a href="https://claude.ai/artifact/AXTZYjtt85faaUfEigsVrJ" target="_blank" rel="noopener">Proposta de Tráfego</a></span>
+          </div>
+          <div class="peca">
+            <h4>Fechamento</h4>
+            <p>50% para reservar a vaga e 50% quando a campanha entra no ar. Garantia de entrega no prazo, nunca de número de vendas.</p>
+            <span class="fonte">02-estrutura-de-vendas.md</span>
+          </div>
+          <div class="peca full">
+            <h4>O que vendemos</h4>
+            <div class="tabela-scroll">
+              <table>
+                <thead><tr><th>Produto</th><th>Preço</th><th>Quando</th></tr></thead>
+                <tbody>
+                  <tr><td><b>Campanha Completa de Natal</b> (carro-chefe)</td><td class="preco">R$ 2.490</td><td>Fecha até 24/11, no ar em 01/12</td></tr>
+                  <tr><td><b>Temporada Natal + Réveillon</b></td><td class="preco">R$ 3.490</td><td>Fecha até 24/11</td></tr>
+                  <tr><td><b>Campanha Express</b></td><td class="preco">R$ 1.490</td><td>De 30/11 a 18/12, para Natal tardio e Réveillon</td></tr>
+                  <tr><td><b>Oferta Pronta</b></td><td class="preco">R$ 297</td><td>Para quem não fecha pacote; abatida se fechar depois</td></tr>
+                  <tr><td><b>Gestão de Tráfego</b></td><td class="preco">R$ 1.000/mês</td><td>O ano todo (frente Tráfego/2027) e na renovação de janeiro</td></tr>
+                  <tr><td><b>Extras:</b> live de oferta e apresentador</td><td class="preco">a partir de R$ 450</td><td>Opcional, junto com a campanha (05-lives-de-venda.md)</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <span class="fonte">01-servicos-e-pacotes.md</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="etapa-bloco" id="entregar">
+        <div class="etapa-id">
+          <span class="rotulo">04</span>
+          <h3>Entregar</h3>
+          <p>Até 8 campanhas de Natal no ar em 01/12.</p>
+        </div>
+        <div class="pecas">
+          <div class="peca">
+            <h4>Onboarding</h4>
+            <p>Em até 48h: grupo no WhatsApp, briefing, acessos às contas, cartão da verba cadastrado pelo cliente e oferta aprovada por escrito.</p>
+            <span class="fonte">02-estrutura-de-vendas.md</span>
+          </div>
+          <div class="peca">
+            <h4>Produção</h4>
+            <p>Parceiro freelancer, ainda a contratar. A produção fica dentro do teto de 40% (R$ 990 por campanha de Natal): uma diária de gravação para 4 vídeos e 8 artes.</p>
+            <span class="fonte">01-servicos-e-pacotes.md</span>
+          </div>
+          <div class="peca">
+            <h4>Campanha no ar</h4>
+            <p>Otimização a cada 3 ou 4 dias e atualização curta no grupo do cliente. A live é opcional.</p>
+            <span class="fonte">04-calendario-fim-de-ano.md · 05-lives-de-venda.md</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="etapa-bloco" id="manter">
+        <div class="etapa-id">
+          <span class="rotulo">05</span>
+          <h3>Manter</h3>
+          <p>Dezembro vira contrato de janeiro.</p>
+        </div>
+        <div class="pecas">
+          <div class="peca">
+            <h4>Relatório final</h4>
+            <p>Entre 26 e 30/12: uma página com o investimento, as conversas e as vendas informadas, e na mesma reunião a proposta de 2027.</p>
+            <span class="fonte">01-servicos-e-pacotes.md</span>
+          </div>
+          <div class="peca">
+            <h4>Gestão de Tráfego</h4>
+            <p>O serviço fixo de R$ 1.000/mês, que segura o movimento de janeiro: liquidação, volta às aulas e matrículas.</p>
+            <span class="fonte"><a href="https://claude.ai/artifact/AXTZYjtt85faaUfEigsVrJ" target="_blank" rel="noopener">Proposta de Tráfego</a> · 13 slides</span>
+          </div>
+          <div class="peca">
+            <h4>Vira case</h4>
+            <p>Com autorização do cliente, o resultado entra no portfólio da apresentação e no conteúdo. Regra da casa: número real ou não mostra.</p>
+            <span class="fonte">marca/guia-da-marca.md</span>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="secao" aria-labelledby="t-base">
+    <div class="secao-head">
+      <span class="rotulo">A base</span>
+      <h2 id="t-base">O que sustenta as cinco <em class="it">etapas</em></h2>
+    </div>
+    <div class="base-grid">
+      <article class="base-card" id="fabrica">
+        <h3>Fábrica de conteúdo</h3>
+        <p>Produz o que aparece em Atrair: posts, Reels, carrosséis e roteiros de anúncio.</p>
+        <ul>
+          <li><b>Time de IA:</b> estrategista, diretor criativo, redator, diretor de IA e editor, coordenados por <code>/time-de-conteudo</code> (arquivo 12)</li>
+          <li><b>Banco de roteiros:</b> 16 peças técnicas, 4 por pilar, mais o modelo de notícia (arquivo 14)</li>
+          <li><b>Referências:</b> 6 leis e a fórmula Pixel, com uma ficha por conteúdo analisado (arquivo 11 e pasta referencias/)</li>
+          <li><b>Marca:</b> guia, logos, texturas e o <a href="https://claude.ai/artifact/LY9VqZHXk3cZzn4APa7f6G" target="_blank" rel="noopener">manual visual</a></li>
+          <li><b>Produção e placar:</b> uma pasta por peça e os resultados em producao/placar.md</li>
+        </ul>
+      </article>
+      <article class="base-card" id="central">
+        <h3>Central Pixel Media</h3>
+        <p>A interface que substituiu a planilha. Cada etapa do fluxograma deixa um registro aqui.</p>
+        <ul>
+          <li><b>Painel da meta:</b> R$ 10.000 até 20/12, vagas e abordagens por dia</li>
+          <li><b>Lista quente e tarefas</b> do dia</li>
+          <li><b>Leads em quadro:</b> etapas 1 a 5, perdido, pacote e valor</li>
+          <li><b>Clientes:</b> checklist de produção e data em que entrou no ar</li>
+          <li><a href="https://claude.ai/artifact/3L9pUZc2irxy86bbgABEBh" target="_blank" rel="noopener">Abrir a Central</a> · código em interface/central-pixel-media.html</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="secao" aria-labelledby="t-pend" id="pendencias">
+    <div class="secao-head">
+      <span class="rotulo">Peças que ainda faltam</span>
+      <h2 id="t-pend">O que precisa de <em class="it">decisão</em></h2>
+    </div>
+    <ul class="pend">
+      <li><span class="chip">Entregar</span><span>Contratar o freelancer de vídeo e arte dentro do teto de produção. Sem ele, as 8 vagas não existem.</span></li>
+      <li><span class="chip">Vender</span><span>Trocar os placeholders do portfólio da Apresentação Comercial por trabalhos reais.</span></li>
+      <li><span class="chip">Manter</span><span>Definir as condições da Gestão de Tráfego: dia e forma de pagamento, fidelidade, prazo de resposta e frequência de otimização.</span></li>
+      <li><span class="chip">Atrair</span><span>Fechar a verba final, as provas e a página para o Google dos anúncios da Pixel.</span></li>
+      <li><span class="chip">Atrair</span><span>Escolher o nome da série e quem é o rosto.</span></li>
+      <li><span class="chip">Atrair</span><span>Definir quem edita os vídeos e faz os carrosséis da própria Pixel.</span></li>
+    </ul>
+  </section>
+
+  <footer>
+    <span>Pixel Media · Macapá, AP</span>
+    <span class="rotulo">Fonte: README e arquivos 01 a 14 da pasta do projeto</span>
+  </footer>
+
+</div>

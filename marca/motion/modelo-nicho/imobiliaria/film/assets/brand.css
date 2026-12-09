@@ -1,0 +1,16 @@
+/* written by film-init.mjs from brand/brand.json (Pixel Media, ) */
+  @font-face { font-family: "Brand display"; src: url("fonts/rP2Hp2ywxg089UriCZOIHTWEBlw.woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-style: normal; font-display: block; }
+@font-face { font-family: "Brand body"; src: url("fonts/rP2Hp2ywxg089UriCZOIHTWEBlw.woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-style: normal; font-display: block; }
+  :root, #root {
+    --ground: #F8F7F6;
+    --ink: #0A0909;
+    --accent: #C4962A;
+    --surface: #FFFFFF;
+    --muted: #6B6B6B;
+    --font-display: "Brand display", "Inter";
+    --font-heading: "Brand display", "Inter";
+    --font-body: "Brand body", "Inter";
+    --display-weight: 800;
+    --radius: 8px;
+  }
+  

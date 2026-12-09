@@ -1,0 +1,87 @@
+{
+  "title": "Pixel · Série por nicho · Loja",
+  "bpm": 120,
+  "bars": 8,
+  "maxLength": 17,
+  "beatsPerBar": 4,
+  "tail": 1,
+  "length": 17.0,
+  "vibe": "groove brasileiro: violão nylon em levada de bossa sobre house orgânico",
+  "key": "livre",
+  "rebuiltFromRealData": "anúncio de um nicho só: o material real é um vídeo do portfólio, mostrado 6s num cartão grande (formato aprovado nos styleframes)",
+  "signature": "a pergunta gigante sai da frente e o vídeo do ramo sobe num cartão grande, com impacto",
+  "cues": {
+    "video": "B6",
+    "preco": "B21.5",
+    "cta": "B29"
+  },
+  "sections": [
+    {
+      "name": "abertura",
+      "from": "B0",
+      "to": "B6",
+      "energy": 0.8
+    },
+    {
+      "name": "video",
+      "from": "B6",
+      "to": "B18",
+      "energy": 0.8
+    },
+    {
+      "name": "oferta",
+      "from": "B18",
+      "to": "B29",
+      "energy": 0.8
+    },
+    {
+      "name": "cta",
+      "from": "B29",
+      "to": "B32",
+      "energy": 0.6
+    }
+  ],
+  "shots": [
+    {
+      "id": "s1",
+      "from": "B0",
+      "to": "B6",
+      "vo": "Tem loja e só tem as fotos dos produtos?",
+      "screen": "quadro 0 já cheio: 'Tem <gold>loja?</gold>' em texto gigante; fundo escuro da Pixel com grade fina e grão, filete dourado",
+      "motion": "texto presente no quadro 0 com punch na batida; câmera aproxima devagar",
+      "sound": "impacto grave no quadro 0, riser curto entrando em B6",
+      "voSeconds": 2.23
+    },
+    {
+      "id": "s2",
+      "from": "B6",
+      "to": "B18",
+      "vo": "Olha o vídeo que sai pra loja, sem você gravar nada.",
+      "screen": "o vídeo vem para a frente num cartão grande e nítido: Maré Cosméticos, 5s a 11s do original: logo 'Seja uma revendedora' e 'kit completo' com os produtos; no topo 'Olha o que sai.'",
+      "motion": "em B6 (cue video) a pergunta voa para trás, o cartão do vídeo sobe nítido com impacto de trailer; 6s inteiros de vídeo, com pulsos leves na batida",
+      "sound": "impacto de trailer em B6, whoosh na saída em B18",
+      "voSeconds": 2.34
+    },
+    {
+      "id": "s3",
+      "from": "B18",
+      "to": "B29",
+      "vo": "Cinco vídeos em motion design por quatrocentos e noventa e nove reais, prontos em três dias úteis.",
+      "screen": "cartão de oferta: '5 vídeos em motion design', R$499, 'menos de R$100 por vídeo', 'prontos em 3 dias úteis', 'em até 3x no cartão'",
+      "motion": "o vídeo encolhe e vira o cartão em B18; R$499 carimba junto com a fala (cue preco, ajustar ao tempo real da voz); itens entram acompanhando a fala",
+      "sound": "riser e impacto grave no preço, pop em cada item",
+      "voSeconds": 5.01
+    },
+    {
+      "id": "s4",
+      "from": "B29",
+      "to": "B32",
+      "vo": "Chama no WhatsApp.",
+      "screen": "botão dourado 'Chama no WhatsApp' no cartão; logo da Pixel acima",
+      "motion": "botão entra com flip em B29; cursor clica em B30.5; último 1s parado (capa)",
+      "sound": "pop no botão, click",
+      "voSeconds": 0.75
+    }
+  ],
+  "sfx": []
+}

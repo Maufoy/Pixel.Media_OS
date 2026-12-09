@@ -1,0 +1,117 @@
+{
+  "bpm": 120,
+  "beatsPerBar": 4,
+  "bars": 8,
+  "spb": 0.5,
+  "music": 16,
+  "tail": 1,
+  "length": 17,
+  "vibe": "groove brasileiro",
+  "key": "livre",
+  "seed": 7,
+  "cues": {
+    "video": 3,
+    "preco": 10.75,
+    "cta": 14.5
+  },
+  "beats": [
+    0.0,
+    0.5,
+    1.0,
+    1.5,
+    2.0,
+    2.5,
+    3.0,
+    3.5,
+    4.0,
+    4.5,
+    5.0,
+    5.5,
+    6.0,
+    6.5,
+    7.0,
+    7.5,
+    8.0,
+    8.5,
+    9.0,
+    9.5,
+    10.0,
+    10.5,
+    11.0,
+    11.5,
+    12.0,
+    12.5,
+    13.0,
+    13.5,
+    14.0,
+    14.5,
+    15.0,
+    15.5,
+    16.0
+  ],
+  "shots": [
+    {
+      "id": "s1",
+      "a": 0.0,
+      "b": 3.0,
+      "from": "B0",
+      "to": "B6"
+    },
+    {
+      "id": "s2",
+      "a": 3.0,
+      "b": 9.0,
+      "from": "B6",
+      "to": "B18"
+    },
+    {
+      "id": "s3",
+      "a": 9.0,
+      "b": 14.5,
+      "from": "B18",
+      "to": "B29"
+    },
+    {
+      "id": "s4",
+      "a": 14.5,
+      "b": 17,
+      "from": "B29",
+      "to": "B34"
+    }
+  ],
+  "sections": [
+    {
+      "name": "abertura",
+      "a": 0.0,
+      "b": 3.0,
+      "energy": 0.8,
+      "riser": false,
+      "drop": false
+    },
+    {
+      "name": "video",
+      "a": 3.0,
+      "b": 9.0,
+      "energy": 0.8,
+      "riser": false,
+      "drop": false
+    },
+    {
+      "name": "oferta",
+      "a": 9.0,
+      "b": 14.5,
+      "energy": 0.8,
+      "riser": false,
+      "drop": false
+    },
+    {
+      "name": "cta",
+      "a": 14.5,
+      "b": 16.0,
+      "energy": 0.6,
+      "riser": false,
+      "drop": false
+    }
+  ],
+  "sfx": []
+}

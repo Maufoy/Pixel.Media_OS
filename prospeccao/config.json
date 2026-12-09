@@ -1,0 +1,54 @@
+{
+  "_leia": "Configuração da prospecção diária. Edite à vontade: nichos, buscas, cidades e volume. O estado do rodízio fica em estado.json.",
+
+  "remetente": "André",
+  "destino": "central",
+  "_destino": "central = os leads vão para a aba Prospecção da Central Pixel Media (o Claude importa). planilha = a planilha antiga do Google.",
+  "por_dia": { "Local": 15, "Nacional": 15 },
+  "buscas_por_dia": 2,
+
+  "local": {
+    "cidades": ["Macapá, AP", "Santana, AP"],
+    "nichos": [
+      { "nicho": "Estética e beleza", "tipo": "natal", "buscas": ["clínica de estética", "salão de beleza", "barbearia", "loja de cosméticos"] },
+      { "nicho": "Moda", "tipo": "natal", "buscas": ["loja de roupas", "loja de calçados", "loja de moda infantil"] },
+      { "nicho": "Alimentação", "tipo": "natal", "buscas": ["restaurante", "hamburgueria", "doceria", "pizzaria"] },
+      { "nicho": "Ótica, eletro e móveis", "tipo": "natal", "buscas": ["ótica", "loja de móveis", "loja de eletrodomésticos"] },
+      { "nicho": "Veículos", "tipo": "trafego", "buscas": ["loja de carros seminovos", "revenda de motos"] },
+      { "nicho": "Imóveis", "tipo": "trafego", "buscas": ["imobiliária"] },
+      { "nicho": "Escolas", "tipo": "trafego", "buscas": ["escola de idiomas", "escola particular"] }
+    ]
+  },
+
+  "nacional": {
+    "nichos": [
+      { "nicho": "Veículos", "tipo": "trafego", "buscas": ["loja de carros seminovos", "revenda de motos"] },
+      { "nicho": "Imóveis", "tipo": "trafego", "buscas": ["imobiliária"] },
+      { "nicho": "Escolas", "tipo": "trafego", "buscas": ["escola de idiomas", "escola particular"] },
+      { "nicho": "Estética e beleza", "tipo": "trafego", "buscas": ["clínica de estética"] }
+    ],
+    "cidades": [
+      "Belém, PA", "Manaus, AM", "São Luís, MA", "Teresina, PI", "Fortaleza, CE", "Natal, RN",
+      "João Pessoa, PB", "Recife, PE", "Maceió, AL", "Aracaju, SE", "Salvador, BA", "Palmas, TO",
+      "Goiânia, GO", "Brasília, DF", "Cuiabá, MT", "Campo Grande, MS", "Porto Velho, RO", "Rio Branco, AC",
+      "Boa Vista, RR", "Belo Horizonte, MG", "Vitória, ES", "Rio de Janeiro, RJ", "São Paulo, SP",
+      "Curitiba, PR", "Florianópolis, SC", "Porto Alegre, RS", "Campinas, SP", "Ribeirão Preto, SP",
+      "Sorocaba, SP", "São José dos Campos, SP", "Uberlândia, MG", "Juiz de Fora, MG", "Londrina, PR",
+      "Maringá, PR", "Joinville, SC", "Caxias do Sul, RS", "Feira de Santana, BA", "Campina Grande, PB",
+      "Imperatriz, MA", "Santarém, PA", "Marabá, PA", "Anápolis, GO", "Petrolina, PE", "Mossoró, RN",
+      "Vitória da Conquista, BA", "Montes Claros, MG", "Cascavel, PR", "Chapecó, SC"
+    ]
+  },
+
+  "redes_excluir": [
+    "c&a", "renner", "riachuelo", "aramis", "hering", "marisa", "pernambucanas", "zara", "centauro",
+    "mcdonald", "burger king", "subway", "bob's", "habib", "outback", "kfc", "giraffas", "spoleto",
+    "magazine luiza", "magalu", "casas bahia", "americanas", "ponto frio", "havan", "lojas cem",
+    "o boticário", "boticario", "natura", "eudora", "cacau show", "chilli beans", "óticas carol",
+    "óticas diniz", "ótica diniz", "carrefour", "assaí", "atacadão", "drogasil", "pague menos",
+    "localiza", "movida", "unidas", "smart fit", "lojas americanas", "leroy merlin", "decathlon",
+    "arezzo", "schutz", "vivara", "pandora", "cia. do terno", "reserva", "farm", "lupo", "puket",
+    "mormaii", "kopenhagen", "sodiê", "mundo verde"
+  ],
+  "dominios_excluir": ["cea.com.br", "aramis.com.br", "renner.com.br", "riachuelo.com.br", "hering.com.br"]
+}

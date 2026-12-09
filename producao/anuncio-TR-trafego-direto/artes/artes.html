@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Artes TR · Gestão de Tráfego</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..800&family=Newsreader:ital,opsz,wght@1,6..72,400..600&display=block" rel="stylesheet">
+<style>
+:root{--tinta:#0A0909;--papel:#F8F7F6;--ouro:#C4962A;--ouro-esc:#A07820;--ouro-prof:#8A6618;--cinza:#8d8a86}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#222;font-family:'DM Sans',sans-serif;font-optical-sizing:auto}
+body.one{background:var(--tinta)}
+.grid{display:flex;flex-wrap:wrap;gap:40px;padding:40px}
+.grid .ad{zoom:.4}
+body.one .ad{display:none}
+body.one .ad.on{display:flex;zoom:1}
+
+.ad{width:1080px;height:1350px;position:relative;overflow:hidden;padding:76px 84px 70px;display:flex;flex-direction:column}
+.ad::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.10;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.dark{background:var(--tinta) url(../../../marca/elementos/texturas/textura-tinta.jpg) center/cover;color:var(--papel)}
+.light{background:var(--papel) url(../../../marca/elementos/texturas/textura-papel.jpg) center/cover;color:var(--tinta)}
+
+/* topo e rodapé */
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:56px}
+.logo{font-weight:800;font-size:36px;letter-spacing:-.03em}
+.logo i{display:inline-block;width:.32em;height:.32em;background:var(--ouro);border-radius:18%;margin-left:.06em}
+.tag{font-size:24px;font-weight:500;font-variation-settings:'opsz' 9;opacity:.6}
+.cta{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:34px;border-top:2px solid currentColor;border-color:rgba(128,128,128,.35)}
+.cta b{font-size:42px;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:18px}
+.cta b svg{width:46px;height:46px}
+.cta span{font-size:24px;font-weight:500;opacity:.6;font-variation-settings:'opsz' 9}
+
+/* tipografia */
+h1{font-weight:800;letter-spacing:-.04em;line-height:1.08;font-size:96px}
+h1.m{font-size:84px}
+h1.s{font-size:74px}
+/* gradiente corta o topo do marca-texto para não cobrir a linha de cima */
+mark{background:linear-gradient(transparent 16%,var(--ouro) 16%,var(--ouro) 94%,transparent 94%);color:var(--tinta);padding:0 .1em;border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+em{font-family:'Newsreader',serif;font-style:italic;font-weight:500;letter-spacing:-.01em}
+.dark em{color:var(--ouro)}
+.light em{color:var(--ouro-prof)}
+.kicker{font-size:30px;font-weight:600;font-variation-settings:'opsz' 9;letter-spacing:.01em;margin-bottom:22px}
+.dark .kicker{color:var(--ouro)} .light .kicker{color:var(--ouro-prof)}
+.p{font-size:40px;line-height:1.25;font-weight:500;letter-spacing:-.015em}
+.muted{opacity:.62}
+
+/* lista com check */
+.list{list-style:none;display:flex;flex-direction:column;gap:20px}
+.list li{font-size:39px;font-weight:600;letter-spacing:-.02em;line-height:1.15;display:flex;gap:22px;align-items:flex-start}
+.list li::before{content:"";flex:0 0 38px;height:38px;margin-top:4px;border-radius:18%;background:var(--ouro) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.2 4.2L19 7' fill='none' stroke='%230A0909' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/26px no-repeat}
+
+/* TR01 */
+.price{font-weight:800;font-size:250px;letter-spacing:-.06em;line-height:.9;color:var(--ouro);margin:6px 0 18px -6px;display:flex;align-items:baseline;white-space:nowrap}
+.price sup{font-size:96px;letter-spacing:-.03em;align-self:flex-start;margin:22px 14px 0 0}
+.price small{font-size:72px;letter-spacing:-.03em;color:var(--papel);margin-left:10px}
+.seal{display:inline-block;margin-top:30px;font-size:40px;font-weight:800;border:3px solid var(--ouro);color:var(--ouro);padding:10px 26px;border-radius:14px;transform:rotate(-2deg)}
+
+/* TR02 tabela */
+.vs{display:grid;grid-template-columns:1fr 1fr;border-radius:26px;overflow:hidden;margin-top:48px;box-shadow:0 20px 50px rgba(0,0,0,.12)}
+.vs div{padding:24px 28px;font-size:33px;font-weight:600;line-height:1.15;letter-spacing:-.015em}
+.vs .h{font-size:28px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:22px 28px}
+.vs .l{background:#e7e4e0;color:#6f6b67}
+.vs .r{background:var(--tinta);color:var(--papel)}
+.vs .r.h{color:var(--ouro)}
+.vs .l:not(.h)::before{content:"✕  ";color:#b0aba5;font-weight:800}
+.vs .r:not(.h)::before{content:"✓  ";color:var(--ouro);font-weight:800}
+.vs>div:nth-last-child(-n+2){padding-bottom:34px}
+.big-close{font-size:76px;font-weight:800;letter-spacing:-.04em;margin-top:44px}
+
+/* TR03 recibo */
+.receipt{background:var(--papel);color:var(--tinta);margin:44px 30px 0;padding:40px 48px 56px;transform:rotate(-1.6deg);box-shadow:0 30px 60px rgba(0,0,0,.5);
+  -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 20px) no-repeat,radial-gradient(circle at 20px 0,transparent 14px,#000 15px) bottom/40px 20px repeat-x;
+  mask:linear-gradient(#000 0 0) top/100% calc(100% - 20px) no-repeat,radial-gradient(circle at 20px 0,transparent 14px,#000 15px) bottom/40px 20px repeat-x}
+.receipt .rl{display:flex;justify-content:space-between;font-size:36px;font-weight:500;padding:9px 0;font-variant-numeric:tabular-nums;border-bottom:2px dashed #cfcac4}
+.receipt .rl b{font-weight:800}
+.receipt .ex{font-size:24px;font-weight:700;letter-spacing:.12em;color:var(--ouro-prof);margin-bottom:10px}
+.receipt .tot{border:none;font-size:44px;font-weight:800;padding-top:22px}
+.receipt .tot b{background:var(--ouro);padding:0 .15em;border-radius:6px}
+
+/* TR05 busca */
+.search{margin-top:36px;background:#fff;border-radius:60px;padding:28px 40px;display:flex;align-items:center;gap:24px;font-size:38px;font-weight:500;box-shadow:0 12px 40px rgba(0,0,0,.14)}
+.search svg{width:44px;height:44px;flex:none}
+.caret{display:inline-block;width:3px;height:44px;background:var(--tinta);margin-left:4px;vertical-align:-8px}
+.res{margin-top:22px;display:flex;flex-direction:column;gap:12px}
+.res div{background:#fff;border-radius:22px;padding:18px 32px;box-shadow:0 6px 22px rgba(0,0,0,.07);font-size:34px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.res div small{font-size:22px;font-weight:700;color:#6f6b67;letter-spacing:.06em;text-transform:uppercase}
+.res .you{background:transparent;box-shadow:none;border:3px dashed #b8b2ab;color:#8d8781}
+
+/* TR07 linha do tempo */
+.tl{margin-top:54px;display:flex;flex-direction:column;gap:36px;position:relative;padding-left:58px}
+.tl::before{content:"";position:absolute;left:13px;top:14px;bottom:14px;width:3px;background:rgba(196,150,42,.45)}
+.tl div{position:relative}
+.tl div::before{content:"";position:absolute;left:-58px;top:8px;width:30px;height:30px;border-radius:18%;background:var(--ouro)}
+.tl .y{font-size:30px;font-weight:800;color:var(--ouro);letter-spacing:.02em;margin-bottom:6px}
+.tl .t{font-size:44px;font-weight:600;line-height:1.2;letter-spacing:-.02em}
+
+/* TR09 */
+.timer{font-weight:800;font-size:250px;letter-spacing:-.06em;line-height:.85;color:var(--ouro-prof);font-variant-numeric:tabular-nums;margin-bottom:30px}
+.pill{display:inline-block;margin-top:40px;background:var(--tinta);color:var(--papel);font-size:32px;font-weight:700;padding:16px 30px;border-radius:999px}
+.pill b{color:var(--ouro)}
+
+/* TR10 conversa */
+.chat{margin-top:6px;background:#161414;border-radius:34px;padding:0 0 34px;overflow:hidden;border:2px solid #2a2725}
+.chat .hd{display:flex;align-items:center;gap:22px;padding:24px 32px;background:#1f1c1b}
+.av{width:64px;height:64px;border-radius:50%;background:#4a4643;flex:none}
+.chat .nm{font-size:32px;font-weight:700}
+.chat .st{font-size:24px;color:var(--cinza)}
+.b{max-width:78%;font-size:38px;font-weight:600;line-height:1.2;padding:22px 30px;border-radius:30px;margin:28px 32px 0}
+.b.me{margin-left:auto;background:var(--ouro);color:var(--tinta);border-bottom-right-radius:8px}
+.b.me small{display:block;text-align:right;font-size:22px;font-weight:600;opacity:.65;margin-top:6px}
+.b.him{background:#2c2927;color:var(--papel);border-bottom-left-radius:8px;display:inline-flex;gap:12px;align-items:center;font-size:30px;color:var(--cinza)}
+.dots i{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--cinza);margin-right:8px}
+.nums{margin-top:34px;display:flex;gap:18px}
+.nums div{flex:1;border:2px solid rgba(196,150,42,.5);border-radius:20px;padding:20px 22px;font-size:28px;font-weight:600;line-height:1.2}
+.nums b{display:block;font-size:46px;color:var(--ouro);font-weight:800}
+
+/* TR11 cartões de anúncio */
+.cards{position:relative;height:340px;margin:40px 0 36px}
+.card{position:absolute;width:640px;background:#fff;border-radius:26px;padding:26px 30px;box-shadow:0 18px 44px rgba(0,0,0,.14)}
+.card.c1{left:0;top:30px;width:480px;transform:rotate(-3deg)}
+.card.c2{right:0;top:0;width:560px;transform:rotate(2.5deg)}
+.card .ch{display:flex;align-items:center;gap:16px;font-size:28px;font-weight:700}
+.card .ch .av{width:52px;height:52px}
+.live{display:inline-flex;align-items:center;gap:10px;font-size:22px;font-weight:700;color:var(--ouro-prof);margin:14px 0 12px;letter-spacing:.04em;text-transform:uppercase}
+.live::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--ouro)}
+.card .bar{height:18px;border-radius:9px;background:#e4e0db;margin-top:12px;filter:blur(1px)}
+.card .img{height:120px;border-radius:16px;margin-top:16px;background:linear-gradient(120deg,#d8d2ca,#b9b1a6);filter:blur(3px)}
+.card .since{font-size:24px;color:#6f6b67;font-weight:600;margin-top:12px}
+
+/* TR12 enquete */
+.quiz{background:var(--papel);color:var(--tinta);border-radius:40px;padding:44px 44px 48px;margin-top:4px;box-shadow:0 30px 70px rgba(0,0,0,.5);transform:rotate(-1.2deg)}
+.quiz h2{font-size:58px;font-weight:800;letter-spacing:-.035em;line-height:1.05;margin-bottom:30px;text-align:center}
+.opt{display:flex;align-items:center;gap:22px;border:3px solid #dcd7d1;border-radius:999px;padding:20px 30px;font-size:36px;font-weight:700;margin-top:16px;color:#5d5955}
+.opt i{font-style:normal;width:50px;height:50px;border-radius:50%;border:3px solid #cfc9c2;display:grid;place-items:center;font-size:26px;flex:none;color:#9a948d}
+.opt.ok{background:var(--ouro);border-color:var(--ouro);color:var(--tinta)}
+.opt.ok i{background:var(--tinta);border-color:var(--tinta);color:var(--ouro)}
+
+/* TR13 lista de conversas */
+.inbox{margin-top:44px;background:#fff;border-radius:30px;padding:12px 32px;box-shadow:0 18px 44px rgba(0,0,0,.12)}
+.row{display:flex;align-items:center;gap:22px;padding:20px 0;border-bottom:2px solid #eeeae6}
+.row:last-child{border:none}
+.row .av{width:72px;height:72px;background:#d9d4ce}
+.row .tx{flex:1}
+.row .n{height:20px;width:200px;border-radius:10px;background:#d9d4ce;filter:blur(1.5px);margin-bottom:12px}
+.row .msg{font-size:34px;font-weight:600;color:#3b3836}
+.row .when{font-size:24px;font-weight:600;color:#9a948d;align-self:flex-start;margin-top:6px}
+/* TR14 calendário */
+.cal{margin-top:40px;background:var(--papel);color:var(--tinta);border-radius:30px;padding:26px 30px 30px;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.cal .mh{display:flex;justify-content:space-between;align-items:baseline;font-size:32px;font-weight:800;margin-bottom:18px;letter-spacing:-.02em}
+.cal .mh span{font-size:26px;font-weight:700;color:var(--ouro-prof)}
+.cal .g{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+.cal .d{height:62px;border-radius:12px;background:#ebe6e0;font-size:22px;font-weight:700;color:#a39d96;padding:6px 10px}
+.cal .d.i{background:var(--ouro);color:var(--tinta)}
+.cal .d.x{background:transparent}
+/* conta em branco (TR03 de nicho) */
+.receipt .rl b.blank{display:inline-block;width:190px;border-bottom:3px solid var(--tinta);height:34px}
+.arrow{margin-top:34px;display:flex;gap:24px;align-items:flex-start}
+.arrow svg{width:64px;height:64px;flex:none;margin-top:4px}
+.kicker .quem{display:block;font-size:54px;font-weight:800;letter-spacing:-.03em;color:var(--papel);margin-bottom:8px}
+
+/* versão branca (?tema=branco): ajustes das peças que nasceram escuras */
+.light .kicker .quem{color:var(--tinta)}
+.light .price,.light .seal,.light .tl .y,.light .nums b{color:var(--ouro-prof)}
+.light .seal{border-color:var(--ouro-prof)}
+.light .price small{color:var(--tinta)}
+.light .receipt,.light .quiz,.light .cal{background:#fff;box-shadow:0 24px 60px rgba(0,0,0,.14)}
+.light .chat{background:#fff;border-color:#e4e0db;box-shadow:0 18px 44px rgba(0,0,0,.12)}
+.light .chat .hd{background:#f1eeea}
+.light .av{background:#d9d4ce}
+.light .b.him{background:#ece8e3;color:#6f6b67}
+.light .dots i{background:#a39d96}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="zap" viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8.5 8.5 0 1 1 8 19z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M9 9.5c.5 2.6 2.4 4.6 5 5.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+</svg>
+<div class="grid">
+
+<!-- TR01 -->
+<section class="ad dark" id="tr01">
+  <div class="top"><div class="logo">Pixel Media<i></i></div><div class="tag">Gestão de tráfego</div></div>
+  <div class="kicker">Gestão de tráfego completa por</div>
+  <div class="price"><sup>R$</sup>1.000<small>/mês</small></div>
+  <h1 class="s">Menos que um <em>salário mínimo.</em></h1>
+  <ul class="list" style="margin-top:50px">
+    <li>Instagram, Facebook e Google</li>
+    <li>Públicos e campanhas montados do zero</li>
+    <li>Anúncio que não traz cliente é desligado</li>
+    <li>Ajuste toda semana no que gasta à toa</li>
+    <li>Relatório: quanto custou cada cliente</li>
+  </ul>
+  <div><span class="seal">Sem fidelidade</span></div>
+  <div class="cta"><b><svg><use href="#zap"/></svg>Chama no WhatsApp</b><span>Meta Ads · Google Ads</span></div>
+</section>
+
+<!-- TR02 -->
+<section class="ad light" id="tr02">
+  <div class="top"><div class="logo">Pixel Media<i></i></div><div class="tag">Gestão de tráfego</div></div>
+  <h1 class="s">Impulsionar é dar dinheiro pro Instagram <mark>escolher por você.</mark></h1>
+  <div class="vs" style="margin-top:40px">
+    <div class="l h">Botão impulsionar</div><div class="r h">Campanha de verdade</div>
+    <div class="l">Instagram escolhe o público</div><div class="r">Público escolhido e testado</div>
+    <div class="l">Otimiza pra curtida</div><div class="r">Otimiza pra conversa no WhatsApp</div>
+    <div class="l">Um anúncio só</div><div class="r">3 anúncios disputando, o pior sai</div>
+    <div class="l">Ninguém sabe o custo</div><div class="r">Custo de cada conversa na mão</div>
+  </div>
+  <div class="big-close">Curtida não paga <em>boleto.</em></div>
+  <div class="cta"><b><svg><use href="#zap"/></svg>Chama no WhatsApp</b><span>Eu te mostro a diferença</span></div>
+</section>
+
+<!-- TR03 -->
+<section class="ad dark" id="tr03">
+  <div class="top"><div class="logo">Pixel Media<i></i></div><div class="tag">Gestão de tráfego</div></div>
+  <h1 class="m">Você sabe quanto paga por <mark>cada venda</mark> do anúncio?</h1>
+  <div class="receipt">
+    <div class="ex">FAZ A CONTA · EXEMPLO</div>
+    <div class="rl"><span>Gasto no mês</span><b>R$ 1.500</b></div>
+    <div class="rl"><span>Conversas no WhatsApp</span><b>60</b></div>
+    <div class="rl"><span>Viraram venda</span><b>6</b></div>
+    <div class="rl"><span>Cada venda custou</span><b>R$ 250</b></div>
+    <div class="rl"><span>Seu lucro por venda</span><b>R$ 200</b></div>
+    <div class="rl tot"><span>Resultado</span><b>pagou pra vender</b></div>
+  </div>
+  <p class="p" style="margin-top:56px">Eu acompanho até a venda e <em>corto o que dá prejuízo.</em></p>
+  <div class="cta"><b><svg><use href="#zap"/></svg>Descubra o seu número</b><span>Chama no WhatsApp</span></div>
+</section>
+
+<!-- TR05 -->
+<section class="ad light" id="tr05">
+  <div class="top"><div class="logo">Pixel Media<i></i></div><div class="tag">Google Ads</div></div>
+  <h1 class="s">Pesquisa o que você vende no Google. <mark>Quem aparece?</mark></h1>
+  <div class="search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="#0A0909" stroke-width="2.4"/><path d="M15.5 15.5L21 21" stroke="#0A0909" stroke-width="2.4" stroke-linecap="round"/></svg><span>o que você vende + sua cidade<i class="caret"></i></span></div>
+  <div class="res">
+    <div>Seu concorrente <small>1º lugar</small></div>
+    <div>Seu concorrente <small>2º lugar</small></div>
+    <div class="you">Sua empresa <small>não aparece</small></div>
+  </div>
+  <p class="p" style="margin-top:34px">Ele fica com o cliente que <em>já estava com o cartão na mão.</em></p>
+  <ul class="list" style="margin-top:24px;gap:14px">
+    <li>Você só paga quando clicam</li>
+    <li>Aparece só na sua cidade</li>
+    <li>No horário em que você atende</li>
+  </ul>
+  <div class="cta"><b><svg><use href="#zap"/></svg>Me manda o print</b><span>no WhatsApp</span></div>
+</section>
+
+<!-- TR07 -->
+<section class="ad dark" id="tr07">
+  <div class="top"><div class="logo">Pixel Media<i></i></div><div class="tag">Gestão de tráfego</div></div>
+  <h1 class="m">Antes de contratar um gestor, pergunte: <mark>que conta ele já cuidou?</mark></h1>
+  <div class="tl" style="margin-top:40px;gap:20px">
+    <div><div class="y">2019</div><div class="t">Tráfego de um e-commerce que faturava de <em>R$ 120 a 150 mil por mês.</em> Um ano com dinheiro de verdade em jogo.</div></div>
+    <div><div class="y">DEPOIS</div><div class="t">Infoprodutores, onde anúncio só se paga <em>se vender.</em></div></div>
+    <div><div class="y">HOJE</div><div class="t">Pixel Media. Meta Ads, Google Ads, Analytics e Tag Manager.</div></div>
+  </div>
+  <div class="big-close" style="font-size:62px;margin-top:44px">7 anos com conta <em>rodando.</em></div>
+  <div class="cta"><b><svg><use href="#zap"/></svg>Me pergunta o que quiser</b><span>no WhatsApp</span></div>
+</section>
+
+<!-- TR09 -->
+<section class="ad light" id="tr09">
+  <div class="top"><div class="logo">Pixel Media<i></i></div><div class="tag">Raio-X da conta</div></div>
+  <div class="timer">20:00</div>
+  <h1 class="s">Me dá 20 minutos. Eu te mostro onde seu dinheiro <mark>está vazando.</mark></h1>
+  <ul class="list" style="margin-top:46px">
+    <li>Pra quem seus anúncios aparecem</li>
+    <li>Quais gastam sem trazer conversa</li>
+    <li>Quanto custa cada cliente</li>
+    <li>O que eu mudaria primeiro</li>
+  </ul>
+  <div><span class="pill">Por chamada de vídeo · <b>sem custo</b></span></div>
+  <div class="cta"><b><svg><use href="#zap"/></svg>Chama e marca o horário</b><span>no WhatsApp</span></div>
+</section>
+
+<!-- TR10 -->
+<section class="ad dark" id="tr10">
+  <div class="top"><div class="logo">Pixel Media<i></i></div><div class="tag">Faz esse teste hoje</div></div>
+  <div class="chat">
+    <div class="hd"><div class="av"></div><div><div class="nm">Gestor de tráfego</div><div class="st">online</div></div></div>
+    <div class="b me">Quanto custou cada cliente esse mês?<small>18:42 ✓✓</small></div>
+    <div style="padding-left:32px"><div class="b him" style="margin-left:0"><span class="dots"><i></i><i></i><i></i></span>digitando…</div></div>
+  </div>
+  <h1 class="s" style="margin-top:50px">Se ele demorar pra responder, <mark>você já tem a resposta.</mark></h1>
+  <div class="nums">
+    <div><b>1</b>Quanto foi gasto</div>
+    <div><b>2</b>Quantas conversas vieram</div>
+    <div><b>3</b>Quanto custou cada uma</div>
+  </div>
+  <div class="cta"><b><svg><use href="#zap"/></svg>Raio-X grátis da sua conta</b><span>no WhatsApp</span></div>
+</section>
+
+<!-- TR11 -->
+<section class="ad light" id="tr11">
+  <div class="top"><div class="logo">Pixel Media<i></i></div><div class="tag">Gestão de tráfego</div></div>
+  <h1>Seu concorrente está anunciando <mark>agora.</mark></h1>
+  <div class="cards">
+    <div class="card c1"><div class="ch"><div class="av"></div>Concorrente A</div><div class="live">Anúncio ativo</div><div class="bar"></div><div class="bar" style="width:70%"></div><div class="since">No ar há 94 dias</div></div>
+    <div class="card c2"><div class="ch"><div class="av"></div>Concorrente B</div><div class="live">Anúncio ativo</div><div class="bar"></div><div class="img"></div></div>
+  </div>
+  <p class="p" style="font-weight:700">Me manda o nome de 2 concorrentes. Eu te mostro:</p>
+  <ul class="list" style="margin-top:22px">
+    <li>O que está no ar há mais tempo</li>
+    <li>A oferta que eles usam pra puxar cliente</li>
+    <li>O que você pode fazer melhor</li>
+  </ul>
+  <div class="cta"><b><svg><use href="#zap"/></svg>Chama no WhatsApp</b><span>sem custo</span></div>
+</section>
+
+<!-- TR12 -->
+<section class="ad dark" id="tr12">
+  <div class="top"><div class="logo">Pixel Media<i></i></div><div class="tag">Gestão de tráfego</div></div>
+  <div class="quiz">
+    <h2>Quem cuida dos seus anúncios hoje?</h2>
+    <div class="opt"><i>A</i>O sobrinho</div>
+    <div class="opt"><i>B</i>Eu mesmo, às 11 da noite</div>
+    <div class="opt"><i>C</i>Ninguém. A gente impulsiona</div>
+    <div class="opt ok"><i>✓</i>Quem anuncia desde 2019</div>
+  </div>
+  <h1 class="s" style="margin-top:58px">Anúncio feito com o tempo que sobra <em>dá o resultado que sobra.</em></h1>
+  <div class="cta"><b><svg><use href="#zap"/></svg>Chama no WhatsApp</b><span>R$ 1.000/mês · Meta + Google</span></div>
+</section>
+
+<!-- TR13 -->
+<section class="ad light" id="tr13">
+  <div class="top"><div class="logo">Pixel Media<i></i></div><div class="tag">Gestão de tráfego</div></div>
+  <h1 class="s">Quem já te chamou e <mark>não comprou</mark> ainda pode comprar.</h1>
+  <div class="inbox" style="margin-top:36px">
+    <div class="row"><div class="av"></div><div class="tx"><div class="n"></div><div class="msg">Qual o valor?</div></div><div class="when">ontem</div></div>
+    <div class="row"><div class="av"></div><div class="tx"><div class="n" style="width:150px"></div><div class="msg">Vou ver e te falo</div></div><div class="when">3 dias</div></div>
+    <div class="row"><div class="av"></div><div class="tx"><div class="n" style="width:240px"></div><div class="msg">Fica quanto no cartão?</div></div><div class="when">1 sem</div></div>
+  </div>
+  <div class="arrow"><svg viewBox="0 0 24 24"><path d="M5 4v8a4 4 0 0 0 4 4h10m-4-4l4 4-4 4" fill="none" stroke="#8A6618" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <p class="p">Esses números viram um público no Meta. O anúncio aparece <em>de novo, só pra eles.</em></p></div>
+  <div class="big-close" style="font-size:58px;margin-top:40px">O cliente mais barato é o que <mark>já te chamou.</mark></div>
+  <div class="cta"><b><svg><use href="#zap"/></svg>Chama no WhatsApp</b><span>Eu monto pra você</span></div>
+</section>
+
+<!-- TR14 -->
+<section class="ad dark" id="tr14">
+  <div class="top"><div class="logo">Pixel Media<i></i></div><div class="tag">Gestão de tráfego</div></div>
+  <h1 class="m">Sua empresa ainda vive de <mark>indicação?</mark></h1>
+  <div class="cal">
+    <div class="mh">Seu mês <span>■ dia que chegou indicação</span></div>
+    <div class="g" id="cal"></div>
+  </div>
+  <p class="p" style="margin-top:36px">Tem mês que vem três. Tem mês que não vem nenhuma, <em>e o boleto vence igual.</em></p>
+  <div class="big-close" style="font-size:60px;margin-top:30px">O anúncio enche <mark>os outros dias.</mark></div>
+  <div class="cta"><b><svg><use href="#zap"/></svg>Chama no WhatsApp</b><span>R$ 1.000/mês · Meta + Google</span></div>
+</section>
+
+</div>
+<script>
+document.getElementById('cal').innerHTML=Array.from({length:35},(_,i)=>i<30?`<div class="d${[3,11,12,26].includes(i+1)?' i':''}">${i+1}</div>`:'<div class="d x"></div>').join('');
+// versões por nicho: ?ad=tr01&n=carro|imovel|escola
+const N={carro:{quem:'Dono de loja de carro',tag:'Lojas de carro',venda:'carro vendido',vendas:'Carros vendidos',pela:'pelo anúncio'},
+         imovel:{quem:'Corretor ou imobiliária',tag:'Corretores e imobiliárias',venda:'imóvel vendido',vendas:'Imóveis vendidos',pela:'pelo anúncio'},
+         escola:{quem:'Dono de escola',tag:'Escolas',venda:'matrícula',vendas:'Matrículas',pela:'que veio do anúncio'}};
+const n=N[new URLSearchParams(location.search).get('n')];
+if(n){
+  document.querySelector('#tr01 .kicker').innerHTML=`<span class="quem">${n.quem},</span>gestão de tráfego completa por`;
+  const l1=document.querySelector('#tr01 .list'); l1.style.marginTop='28px'; l1.style.gap='12px';
+  document.querySelector('#tr01 .price').style.marginBottom='4px';
+  document.querySelector('#tr01 .seal').style.marginTop='18px';
+  document.querySelectorAll('.ad .tag').forEach(t=>t.textContent=n.tag);
+  document.querySelector('#tr03 h1').innerHTML=`${n.quem.replace(' ou imobiliária','')}: quanto custou cada <mark>${n.venda}</mark> ${n.pela}?`;
+  document.querySelector('#tr03 .receipt').innerHTML=`<div class="ex">PREENCHE A CONTA</div>
+    <div class="rl"><span>Gasto em anúncio no mês</span><b class="blank"></b></div>
+    <div class="rl"><span>Conversas que vieram</span><b class="blank"></b></div>
+    <div class="rl"><span>${n.vendas} por elas</span><b class="blank"></b></div>
+    <div class="rl"><span>Gasto ÷ vendas</span><b class="blank"></b></div>
+    <div class="rl tot"><span>Lucro ou prejuízo?</span><b>?</b></div>`;
+  document.querySelector('#tr03 .p').innerHTML='Não consegue preencher? <em>Eu monto isso pra você.</em>';
+  document.querySelector('#tr10 .b.me').innerHTML=`Quanto custou cada ${n.venda} ${n.pela} esse mês?<small>18:42 ✓✓</small>`;
+}
+if(new URLSearchParams(location.search).get('tema')==='branco')document.querySelectorAll('.ad.dark').forEach(a=>a.classList.replace('dark','light'));
+const id=new URLSearchParams(location.search).get('ad');
+if(id){document.body.classList.add('one');document.getElementById(id).classList.add('on');document.querySelector('.grid').style.cssText='padding:0;gap:0';}
+// conferência: elemento que passa da borda da arte
+window.overflow=()=>[...document.querySelectorAll('.ad')].filter(a=>a.offsetParent).map(a=>{const r=a.getBoundingClientRect();const bad=[...a.querySelectorAll('*')].filter(e=>{const q=e.getBoundingClientRect();return q.bottom>r.bottom-60+1&&!e.closest('.cta')||q.right>r.right+1});return a.id+':'+bad.length});
+</script>
+</body>
+</html>

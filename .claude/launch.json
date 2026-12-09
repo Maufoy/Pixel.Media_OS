@@ -1,0 +1,29 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "quiz-natal",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "5174", "--directory", "quiz-natal"],
+      "port": 5174
+    },
+    {
+      "name": "quiz-trafego",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "5177", "--directory", "quiz-trafego"],
+      "port": 5177
+    },
+    {
+      "name": "central",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "5175", "--directory", "interface"],
+      "port": 5175
+    },
+    {
+      "name": "slides-local",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "5176", "--bind", "127.0.0.1", "--directory", "C:/Users/aalfa/AppData/Local/Temp/claude/16895f412e43607d/c0fbd7ed-b614-429d-b8d3-6ddb807218f0/scratchpad/artifact-files"],
+      "port": 5176
+    }
+  ]
+}

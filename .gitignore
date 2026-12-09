@@ -1,0 +1,75 @@
+# Pixel Media · o que NÃO vai para o Git
+# Regra: texto, guias, modelos e exemplos aprovados entram; mídia de produção,
+# dados de leads e segredos ficam só no OneDrive.
+
+# Segredos e configurações pessoais
+.claude/settings.local.json
+**/.token*
+**/.env
+**/.env.*
+!**/.env.example
+
+# Dados de leads e clientes (informação pessoal)
+prospeccao/leads/
+CRM-*.xlsx
+clientes/*/privado/*
+
+# Dependências e caches
+node_modules/
+__pycache__/
+.hyperframes/
+*.pyc
+
+# Programas
+*.exe
+
+# Mídia de produção (fica no OneDrive)
+producao/**/*.mp4
+producao/**/*.mov
+producao/**/*.wav
+producao/**/*.mp3
+producao/**/*.pcraft
+producao/**/*.png
+producao/**/*.jpg
+producao/**/*.jpeg
+producao/**/*.webp
+producao/**/out/
+producao/**/critique/
+producao/**/locucao/
+producao/**/sound/sfx*/
+producao/**/sound/musica/
+
+# Kit de motion: saídas de render nunca entram (os exemplos aprovados entram)
+marca/motion/**/out/
+marca/motion/**/critique/
+marca/motion/**/locucao/
+
+# Perfis de navegador e caches de ferramentas (têm cookies)
+**/chrome-check/
+**/.taste-skill/
+.impeccable/
+
+# Repositórios próprios dentro da pasta (têm Git separado)
+.vendometro-publicacao/
+prospeccao/ferramentas/facebook-ads-library-mcp/
+prospeccao/google-maps-scraper-kit/
+
+# Clientes: o texto, a marca e os modelos entram; a mídia pesada fica fora
+clientes/**/*.mp4
+clientes/**/*.mov
+clientes/**/*.wav
+clientes/**/*.mp3
+clientes/**/*.pcraft
+clientes/**/out/
+clientes/**/critique/
+clientes/**/locucao/
+clientes/**/sound/sfx*/
+clientes/**/sound/musica/
+!clientes/*/privado/.gitkeep
+
+# Softwares da Pixel: cada um tem repositório próprio (ver software/LEIA-ME.md)
+software/*
+!software/LEIA-ME.md
+
+# Leads que vieram do quiz (dados pessoais)
+quiz-natal/.importar/

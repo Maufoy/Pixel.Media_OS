@@ -1,0 +1,22 @@
+{
+  "v": 5,
+  "createdOnFiles": { "v": 1, "at": "2026-12-07T12:00:00Z" },
+  "lists": "css",
+  "format": { "v": 1, "shared": ["project/deck.css"] },
+  "title": "Parceria MadeinBrasil Pixel Media",
+  "cover": "cover",
+  "order": ["cover", "divisao", "metodo", "caso", "publicos", "caminho", "criativos", "noventa", "valores", "proximos"],
+  "sections": {
+    "abertura": { "description": "Para quem é: a MadeinBrasil terceiriza a gestão de tráfego dos clientes dela com a Pixel Media.", "start": "cover" },
+    "parceria": { "description": "Quem faz o quê na parceria e como a Pixel trabalha.", "start": "divisao" },
+    "exemplo": { "description": "A estratégia para a Amazonas Peixaria, como exemplo do trabalho na prática.", "start": "caso" },
+    "fechamento": { "description": "Valores de parceiro e próximos passos.", "start": "valores" }
+  },
+  "faces": {
+    "dm-sans": { "family": "DM Sans", "href": "https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..800&display=swap" },
+    "newsreader": { "family": "Newsreader", "href": "https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@1,400&display=swap" }
+  },
+  "designSystems": [
+    { "title": "Pixel Media", "namespace": "pixel-media", "artifact": "https://claude.ai/artifact/LY9VqZHXk3cZzn4APa7f6G", "version": null, "copiedAt": "2026-12-07T12:00:00Z" }
+  ]
+}

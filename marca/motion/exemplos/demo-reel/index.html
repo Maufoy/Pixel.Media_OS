@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<!-- Demo reel Pixel Media 2026 (169). Gerado por reel.py: edite lá, não aqui. -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>
+@font-face{font-family:"DM Sans";src:url(assets/dmsans.woff2) format("woff2");font-weight:100 1000}
+:root{--ink:#0A0909;--paper:#F8F7F6;--gold:#C4962A;--gold-l:#E4C98C}
+html,body{margin:0;background:var(--ink)}
+body{font-family:"DM Sans",sans-serif;color:var(--paper)}
+#root{position:relative;overflow:hidden;background:var(--ink)}
+.bg{position:absolute;inset:0;background:var(--ink)}
+.w{position:absolute;overflow:hidden}
+.w video{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
+.card{border-radius:14px;box-shadow:0 18px 60px rgba(0,0,0,.55)}
+.col{position:absolute;overflow:hidden;border-radius:18px;background:#161413}
+.px{display:inline-block;width:.42em;height:.42em;border-radius:.08em;background:var(--gold);margin-right:.38em;vertical-align:.08em}
+.abs{position:absolute}
+.lbl{left:72px;opacity:0}
+.lbl .cat{font-weight:800;font-size:58px;letter-spacing:-.02em;line-height:1;text-shadow:0 2px 24px rgba(0,0,0,.45)}
+.lbl .cli{font-weight:600;font-size:30px;color:var(--gold-l);margin-top:12px;letter-spacing:.01em;text-shadow:0 2px 16px rgba(0,0,0,.6)}
+.head{left:0;right:0;text-align:center;font-weight:800;font-size:40px;letter-spacing:.08em;opacity:0}
+.small{font-weight:700;font-size:24px;letter-spacing:.22em;color:rgba(248,247,246,.85)}
+.br{position:absolute;width:44px;height:44px;border:0 solid rgba(248,247,246,.7)}
+.scrim{position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(to top,rgba(10,9,9,.72),rgba(10,9,9,0));opacity:0}
+.flash{position:absolute;inset:0;background:var(--paper);opacity:0}
+.gw{position:absolute;inset:0;background:var(--gold);transform:scaleX(0)}
+
+#root{width:1920px;height:1080px}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="30.0" data-width="1920" data-height="1080" data-fps="30">
+<audio id="mix" data-start="0" data-duration="30.0" data-volume="1" src="assets/mix.wav"></audio>
+<div class="bg"></div>
+<div id="introcard" class="w card" style="left:772px;top:205px;width:376px;height:670px"><video id="v_in0" class="clip" muted playsinline data-start="0.12" data-duration="0.125" src="assets/clips/169/in0.mp4"></video><video id="v_in1" class="clip" muted playsinline data-start="0.245" data-duration="0.125" src="assets/clips/169/in1.mp4"></video><video id="v_in2" class="clip" muted playsinline data-start="0.37" data-duration="0.125" src="assets/clips/169/in2.mp4"></video><video id="v_in3" class="clip" muted playsinline data-start="0.495" data-duration="0.125" src="assets/clips/169/in3.mp4"></video><video id="v_in4" class="clip" muted playsinline data-start="0.62" data-duration="0.125" src="assets/clips/169/in4.mp4"></video><video id="v_in5" class="clip" muted playsinline data-start="0.745" data-duration="0.125" src="assets/clips/169/in5.mp4"></video><video id="v_in6" class="clip" muted playsinline data-start="0.87" data-duration="0.125" src="assets/clips/169/in6.mp4"></video><video id="v_in7" class="clip" muted playsinline data-start="0.995" data-duration="0.125" src="assets/clips/169/in7.mp4"></video><video id="v_in8" class="clip" muted playsinline data-start="1.12" data-duration="0.125" src="assets/clips/169/in8.mp4"></video><video id="v_in9" class="clip" muted playsinline data-start="1.245" data-duration="0.125" src="assets/clips/169/in9.mp4"></video><video id="v_in10" class="clip" muted playsinline data-start="1.37" data-duration="0.125" src="assets/clips/169/in10.mp4"></video><video id="v_in11" class="clip" muted playsinline data-start="1.495" data-duration="0.125" src="assets/clips/169/in11.mp4"></video></div>
+<div id="pixel" class="abs" style="left:938.0px;top:518.0px;width:44px;height:44px;border-radius:8px;background:var(--gold);opacity:0"></div>
+<div id="introtxt" class="abs small" style="left:0;right:0;top:135px;text-align:center;opacity:0">DEMO REEL 2026</div>
+<div id="introcnt" class="abs small" style="left:0;right:0;top:915px;text-align:center;opacity:0;color:var(--gold)"><span id="cnt0" style="position:absolute;left:0;right:0;opacity:0">01 / 20</span><span id="cnt1" style="position:absolute;left:0;right:0;opacity:0">02 / 20</span><span id="cnt2" style="position:absolute;left:0;right:0;opacity:0">03 / 20</span><span id="cnt3" style="position:absolute;left:0;right:0;opacity:0">04 / 20</span><span id="cnt4" style="position:absolute;left:0;right:0;opacity:0">05 / 20</span><span id="cnt5" style="position:absolute;left:0;right:0;opacity:0">06 / 20</span><span id="cnt6" style="position:absolute;left:0;right:0;opacity:0">07 / 20</span><span id="cnt7" style="position:absolute;left:0;right:0;opacity:0">08 / 20</span><span id="cnt8" style="position:absolute;left:0;right:0;opacity:0">09 / 20</span><span id="cnt9" style="position:absolute;left:0;right:0;opacity:0">10 / 20</span><span id="cnt10" style="position:absolute;left:0;right:0;opacity:0">11 / 20</span><span id="cnt11" style="position:absolute;left:0;right:0;opacity:0">12 / 20</span></div>
+<div id="w_co0" class="w card" style="left:464px;top:48px;width:224px;height:400px;opacity:0"><video id="v_co0" class="clip" muted playsinline data-start="2.602" data-duration="2.107" src="assets/clips/169/co0.mp4"></video></div>
+<div id="w_co1" class="w card" style="left:1232px;top:48px;width:224px;height:400px;opacity:0"><video id="v_co1" class="clip" muted playsinline data-start="2.602" data-duration="2.107" src="assets/clips/169/co1.mp4"></video></div>
+<div id="w_co2" class="w card" style="left:1616px;top:92px;width:224px;height:400px;opacity:0"><video id="v_co2" class="clip" muted playsinline data-start="2.602" data-duration="2.107" src="assets/clips/169/co2.mp4"></video></div>
+<div id="w_co3" class="w card" style="left:464px;top:642px;width:224px;height:400px;opacity:0"><video id="v_co3" class="clip" muted playsinline data-start="3.304" data-duration="1.405" src="assets/clips/169/co3.mp4"></video></div>
+<div id="w_co4" class="w card" style="left:1232px;top:642px;width:224px;height:400px;opacity:0"><video id="v_co4" class="clip" muted playsinline data-start="3.304" data-duration="1.405" src="assets/clips/169/co4.mp4"></video></div>
+<div id="w_co5" class="w card" style="left:80px;top:599px;width:224px;height:400px;opacity:0"><video id="v_co5" class="clip" muted playsinline data-start="3.304" data-duration="1.405" src="assets/clips/169/co5.mp4"></video></div>
+<div id="w_co6" class="w card" style="left:80px;top:92px;width:224px;height:400px;opacity:0"><video id="v_co6" class="clip" muted playsinline data-start="4.007" data-duration="0.702" src="assets/clips/169/co6.mp4"></video></div>
+<div id="w_co7" class="w card" style="left:1616px;top:599px;width:224px;height:400px;opacity:0"><video id="v_co7" class="clip" muted playsinline data-start="4.007" data-duration="0.702" src="assets/clips/169/co7.mp4"></video></div>
+<div id="logowrap" class="abs" style="left:580px;top:468px;width:760px;height:104px;opacity:0"><img src="assets/pixel-media-logo-negativo.svg" style="width:100%;height:100%;display:block"></div>
+<div id="logosub" class="abs small" style="left:0;right:0;top:622px;text-align:center;color:var(--gold);opacity:0;font-size:28px">DEMO REEL 2026</div>
+<div id="w_he0" class="w" style="left:0;top:0;width:1920px;height:1080px"><video id="v_he0" class="clip" muted playsinline data-start="4.709" data-duration="0.70225" src="assets/clips/169/he0.mp4"></video></div>
+<div id="w_he1" class="w" style="left:0;top:0;width:1920px;height:1080px"><video id="v_he1" class="clip" muted playsinline data-start="5.411" data-duration="0.70225" src="assets/clips/169/he1.mp4"></video></div>
+<div id="w_he2" class="w" style="left:0;top:0;width:1920px;height:1080px"><video id="v_he2" class="clip" muted playsinline data-start="6.114" data-duration="0.70225" src="assets/clips/169/he2.mp4"></video></div>
+<div id="w_he3" class="w" style="left:0;top:0;width:1920px;height:1080px"><video id="v_he3" class="clip" muted playsinline data-start="6.816" data-duration="0.70225" src="assets/clips/169/he3.mp4"></video></div>
+<div id="w_he4" class="w" style="left:0;top:0;width:1920px;height:1080px"><video id="v_he4" class="clip" muted playsinline data-start="7.518" data-duration="0.70225" src="assets/clips/169/he4.mp4"></video></div>
+<div id="w_he5" class="w" style="left:0;top:0;width:1920px;height:1080px"><video id="v_he5" class="clip" muted playsinline data-start="8.22" data-duration="0.70225" src="assets/clips/169/he5.mp4"></video></div>
+<div id="w_he6" class="w" style="left:0;top:0;width:1920px;height:1080px"><video id="v_he6" class="clip" muted playsinline data-start="8.923" data-duration="0.70225" src="assets/clips/169/he6.mp4"></video></div>
+<div id="w_he7" class="w" style="left:0;top:0;width:1920px;height:1080px"><video id="v_he7" class="clip" muted playsinline data-start="9.625" data-duration="0.70225" src="assets/clips/169/he7.mp4"></video></div>
+<div id="w_fa0" class="w" style="left:0;top:0;width:1920px;height:1080px"><video id="v_fa0" class="clip" muted playsinline data-start="21.563" data-duration="0.351" src="assets/clips/169/fa0.mp4"></video></div>
+<div id="w_fa1" class="w" style="left:0;top:0;width:1920px;height:1080px"><video id="v_fa1" class="clip" muted playsinline data-start="21.914" data-duration="0.351" src="assets/clips/169/fa1.mp4"></video></div>
+<div id="w_fa2" class="w" style="left:0;top:0;width:1920px;height:1080px"><video id="v_fa2" class="clip" muted playsinline data-start="22.265" data-duration="0.351" src="assets/clips/169/fa2.mp4"></video></div>
+<div id="w_fa3" class="w" style="left:0;top:0;width:1920px;height:1080px"><video id="v_fa3" class="clip" muted playsinline data-start="22.616" data-duration="0.351" src="assets/clips/169/fa3.mp4"></video></div>
+<div id="w_fa4" class="w" style="left:0;top:0;width:1920px;height:1080px"><video id="v_fa4" class="clip" muted playsinline data-start="22.967" data-duration="0.351" src="assets/clips/169/fa4.mp4"></video></div>
+<div id="w_fa5" class="w" style="left:0;top:0;width:1920px;height:1080px"><video id="v_fa5" class="clip" muted playsinline data-start="23.319" data-duration="0.351" src="assets/clips/169/fa5.mp4"></video></div>
+<div id="w_fa6" class="w" style="left:0;top:0;width:1920px;height:1080px"><video id="v_fa6" class="clip" muted playsinline data-start="23.67" data-duration="0.351" src="assets/clips/169/fa6.mp4"></video></div>
+<div id="w_fa7" class="w" style="left:0;top:0;width:1920px;height:1080px"><video id="v_fa7" class="clip" muted playsinline data-start="24.021" data-duration="0.351" src="assets/clips/169/fa7.mp4"></video></div>
+<div id="w_fa8" class="w" style="left:0;top:0;width:1920px;height:1080px"><video id="v_fa8" class="clip" muted playsinline data-start="24.372" data-duration="0.351" src="assets/clips/169/fa8.mp4"></video></div>
+<div id="w_fa9" class="w" style="left:0;top:0;width:1920px;height:1080px"><video id="v_fa9" class="clip" muted playsinline data-start="24.723" data-duration="0.351" src="assets/clips/169/fa9.mp4"></video></div>
+<div id="w_fa10" class="w" style="left:0;top:0;width:1920px;height:1080px"><video id="v_fa10" class="clip" muted playsinline data-start="25.074" data-duration="0.351" src="assets/clips/169/fa10.mp4"></video></div>
+<div id="w_fa11" class="w" style="left:0;top:0;width:1920px;height:1080px"><video id="v_fa11" class="clip" muted playsinline data-start="25.425" data-duration="0.351" src="assets/clips/169/fa11.mp4"></video></div>
+<div id="w_fa12" class="w" style="left:0;top:0;width:1920px;height:1080px"><video id="v_fa12" class="clip" muted playsinline data-start="25.776" data-duration="0.351" src="assets/clips/169/fa12.mp4"></video></div>
+<div id="w_fa13" class="w" style="left:0;top:0;width:1920px;height:1080px"><video id="v_fa13" class="clip" muted playsinline data-start="26.128" data-duration="0.351" src="assets/clips/169/fa13.mp4"></video></div>
+<div id="w_fa14" class="w" style="left:0;top:0;width:1920px;height:1080px"><video id="v_fa14" class="clip" muted playsinline data-start="26.479" data-duration="0.351" src="assets/clips/169/fa14.mp4"></video></div>
+<div id="w_fa15" class="w" style="left:0;top:0;width:1920px;height:1080px"><video id="v_fa15" class="clip" muted playsinline data-start="26.83" data-duration="0.351" src="assets/clips/169/fa15.mp4"></video></div>
+<div id="scrim" class="scrim"></div>
+<div id="l_he0" class="abs lbl" style="bottom:96px"><div class="cat"><span class="px"></span>AUTOMOTIVO</div><div class="cli">Haval · Betral-e</div></div>
+<div id="l_he1" class="abs lbl" style="bottom:96px"><div class="cat"><span class="px"></span>MODA</div><div class="cli">Sergio's</div></div>
+<div id="l_he2" class="abs lbl" style="bottom:96px"><div class="cat"><span class="px"></span>GASTRONOMIA</div><div class="cli">Mustache</div></div>
+<div id="l_he3" class="abs lbl" style="bottom:96px"><div class="cat"><span class="px"></span>LIFESTYLE</div><div class="cli">Olive</div></div>
+<div id="l_he4" class="abs lbl" style="bottom:96px"><div class="cat"><span class="px"></span>POLÍTICA</div><div class="cli">Felipe Show</div></div>
+<div id="l_he5" class="abs lbl" style="bottom:96px"><div class="cat"><span class="px"></span>MODA</div><div class="cli">Sergio's</div></div>
+<div id="l_he6" class="abs lbl" style="bottom:96px"><div class="cat"><span class="px"></span>FITNESS</div><div class="cli">CT Conceito</div></div>
+<div id="l_he7" class="abs lbl" style="bottom:96px"><div class="cat"><span class="px"></span>GASTRONOMIA</div><div class="cli">Kopenhagen</div></div>
+<div id="h_film" class="abs head" style="top:130px"><span class="px"></span>FILMES PUBLICITÁRIOS</div>
+<div id="fc0" class="w card" style="left:60px;top:312px;width:880px;height:496px"><video id="v_fi00" class="clip" muted playsinline data-start="10.327" data-duration="2.809" src="assets/clips/169/fi00.mp4"></video><video id="v_fi10" class="clip" muted playsinline data-start="13.136" data-duration="2.809" src="assets/clips/169/fi10.mp4"></video><div id="gw0" class="gw"></div><div id="ft0" class="abs" style="left:22px;bottom:18px;font-weight:700;font-size:24px;letter-spacing:.06em;text-shadow:0 2px 12px rgba(0,0,0,.7)"></div></div>
+<div id="fn00" class="abs" style="left:84px;top:752px;font-weight:700;font-size:26px;letter-spacing:.04em;opacity:0;text-shadow:0 2px 14px rgba(0,0,0,.8)"><span class="px"></span>Benoliel</div>
+<div id="fn10" class="abs" style="left:84px;top:752px;font-weight:700;font-size:26px;letter-spacing:.04em;opacity:0;text-shadow:0 2px 14px rgba(0,0,0,.8)"><span class="px"></span>Benoliel</div>
+<div id="fc1" class="w card" style="left:980px;top:312px;width:880px;height:496px"><video id="v_fi01" class="clip" muted playsinline data-start="10.327" data-duration="2.809" src="assets/clips/169/fi01.mp4"></video><video id="v_fi11" class="clip" muted playsinline data-start="13.136" data-duration="2.809" src="assets/clips/169/fi11.mp4"></video><div id="gw1" class="gw"></div><div id="ft1" class="abs" style="left:22px;bottom:18px;font-weight:700;font-size:24px;letter-spacing:.06em;text-shadow:0 2px 12px rgba(0,0,0,.7)"></div></div>
+<div id="fn01" class="abs" style="left:1004px;top:752px;font-weight:700;font-size:26px;letter-spacing:.04em;opacity:0;text-shadow:0 2px 14px rgba(0,0,0,.8)"><span class="px"></span>Benoliel</div>
+<div id="fn11" class="abs" style="left:1004px;top:752px;font-weight:700;font-size:26px;letter-spacing:.04em;opacity:0;text-shadow:0 2px 14px rgba(0,0,0,.8)"><span class="px"></span>Felipe Show</div>
+<div id="h_tri" class="abs head" style="top:170px"><span class="px"></span>REELS &amp; CONTEÚDO</div>
+<div id="col0" class="col" style="left:390px;top:250px;width:360px;height:640px"><div id="w_tr00" class="w" style="left:0;top:0;width:360px;height:640px"><video id="v_tr00" class="clip" muted playsinline data-start="15.945" data-duration="1.755" src="assets/clips/169/tr00.mp4"></video></div><div id="w_tr10" class="w" style="left:0;top:0;width:360px;height:640px"><video id="v_tr10" class="clip" muted playsinline data-start="17.349" data-duration="1.755" src="assets/clips/169/tr10.mp4"></video></div><div id="w_tr20" class="w" style="left:0;top:0;width:360px;height:640px"><video id="v_tr20" class="clip" muted playsinline data-start="18.754" data-duration="1.755" src="assets/clips/169/tr20.mp4"></video></div><div id="w_tr30" class="w" style="left:0;top:0;width:360px;height:640px"><video id="v_tr30" class="clip" muted playsinline data-start="20.159" data-duration="1.405" src="assets/clips/169/tr30.mp4"></video></div></div>
+<div id="col1" class="col" style="left:780px;top:250px;width:360px;height:640px"><div id="w_tr01" class="w" style="left:0;top:0;width:360px;height:640px"><video id="v_tr01" class="clip" muted playsinline data-start="15.945" data-duration="1.755" src="assets/clips/169/tr01.mp4"></video></div><div id="w_tr11" class="w" style="left:0;top:0;width:360px;height:640px"><video id="v_tr11" class="clip" muted playsinline data-start="17.349" data-duration="1.755" src="assets/clips/169/tr11.mp4"></video></div><div id="w_tr21" class="w" style="left:0;top:0;width:360px;height:640px"><video id="v_tr21" class="clip" muted playsinline data-start="18.754" data-duration="1.755" src="assets/clips/169/tr21.mp4"></video></div><div id="w_tr31" class="w" style="left:0;top:0;width:360px;height:640px"><video id="v_tr31" class="clip" muted playsinline data-start="20.159" data-duration="1.405" src="assets/clips/169/tr31.mp4"></video></div></div>
+<div id="col2" class="col" style="left:1170px;top:250px;width:360px;height:640px"><div id="w_tr02" class="w" style="left:0;top:0;width:360px;height:640px"><video id="v_tr02" class="clip" muted playsinline data-start="15.945" data-duration="1.755" src="assets/clips/169/tr02.mp4"></video></div><div id="w_tr12" class="w" style="left:0;top:0;width:360px;height:640px"><video id="v_tr12" class="clip" muted playsinline data-start="17.349" data-duration="1.755" src="assets/clips/169/tr12.mp4"></video></div><div id="w_tr22" class="w" style="left:0;top:0;width:360px;height:640px"><video id="v_tr22" class="clip" muted playsinline data-start="18.754" data-duration="1.755" src="assets/clips/169/tr22.mp4"></video></div><div id="w_tr32" class="w" style="left:0;top:0;width:360px;height:640px"><video id="v_tr32" class="clip" muted playsinline data-start="20.159" data-duration="1.405" src="assets/clips/169/tr32.mp4"></video></div></div>
+<div id="tn0" class="abs small" style="left:0;right:0;top:930px;text-align:center;color:var(--gold-l);opacity:0;letter-spacing:.08em;font-size:26px">Fisk · Odontologia</div>
+<div id="tn1" class="abs small" style="left:0;right:0;top:930px;text-align:center;color:var(--gold-l);opacity:0;letter-spacing:.08em;font-size:26px">Fisk · Sergio's · CT Conceito</div>
+<div id="tn2" class="abs small" style="left:0;right:0;top:930px;text-align:center;color:var(--gold-l);opacity:0;letter-spacing:.08em;font-size:26px">Benoliel · Fisk · Sergio's</div>
+<div id="tn3" class="abs small" style="left:0;right:0;top:930px;text-align:center;color:var(--gold-l);opacity:0;letter-spacing:.08em;font-size:26px">Mustache · GWM Poer · Olive</div>
+<div id="flash" class="flash"></div>
+<div id="frame" class="abs" style="inset:0;opacity:0"><div class="br" style="left:48px;top:48px;border-left-width:3px;border-top-width:3px"></div><div class="br" style="right:48px;top:48px;border-right-width:3px;border-top-width:3px"></div><div class="br" style="left:48px;bottom:48px;border-left-width:3px;border-bottom-width:3px"></div><div class="br" style="right:48px;bottom:48px;border-right-width:3px;border-bottom-width:3px"></div><div class="abs small" style="left:114px;top:56px">PIXEL MEDIA</div><div class="abs small" style="right:114px;top:56px;color:var(--gold)">DEMO REEL 2026</div></div>
+<div id="endpx" class="abs" style="left:930.0px;top:354.0px;width:60px;height:60px;border-radius:11px;background:var(--gold);opacity:0"></div>
+<div id="endlogo" class="abs" style="left:610px;top:492px;width:700px;height:96px;opacity:0"><img src="assets/pixel-media-logo-negativo.svg" style="width:100%;height:100%;display:block"></div>
+<div id="endtag" class="abs" style="left:0;right:0;top:644px;text-align:center;font-weight:700;font-size:46px;letter-spacing:-.01em;opacity:0">Vamos criar o próximo?</div>
+<div id="endsub" class="abs small" style="left:0;right:0;top:724px;text-align:center;color:var(--gold);opacity:0">DEMO REEL 2026 · MACAPÁ</div>
+</div>
+<script>
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#introcard",{scale:.9,opacity:0},{scale:1,opacity:1,duration:.12,ease:"power2.out"},0);
+  tl.to("#introcard",{scale:.035,borderRadius:"4px",duration:.18,ease:"power3.in"},1.50);
+  tl.fromTo("#introcard",{opacity:1},{opacity:0,duration:.01,immediateRender:false},1.69);
+  tl.fromTo("#pixel",{opacity:0,scale:1},{opacity:1,duration:.01},1.66);
+  tl.fromTo("#pixel",{scale:1},{scale:.6,duration:.09,ease:"power2.out",immediateRender:false},1.68);
+  tl.fromTo("#pixel",{scale:.6},{scale:1,duration:.09,ease:"power2.in",immediateRender:false},1.77);
+  tl.fromTo(["#introtxt","#introcnt"],{opacity:0},{opacity:1,duration:.15},.1);
+  tl.to(["#introtxt","#introcnt"],{opacity:0,duration:.12},1.5);
+  tl.fromTo("#cnt0",{opacity:0},{opacity:1,duration:.001},0.12);
+  tl.to("#cnt0",{opacity:0,duration:.001},0.245);
+  tl.fromTo("#cnt1",{opacity:0},{opacity:1,duration:.001},0.245);
+  tl.to("#cnt1",{opacity:0,duration:.001},0.37);
+  tl.fromTo("#cnt2",{opacity:0},{opacity:1,duration:.001},0.37);
+  tl.to("#cnt2",{opacity:0,duration:.001},0.495);
+  tl.fromTo("#cnt3",{opacity:0},{opacity:1,duration:.001},0.495);
+  tl.to("#cnt3",{opacity:0,duration:.001},0.62);
+  tl.fromTo("#cnt4",{opacity:0},{opacity:1,duration:.001},0.62);
+  tl.to("#cnt4",{opacity:0,duration:.001},0.745);
+  tl.fromTo("#cnt5",{opacity:0},{opacity:1,duration:.001},0.745);
+  tl.to("#cnt5",{opacity:0,duration:.001},0.87);
+  tl.fromTo("#cnt6",{opacity:0},{opacity:1,duration:.001},0.87);
+  tl.to("#cnt6",{opacity:0,duration:.001},0.995);
+  tl.fromTo("#cnt7",{opacity:0},{opacity:1,duration:.001},0.995);
+  tl.to("#cnt7",{opacity:0,duration:.001},1.12);
+  tl.fromTo("#cnt8",{opacity:0},{opacity:1,duration:.001},1.12);
+  tl.to("#cnt8",{opacity:0,duration:.001},1.245);
+  tl.fromTo("#cnt9",{opacity:0},{opacity:1,duration:.001},1.245);
+  tl.to("#cnt9",{opacity:0,duration:.001},1.37);
+  tl.fromTo("#cnt10",{opacity:0},{opacity:1,duration:.001},1.37);
+  tl.to("#cnt10",{opacity:0,duration:.001},1.495);
+  tl.fromTo("#cnt11",{opacity:0},{opacity:1,duration:.001},1.495);
+  tl.fromTo("#w_co0",{scale:.3,rotation:-15,opacity:0},{scale:1,rotation:-5,opacity:.92,duration:.42,ease:"back.out(1.6)"},2.602);
+  tl.to("#w_co0",{scale:1.5,opacity:0,filter:"blur(10px)",duration:.26,ease:"power2.in"},4.449);
+  tl.fromTo("#w_co1",{scale:.3,rotation:9,opacity:0},{scale:1,rotation:3,opacity:.92,duration:.42,ease:"back.out(1.6)"},2.602);
+  tl.to("#w_co1",{scale:1.5,opacity:0,filter:"blur(10px)",duration:.26,ease:"power2.in"},4.449);
+  tl.fromTo("#w_co2",{scale:.3,rotation:18,opacity:0},{scale:1,rotation:6,opacity:.92,duration:.42,ease:"back.out(1.6)"},2.602);
+  tl.to("#w_co2",{scale:1.5,opacity:0,filter:"blur(10px)",duration:.26,ease:"power2.in"},4.449);
+  tl.fromTo("#w_co3",{scale:.3,rotation:12,opacity:0},{scale:1,rotation:4,opacity:.92,duration:.42,ease:"back.out(1.6)"},3.304);
+  tl.to("#w_co3",{scale:1.5,opacity:0,filter:"blur(10px)",duration:.26,ease:"power2.in"},4.449);
+  tl.fromTo("#w_co4",{scale:.3,rotation:-9,opacity:0},{scale:1,rotation:-3,opacity:.92,duration:.42,ease:"back.out(1.6)"},3.304);
+  tl.to("#w_co4",{scale:1.5,opacity:0,filter:"blur(10px)",duration:.26,ease:"power2.in"},4.449);
+  tl.fromTo("#w_co5",{scale:.3,rotation:-18,opacity:0},{scale:1,rotation:-6,opacity:.92,duration:.42,ease:"back.out(1.6)"},3.304);
+  tl.to("#w_co5",{scale:1.5,opacity:0,filter:"blur(10px)",duration:.26,ease:"power2.in"},4.449);
+  tl.fromTo("#w_co6",{scale:.3,rotation:21,opacity:0},{scale:1,rotation:7,opacity:.92,duration:.42,ease:"back.out(1.6)"},4.007);
+  tl.to("#w_co6",{scale:1.5,opacity:0,filter:"blur(10px)",duration:.26,ease:"power2.in"},4.449);
+  tl.fromTo("#w_co7",{scale:.3,rotation:-21,opacity:0},{scale:1,rotation:-7,opacity:.92,duration:.42,ease:"back.out(1.6)"},4.007);
+  tl.to("#w_co7",{scale:1.5,opacity:0,filter:"blur(10px)",duration:.26,ease:"power2.in"},4.449);
+  tl.fromTo("#pixel",{x:0,y:0,scale:1},{x:-430.0,y:0,scale:1.3,duration:.3,ease:"power4.out",immediateRender:false},1.9);
+  tl.to("#pixel",{opacity:0,duration:.2},4.449);
+  tl.fromTo("#logowrap",{opacity:0,clipPath:"inset(0 100% 0 0)",filter:"blur(8px)"},{opacity:1,clipPath:"inset(0 0% 0 0)",filter:"blur(0px)",duration:.38,ease:"power3.out"},1.9);
+  tl.fromTo("#logosub",{opacity:0,y:20},{opacity:1,y:0,duration:.3,ease:"power2.out"},2.15);
+  tl.to(["#logowrap","#logosub"],{scale:1.6,opacity:0,filter:"blur(12px)",duration:.26,ease:"power2.in"},4.449);
+  tl.fromTo("#w_he0",{scale:1.25},{scale:1.07,duration:0.70225,ease:"power3.out"},4.709);
+  tl.fromTo("#w_he1",{scale:1.0},{scale:1.07,duration:0.70225,ease:"none"},5.411);
+  tl.fromTo("#w_he2",{scale:1.0},{scale:1.07,duration:0.70225,ease:"none"},6.114);
+  tl.fromTo("#w_he3",{scale:1.0},{scale:1.07,duration:0.70225,ease:"none"},6.816);
+  tl.fromTo("#w_he4",{scale:1.0},{scale:1.07,duration:0.70225,ease:"none"},7.518);
+  tl.fromTo("#w_he5",{scale:1.0},{scale:1.07,duration:0.70225,ease:"none"},8.22);
+  tl.fromTo("#w_he6",{scale:1.0},{scale:1.07,duration:0.70225,ease:"none"},8.923);
+  tl.fromTo("#w_he7",{scale:1.0},{scale:1.07,duration:0.70225,ease:"none"},9.625);
+  tl.fromTo("#w_fa0",{scale:1.12},{scale:1.02,duration:0.351,ease:"power2.out"},21.563);
+  tl.fromTo("#w_fa1",{scale:1.12},{scale:1.02,duration:0.351,ease:"power2.out"},21.914);
+  tl.fromTo("#w_fa2",{scale:1.12},{scale:1.02,duration:0.351,ease:"power2.out"},22.265);
+  tl.fromTo("#w_fa3",{scale:1.12},{scale:1.02,duration:0.351,ease:"power2.out"},22.616);
+  tl.fromTo("#w_fa4",{scale:1.12},{scale:1.02,duration:0.351,ease:"power2.out"},22.967);
+  tl.fromTo("#w_fa5",{scale:1.12},{scale:1.02,duration:0.351,ease:"power2.out"},23.319);
+  tl.fromTo("#w_fa6",{scale:1.12},{scale:1.02,duration:0.351,ease:"power2.out"},23.67);
+  tl.fromTo("#w_fa7",{scale:1.12},{scale:1.02,duration:0.351,ease:"power2.out"},24.021);
+  tl.fromTo("#w_fa8",{scale:1.12},{scale:1.02,duration:0.351,ease:"power2.out"},24.372);
+  tl.fromTo("#w_fa9",{scale:1.12},{scale:1.02,duration:0.351,ease:"power2.out"},24.723);
+  tl.fromTo("#w_fa10",{scale:1.12},{scale:1.02,duration:0.351,ease:"power2.out"},25.074);
+  tl.fromTo("#w_fa11",{scale:1.12},{scale:1.02,duration:0.351,ease:"power2.out"},25.425);
+  tl.fromTo("#w_fa12",{scale:1.12},{scale:1.02,duration:0.351,ease:"power2.out"},25.776);
+  tl.fromTo("#w_fa13",{scale:1.12},{scale:1.02,duration:0.351,ease:"power2.out"},26.128);
+  tl.fromTo("#w_fa14",{scale:1.12},{scale:1.02,duration:0.351,ease:"power2.out"},26.479);
+  tl.fromTo("#w_fa15",{scale:1.12},{scale:1.02,duration:0.351,ease:"power2.out"},26.83);
+  tl.fromTo("#scrim",{opacity:0},{opacity:1,duration:.2},4.709);
+  tl.to("#scrim",{opacity:0,duration:.01},10.327);
+  tl.fromTo("#l_he0",{opacity:0,y:26},{opacity:1,y:0,duration:.22,ease:"power3.out"},4.709);
+  tl.to("#l_he0",{opacity:0,duration:.001},5.41);
+  tl.fromTo("#l_he1",{opacity:0,y:26},{opacity:1,y:0,duration:.22,ease:"power3.out"},5.411);
+  tl.to("#l_he1",{opacity:0,duration:.001},6.112);
+  tl.fromTo("#l_he2",{opacity:0,y:26},{opacity:1,y:0,duration:.22,ease:"power3.out"},6.114);
+  tl.to("#l_he2",{opacity:0,duration:.001},6.815);
+  tl.fromTo("#l_he3",{opacity:0,y:26},{opacity:1,y:0,duration:.22,ease:"power3.out"},6.816);
+  tl.to("#l_he3",{opacity:0,duration:.001},7.517);
+  tl.fromTo("#l_he4",{opacity:0,y:26},{opacity:1,y:0,duration:.22,ease:"power3.out"},7.518);
+  tl.to("#l_he4",{opacity:0,duration:.001},8.219);
+  tl.fromTo("#l_he5",{opacity:0,y:26},{opacity:1,y:0,duration:.22,ease:"power3.out"},8.22);
+  tl.to("#l_he5",{opacity:0,duration:.001},8.921);
+  tl.fromTo("#l_he6",{opacity:0,y:26},{opacity:1,y:0,duration:.22,ease:"power3.out"},8.923);
+  tl.to("#l_he6",{opacity:0,duration:.001},9.624);
+  tl.fromTo("#l_he7",{opacity:0,y:26},{opacity:1,y:0,duration:.22,ease:"power3.out"},9.625);
+  tl.to("#l_he7",{opacity:0,duration:.001},10.326);
+  tl.fromTo("#h_film",{opacity:0,y:-20},{opacity:1,y:0,duration:.3,ease:"power3.out"},10.427);
+  tl.to("#h_film",{opacity:0,duration:.2},15.695);
+  tl.fromTo("#fc0",{x:-1920},{x:0,duration:.42,ease:"power4.out"},10.327);
+  tl.fromTo("#gw0",{scaleX:0,transformOrigin:"0% 50%"},{scaleX:1,duration:.17,ease:"power2.in"},12.966);
+  tl.fromTo("#gw0",{scaleX:1,transformOrigin:"100% 50%"},{scaleX:0,duration:.2,ease:"power2.out",immediateRender:false},13.136);
+  tl.to("#fc0",{x:1920,duration:.3,ease:"power3.in"},15.645);
+  tl.fromTo("#fn00",{opacity:0,x:-14},{opacity:1,x:0,duration:.25},10.677);
+  tl.to("#fn00",{opacity:0,duration:.1},12.936);
+  tl.fromTo("#fn10",{opacity:0,x:-14},{opacity:1,x:0,duration:.25},13.286);
+  tl.to("#fn10",{opacity:0,duration:.1},15.745000000000001);
+  tl.fromTo("#fc1",{x:1920},{x:0,duration:.42,ease:"power4.out"},10.417);
+  tl.fromTo("#gw1",{scaleX:0,transformOrigin:"0% 50%"},{scaleX:1,duration:.17,ease:"power2.in"},13.016);
+  tl.fromTo("#gw1",{scaleX:1,transformOrigin:"100% 50%"},{scaleX:0,duration:.2,ease:"power2.out",immediateRender:false},13.186);
+  tl.to("#fc1",{x:-1920,duration:.3,ease:"power3.in"},15.684999999999999);
+  tl.fromTo("#fn01",{opacity:0,x:-14},{opacity:1,x:0,duration:.25},10.737);
+  tl.to("#fn01",{opacity:0,duration:.1},12.936);
+  tl.fromTo("#fn11",{opacity:0,x:-14},{opacity:1,x:0,duration:.25},13.346);
+  tl.to("#fn11",{opacity:0,duration:.1},15.745000000000001);
+  tl.fromTo("#h_tri",{opacity:0,y:-20},{opacity:1,y:0,duration:.3,ease:"power3.out"},16.045);
+  tl.to("#h_tri",{opacity:0,duration:.2},21.363);
+  tl.fromTo("#w_tr10",{yPercent:100},{yPercent:0,duration:.34,ease:"power4.out"},17.349);
+  tl.fromTo("#w_tr20",{yPercent:-100},{yPercent:0,duration:.34,ease:"power4.out"},18.754);
+  tl.fromTo("#w_tr30",{yPercent:100},{yPercent:0,duration:.34,ease:"power4.out"},20.159);
+  tl.fromTo("#col0",{y:1080,rotation:-4},{y:0,rotation:0,duration:.45,ease:"power4.out"},15.945);
+  tl.to("#col0",{y:-1080,duration:.3,ease:"power3.in"},21.262999999999998);
+  tl.fromTo("#w_tr11",{yPercent:-100},{yPercent:0,duration:.34,ease:"power4.out"},17.399);
+  tl.fromTo("#w_tr21",{yPercent:100},{yPercent:0,duration:.34,ease:"power4.out"},18.804000000000002);
+  tl.fromTo("#w_tr31",{yPercent:-100},{yPercent:0,duration:.34,ease:"power4.out"},20.209);
+  tl.fromTo("#col1",{y:1080,rotation:0},{y:0,rotation:0,duration:.45,ease:"power4.out"},16.015);
+  tl.to("#col1",{y:-1080,duration:.3,ease:"power3.in"},21.302999999999997);
+  tl.fromTo("#w_tr12",{yPercent:100},{yPercent:0,duration:.34,ease:"power4.out"},17.449);
+  tl.fromTo("#w_tr22",{yPercent:-100},{yPercent:0,duration:.34,ease:"power4.out"},18.854000000000003);
+  tl.fromTo("#w_tr32",{yPercent:100},{yPercent:0,duration:.34,ease:"power4.out"},20.259);
+  tl.fromTo("#col2",{y:1080,rotation:4},{y:0,rotation:0,duration:.45,ease:"power4.out"},16.085);
+  tl.to("#col2",{y:-1080,duration:.3,ease:"power3.in"},21.342999999999996);
+  tl.fromTo("#tn0",{opacity:0,y:12},{opacity:1,y:0,duration:.2},16.045);
+  tl.to("#tn0",{opacity:0,duration:.08},17.269000000000002);
+  tl.fromTo("#tn1",{opacity:0,y:12},{opacity:1,y:0,duration:.2},17.449);
+  tl.to("#tn1",{opacity:0,duration:.08},18.674000000000003);
+  tl.fromTo("#tn2",{opacity:0,y:12},{opacity:1,y:0,duration:.2},18.854000000000003);
+  tl.to("#tn2",{opacity:0,duration:.08},20.079);
+  tl.fromTo("#tn3",{opacity:0,y:12},{opacity:1,y:0,duration:.2},20.259);
+  tl.to("#tn3",{opacity:0,duration:.08},21.483);
+  tl.fromTo("#flash",{opacity:.9},{opacity:0,duration:.16,ease:"power1.out",immediateRender:false},21.563);
+  tl.fromTo("#frame",{opacity:0},{opacity:1,duration:.15},4.709);
+  tl.to("#frame",{opacity:0,duration:.001},10.327);
+  tl.fromTo("#frame",{opacity:0},{opacity:1,duration:.15,immediateRender:false},21.563);
+  tl.to("#frame",{opacity:0,duration:.001},27.181);
+  tl.fromTo("#endpx",{opacity:0,scale:6,rotation:45},{opacity:1,scale:1,rotation:0,duration:.45,ease:"expo.out"},27.181);
+  tl.fromTo("#endlogo",{opacity:0,clipPath:"inset(0 100% 0 0)",filter:"blur(10px)"},{opacity:1,clipPath:"inset(0 0% 0 0)",filter:"blur(0px)",duration:.5,ease:"power3.out"},27.331);
+  tl.fromTo("#endtag",{opacity:0,y:24},{opacity:1,y:0,duration:.4,ease:"power3.out"},27.731);
+  tl.fromTo("#endsub",{opacity:0},{opacity:1,duration:.4},27.981);
+  tl.fromTo("#endlogo",{scale:1},{scale:1.04,duration:2.118999999999999,ease:"none",immediateRender:false},27.831);
+  tl.to(["#endpx","#endlogo","#endtag","#endsub"],{opacity:0,duration:.5},29.45);
+  tl.set({}, {}, 30.0);
+  window.__timelines = window.__timelines || {};
+  window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

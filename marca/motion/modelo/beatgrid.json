@@ -1,0 +1,198 @@
+{
+  "title": "Vendômetro · Anúncio no escuro (ângulo 3)",
+  "bpm": 180,
+  "bars": 12,
+  "beatsPerBar": 4,
+  "tail": 0.533,
+  "length": 16.533,
+  "vibe": "driving",
+  "key": "A minor",
+  "signature": "a luz apaga no \"no escuro\" e volta no drop com o ? / 10",
+  "cues": {
+    "drop": "bar7",
+    "logo": "bar10"
+  },
+  "sections": [
+    {
+      "name": "gancho",
+      "from": "bar0",
+      "to": "bar2",
+      "energy": 0.45
+    },
+    {
+      "name": "dor",
+      "from": "bar2",
+      "to": "bar4",
+      "energy": 0.55
+    },
+    {
+      "name": "teste",
+      "from": "bar4",
+      "to": "bar7",
+      "energy": 0.7,
+      "riser": true
+    },
+    {
+      "name": "resultado",
+      "from": "bar7",
+      "to": "bar10",
+      "energy": 1.0,
+      "drop": true
+    },
+    {
+      "name": "cta",
+      "from": "bar10",
+      "to": "bar12",
+      "energy": 0.45
+    }
+  ],
+  "shots": [
+    {
+      "id": "s1",
+      "from": "B0",
+      "to": "B8",
+      "screen": "'Você colocou R$ 500 em anúncio.' com contador e moedas do quiz caindo em pilha; 'Quanto voltou?'",
+      "motion": "moedas caem com quique, contador gira, linha final em words",
+      "sound": "pops das moedas, whoosh na saída"
+    },
+    {
+      "id": "s2",
+      "from": "B8",
+      "to": "B16",
+      "screen": "card do Vendômetro; moedas caem dentro e somem; ponteiro preso no TRAVA; a luz apaga; 'no escuro'",
+      "motion": "moedas engolidas, ponteiro treme sem subir, fundo vira tinta",
+      "sound": "ticks das moedas, thump grave no apagão"
+    },
+    {
+      "id": "s3",
+      "from": "B16",
+      "to": "B28",
+      "screen": "telas reais do quiz no escuro: como te descobrem (Posts no Instagram), verba (R$ 600 a R$ 1.000), quem cuida (Eu mesmo)",
+      "motion": "toque acende a opção em ouro, card voa para trás e o próximo vem; ponteiro mexe a cada resposta; respiro no fim",
+      "sound": "click em cada toque, whoosh em cada troca, riser no fim"
+    },
+    {
+      "id": "s4",
+      "from": "B28",
+      "to": "B40",
+      "screen": "check dourado, contador gira e trava em ? / 10, partículas; card 'Aqui está o maior vazamento.' com 3 itens",
+      "motion": "slam no drop, partículas explodem, sweep de luz; checklist em cascata",
+      "sound": "impacto no drop, pop no check, pops no checklist"
+    },
+    {
+      "id": "s5",
+      "from": "B40",
+      "to": "B49.6",
+      "screen": "velocímetro, 'Qual é a sua nota?', botão 'Fazer o teste grátis', selos 1 minuto e Grátis, Vendômetro · Pixel Media",
+      "motion": "linhas em words, botão sobe, cursor entra e clica, botão afunda, sweep no botão",
+      "sound": "hit na marca, click no botão, shimmer no sweep"
+    }
+  ],
+  "sfx": [
+    {
+      "type": "pop",
+      "at": "B0.9",
+      "event": "moedas começam a cair"
+    },
+    {
+      "type": "pop",
+      "at": "B1.8",
+      "event": "pilha cresce"
+    },
+    {
+      "type": "pop",
+      "at": "B2.7",
+      "event": "últimas moedas"
+    },
+    {
+      "type": "whoosh",
+      "at": "B7.5",
+      "event": "saída da cena 1"
+    },
+    {
+      "type": "whoosh",
+      "at": "B8",
+      "event": "card do velocímetro entra"
+    },
+    {
+      "type": "tick",
+      "at": "B9.6",
+      "event": "moeda some no card"
+    },
+    {
+      "type": "tick",
+      "at": "B10.8",
+      "event": "moeda some no card"
+    },
+    {
+      "type": "tick",
+      "at": "B12",
+      "event": "ponteiro preso"
+    },
+    {
+      "type": "whoosh",
+      "at": "B13.2",
+      "event": "a luz apaga"
+    },
+    {
+      "type": "whoosh",
+      "at": "B16",
+      "event": "telas do quiz entram"
+    },
+    {
+      "type": "click",
+      "at": "B18",
+      "event": "toque em Posts no Instagram"
+    },
+    {
+      "type": "whoosh",
+      "at": "B19",
+      "event": "troca de tela"
+    },
+    {
+      "type": "click",
+      "at": "B21",
+      "event": "toque em R$ 600 a R$ 1.000"
+    },
+    {
+      "type": "whoosh",
+      "at": "B22",
+      "event": "troca de tela"
+    },
+    {
+      "type": "click",
+      "at": "B24",
+      "event": "toque em Eu mesmo"
+    },
+    {
+      "type": "hit",
+      "at": "drop",
+      "event": "a luz volta, ? / 10"
+    },
+    {
+      "type": "shimmer",
+      "at": "B30",
+      "event": "partículas"
+    },
+    {
+      "type": "pop",
+      "at": "B32",
+      "event": "card do vazamento"
+    },
+    {
+      "type": "pop",
+      "at": "B43",
+      "event": "botão chega"
+    },
+    {
+      "type": "click",
+      "at": "B45",
+      "event": "cursor clica"
+    },
+    {
+      "type": "shimmer",
+      "at": "B45.5",
+      "event": "sweep no botão"
+    }
+  ]
+}

@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<!-- Vendômetro · O ponteiro (animatic). Made with motion-director on HyperFrames. -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<link rel="stylesheet" href="assets/brand.css" />
+<link rel="stylesheet" href="assets/md.css" />
+<link rel="stylesheet" href="assets/md-world.css" />
+<link rel="stylesheet" href="assets/theme.css" />
+<script src="assets/beats.js"></script>
+<style>
+  html, body { width: 1080px; height: 1920px; margin: 0; }
+  #root { background: #F8F7F6; overflow: hidden; font-family: var(--font-body); color: #0A0909; }
+  /* light ground: paper, warm glows, two gold beams that travel the whole film */
+  .ground { position: absolute; inset: 0; background:
+      radial-gradient(900px 700px at 88% 8%, #FBF4E4, transparent 70%),
+      radial-gradient(800px 800px at 0% 92%, #F3EBDC, transparent 70%), #F8F7F6; }
+  .beam { position: absolute; width: 440px; height: 2800px; top: -440px; left: 0;
+    background: linear-gradient(90deg, transparent, rgba(228,201,140,.5), rgba(255,255,255,.75), rgba(228,201,140,.38), transparent);
+    filter: blur(42px); transform-origin: 50% 50%; }
+  .md-glass.is-light { --glass-r: 44px; }
+  .bubble { border-radius: 44px 44px 44px 12px; }
+  .dark { position: absolute; border-radius: 40px; background: linear-gradient(160deg, #1d1b19, #0A0909);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 50px 100px -30px rgba(40,25,5,.45); color: #F8F7F6; overflow: hidden; }
+  .dark::after { content: ""; position: absolute; inset: -2px; border-radius: inherit; pointer-events: none;
+    background: linear-gradient(105deg, transparent calc(var(--sheen, -40%) - 18%), rgba(255,255,255,.18) var(--sheen, -40%), transparent calc(var(--sheen, -40%) + 18%)); mix-blend-mode: screen; }
+  .dark .hd { position: absolute; left: 40px; right: 40px; top: 32px; display: flex; justify-content: space-between; font-weight: 600; }
+  .dark .hd b { color: #C4962A; font-weight: 600; } .dark .hd i { font-style: normal; color: #8C8984; }
+  .gold { color: #A67C18; text-shadow: 0 2px 0 rgba(138,102,24,.18); }
+  .k { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.025em; line-height: 0.95; white-space: nowrap; }
+  .c { position: absolute; left: 76px; width: 842px; text-align: center; }
+  .opt { border: 3px solid #E6E5E3; border-radius: 26px; padding: 20px 30px; font-size: 36px; font-weight: 600; margin-top: 14px;
+    display: flex; justify-content: space-between; align-items: center; background: #fff; white-space: nowrap; }
+  .opt.on { border-color: #C4962A; }
+  .opt .sel { position: absolute; inset: -3px; border-radius: 26px; border: 3px solid #C4962A; background: linear-gradient(90deg, rgba(251,244,228,.95), rgba(255,255,255,.6));
+    box-shadow: 0 0 0 8px rgba(196,150,42,.15); opacity: 0; }
+  .opt span { position: relative; } .opt { position: relative; }
+  .qn { font-size: 28px; font-weight: 600; color: #6B6B6B; }
+  .qt { font-size: 54px; margin: 12px 0 6px; white-space: normal; line-height: 1.02; }
+  .tap { position: absolute; width: 0; height: 0; }
+  .tap .ring { position: absolute; left: -50px; top: -50px; width: 100px; height: 100px; border-radius: 50%; border: 4px solid rgba(196,150,42,.7); }
+  .tap .dot { position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; border-radius: 50%; background: rgba(10,9,9,.88); border: 4px solid #fff; box-shadow: 0 10px 20px rgba(0,0,0,.25); }
+  .scr { left: 197px; top: 196px; width: 600px; height: 1133px; border-radius: 48px; overflow: hidden; background: #F8F7F6;
+    box-shadow: 0 0 0 10px rgba(255,255,255,.85), 0 60px 120px -30px rgba(60,40,10,.35); }
+  .scr img { position: absolute; left: 0; top: -167px; width: 600px; }
+  .scr .ans { opacity: 0; }
+  .person { position: absolute; }
+  .spark { position: absolute; border-radius: 3px; }
+  .btn { position: absolute; left: 186px; width: 622px; height: 150px; border-radius: 999px; display: grid; place-items: center;
+    background: linear-gradient(180deg, #D9AE4B, #C4962A 60%, #A07820); box-shadow: 0 30px 60px -12px rgba(160,120,32,.45), inset 0 3px 0 rgba(255,255,255,.5); overflow: hidden; }
+  .btn::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent calc(var(--sheen, -40%) - 18%), rgba(255,255,255,.45) var(--sheen, -40%), transparent calc(var(--sheen, -40%) + 18%)); }
+  .pill { display: inline-block; border: 3px solid #D9D7D3; border-radius: 999px; padding: 12px 30px; font-size: 32px; font-weight: 600; color: #6B6B6B; margin: 0 8px; background: rgba(255,255,255,.7); }
+  .chk { width: 40px; height: 40px; border-radius: 50%; background: #C4962A; color: #fff; display: inline-grid; place-items: center; font-weight: 800; font-size: 24px; flex: none; }
+  .item { font-size: 40px; margin-top: 24px; display: flex; gap: 18px; align-items: center; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="16.533" data-width="1080" data-height="1920" data-fps="30">
+
+  <audio id="score" data-start="0" data-duration="16.533" data-volume="1" src="assets/score.wav"></audio>
+
+  <div class="ground"></div>
+  <div class="beam" id="beamA"></div>
+  <div class="beam" id="beamB" style="opacity:.7"></div>
+  <div id="night" style="position:absolute;inset:0;opacity:0;background:radial-gradient(120% 80% at 50% 35%,#1b1814 0%,#0A0909 60%)"></div>
+
+  <!-- S1 · gancho: o dinheiro entra -->
+  <section id="s1" class="clip md-scene" data-start="0" data-duration="2.667">
+    <div class="md-world"><div data-layout-allow-overflow class="md-rig" id="s1-rig" style="transform-origin:540px 760px">
+      <div class="c k md-line" id="s1-k" data-in="present@0" data-out="blur@B7.3" style="top:230px;font-size:64px;color:#6B6B6B">Você colocou</div>
+      <div class="c k md-line" id="s1-amt" data-in="present@0" data-out="blur@B7.3" style="top:320px;font-size:210px">R$ 500</div>
+      <div class="c k md-line" id="s1-em" data-in="present@0" data-out="blur@B7.3" style="top:540px;font-size:96px">em anúncio.</div>
+      <div class="md-obj" id="pile" style="left:290px;top:730px;width:500px;height:320px"></div>
+      <div class="c k md-line" id="s1-q" data-in="words@B6.2" data-out="blur@B7.6" style="top:1080px;font-size:118px">Quanto <span class="gold">voltou?</span></div>
+    </div></div>
+  </section>
+
+  <!-- S2 · dor: o Vendômetro trava -->
+  <section id="s2" class="clip md-scene" data-start="2.667" data-duration="2.667">
+    <div class="md-world"><div data-layout-allow-overflow class="md-rig" id="s2-rig">
+      <div class="dark md-obj" id="g2" style="left:128px;top:260px;width:740px;height:640px">
+        <div class="hd" style="font-size:34px"><b>Seu Vendômetro</b><i>● ao vivo</i></div>
+        <svg id="g2svg" style="position:absolute;left:50px;top:110px" width="640" height="420" viewBox="0 0 640 420"></svg>
+        <div class="c k md-line" id="s2-trava" data-in="scale@B9.6" data-out="blur@B15.6" style="left:0;width:740px;top:500px;font-size:110px"><span class="gold">TRAVA</span></div>
+      </div>
+      <div class="md-obj" id="drop2" style="left:0;top:0;width:1080px;height:1000px"></div>
+      <div class="c k md-line" id="s2-esc" data-in="words@B13.3" data-out="blur@B15.9" style="top:1010px;font-size:150px;color:#E4C98C">no escuro</div>
+    </div></div>
+  </section>
+
+  <!-- S3 · o teste: as telas reais do quiz (capturadas do site, 3x) -->
+  <section id="s3" class="clip md-scene" data-start="5.333" data-duration="4">
+    <div class="md-world"><div data-layout-allow-overflow class="md-rig" id="s3-rig">
+      <div class="scr md-obj" id="c1">
+        <img src="assets/shots/quiz-q3.png" alt="" />
+        <img class="ans" id="c1a" src="assets/shots/quiz-q3-ans.png" alt="" />
+        <div class="tap" id="t1" style="left:486px;top:228px"><div class="ring"></div><div class="dot"></div></div>
+      </div>
+      <div class="scr md-obj" id="c2" style="opacity:0">
+        <img src="assets/shots/quiz-q8.png" alt="" />
+        <img class="ans" id="c2a" src="assets/shots/quiz-q8-ans.png" alt="" />
+        <div class="tap" id="t2" style="left:112px;top:429px"><div class="ring"></div><div class="dot"></div></div>
+      </div>
+      <div class="scr md-obj" id="c3" style="opacity:0">
+        <img src="assets/shots/quiz-q7.png" alt="" />
+        <img class="ans" id="c3a" src="assets/shots/quiz-q7-ans.png" alt="" />
+        <div class="tap" id="t3" style="left:112px;top:223px"><div class="ring"></div><div class="dot"></div></div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- S4 · resultado (drop): ? / 10 -->
+  <section id="s4" class="clip md-scene" data-start="9.333" data-duration="4">
+    <div class="md-world"><div data-layout-allow-overflow class="md-rig" id="s4-rig">
+      <div class="md-obj" id="sparks" style="left:0;top:0;width:1080px;height:1920px"></div>
+      <div class="md-obj" id="chkdisc" style="left:442px;top:290px;width:110px;height:110px;border-radius:50%;background:linear-gradient(180deg,#E4C98C,#C4962A);color:#0A0909;display:grid;place-items:center;font-size:62px;font-weight:800;box-shadow:0 20px 40px rgba(160,120,32,.35)">✓</div>
+      <div class="md-obj" id="nota" style="left:76px;width:842px;top:450px;display:flex;justify-content:center;align-items:baseline;gap:10px">
+        <span class="k md-line" id="s4-q" data-layout-allow-overlap data-in="slot@B28" data-options="2|7|4|9" data-out="blur@B39.5" style="font-size:300px;display:inline-block"><span class="gold">?</span></span>
+        <span class="k md-line" id="s4-10" data-in="words@B29.6" data-out="blur@B39.5" style="font-size:130px;color:#8C8984">/ 10</span>
+      </div>
+      <div class="md-glass is-light md-obj" id="leak" style="left:76px;top:900px;width:842px;padding:46px 50px;box-sizing:border-box">
+        <div class="k md-line" id="s4-t" data-in="words@B32.4" data-out="blur@B39.5" style="font-size:58px">Aqui está o maior vazamento.</div>
+        <div class="item md-line" id="s4-i1" data-in="wipe@B33.2" data-out="blur@B39.5"><span class="chk">✓</span>Anúncio para quem tem perfil</div>
+        <div class="item md-line" id="s4-i2" data-in="wipe@B33.8" data-out="blur@B39.5"><span class="chk">✓</span>Medir quanto custa cada conversa</div>
+        <div class="item md-line" id="s4-i3" data-in="wipe@B34.4" data-out="blur@B39.5"><span class="chk">✓</span>Verba no que já vendeu</div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- S5 · CTA -->
+  <section id="s5" class="clip md-scene" data-start="13.333" data-duration="3.2">
+    <div class="md-world"><div data-layout-allow-overflow class="md-rig" id="s5-rig">
+      <div class="md-obj" id="g5" style="left:267px;top:206px;width:460px;height:374px;border-radius:30px;overflow:hidden;box-shadow:0 40px 90px -30px rgba(40,25,5,.45)">
+        <img src="assets/shots/quiz-q0-hero.png" alt="" style="position:absolute;left:-24px;top:-467px;width:507px" />
+      </div>
+      <div class="c k md-line" id="s5-l1" data-in="words@B40.6" data-out="end" style="top:610px;font-size:120px">Qual é a</div>
+      <div class="c k md-line" id="s5-l2" data-in="words@B41.2" data-out="end" style="top:735px;font-size:120px">sua <span class="gold">nota?</span></div>
+      <div class="btn md-obj" id="btn" style="top:900px"><span class="k md-line" id="s5-btn" data-in="line@B43.2" data-out="end" style="font-size:52px;position:relative">Fazer o teste grátis</span></div>
+      <div class="c md-line" id="s5-pills" data-in="scale@B43.6" data-out="end" style="top:1085px"><span class="pill">1 minuto</span><span class="pill">Grátis</span></div>
+      <div class="c k md-line" id="s5-sig" data-in="words@B43.9" data-out="end" style="top:1186px;font-size:44px;display:flex;justify-content:center;align-items:center;gap:22px"><span>Vendômetro</span><img src="assets/logo.svg" alt="Pixel Media" style="height:38px" /></div>
+      <svg class="md-obj" id="arrow" style="left:0;top:0;filter:drop-shadow(0 10px 14px rgba(0,0,0,.3));opacity:0" width="80" height="110" viewBox="0 0 18 26"><path d="M1 1v20l5-4.5 3.6 7.8 3.4-1.6-3.5-7.6H16Z" fill="#0A0909" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
+    </div></div>
+  </section>
+
+  <div id="flash" style="position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none"></div>
+  <div class="md-grain"></div>
+</div>
+<script src="assets/md.js"></script>
+<script src="assets/theme.js"></script>
+<script>
+  /* ---------- the gauge: the quiz's own segmented arc, driven by one value 0..1 ---------- */
+  const N = 13, CX = 320, CY = 300, R = 280, RI = 190;
+  function buildGauge(svg, dark) {
+    let s = '<defs><linearGradient id="gg' + svg.id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E4C98C"/><stop offset="1" stop-color="#C4962A"/></linearGradient></defs>';
+    for (let i = 0; i < N; i++) {
+      const a0 = Math.PI + (i / N) * Math.PI + 0.025, a1 = Math.PI + ((i + 1) / N) * Math.PI - 0.025;
+      const p = (a, r) => [(CX + r * Math.cos(a)).toFixed(1), (CY + r * Math.sin(a)).toFixed(1)];
+      const [x0, y0] = p(a0, R), [x1, y1] = p(a1, R), [x2, y2] = p(a1, RI), [x3, y3] = p(a0, RI);
+      s += `<path class="seg" d="M${x0} ${y0}A${R} ${R} 0 0 1 ${x1} ${y1}L${x2} ${y2}A${RI} ${RI} 0 0 0 ${x3} ${y3}Z"/>`;
+    }
+    s += `<g class="needle" style="transform-box:view-box;transform-origin:${CX}px ${CY}px"><path d="M${CX} ${CY - 13}L${CX + R * 0.95} ${CY}L${CX} ${CY + 13}Z" fill="${dark ? '#F8F7F6' : '#0A0909'}"/><circle cx="${CX + R * 0.95}" cy="${CY}" r="7" fill="#C4962A"/></g>`;
+    s += `<circle cx="${CX}" cy="${CY}" r="34" fill="#C4962A"/><circle cx="${CX}" cy="${CY}" r="12" fill="#0A0909"/>`;
+    svg.innerHTML = s;
+    const segs = svg.querySelectorAll(".seg"), needle = svg.querySelector(".needle"), lit = "url(#gg" + svg.id + ")";
+    const g = { v: 0.5, set(v) { this.v = v; needle.style.transform = `rotate(${(180 + v * 180).toFixed(2)}deg)`;
+      segs.forEach((el, i) => el.setAttribute("fill", (i + 0.5) / N <= v ? lit : "#3a3633")); } };
+    g.set(0.5);
+    return g;
+  }
+  const G2 = buildGauge(document.getElementById("g2svg"), true);
+    const needleTo = (tl, g, v, t, dur = 0.7, ease = "back.out(2.2)") =>
+    tl.to(g, { v, duration: dur, ease, onUpdate() { g.set(g.v); } }, MD.t(t));
+
+  /* ---------- coins: the quiz's own coin icon, a pile in S1, swallowed by the gauge in S2 ---------- */
+  const pile = document.getElementById("pile"), PILE = [];
+  for (let i = 0; i < 12; i++) {
+    const r = MD.rand(i * 17 + 3), row = Math.floor(i / 4), col = i % 4;
+    const x = 40 + col * 105 + (row % 2) * 52 + r() * 10, y = 200 - row * 70 + r() * 8;
+    pile.insertAdjacentHTML("beforeend", `<img class="coin" id="cn${i}" src="assets/shots/coin.png" alt="" style="position:absolute;left:${x.toFixed(0)}px;top:${y.toFixed(0)}px;width:120px" />`);
+    PILE.push("#cn" + i);
+  }
+  const drop2 = document.getElementById("drop2"), DROP = [];
+  for (let i = 0; i < 6; i++) {
+    const r = MD.rand(i * 31 + 11);
+    drop2.insertAdjacentHTML("beforeend", `<img class="coin" id="dc${i}" src="assets/shots/coin.png" alt="" style="position:absolute;left:${(300 + r() * 360).toFixed(0)}px;top:-160px;width:110px" />`);
+    DROP.push("#dc" + i);
+  }
+  /* ---------- sparks for the drop (seeded) ---------- */
+  const sparks = document.getElementById("sparks"), SP = [];
+  for (let i = 0; i < 36; i++) {
+    const r = MD.rand(i * 29 + 7), a = r() * Math.PI * 2, d = 300 + r() * 220, w = 10 + r() * 16;
+    const tx = 497 + Math.cos(a) * d, ty = 610 + Math.sin(a) * d * 0.72;
+    if (ty > 860 || ty < 230) continue; // never over the leak card or under the top bar
+    sparks.insertAdjacentHTML("beforeend", `<div class="spark" id="sp${i}" style="left:497px;top:610px;width:${w.toFixed(0)}px;height:${(w * 0.42).toFixed(0)}px;background:${i % 3 ? '#C4962A' : '#E4C98C'}"></div>`);
+    SP.push({ id: "#sp" + i, x: tx - 497, y: ty - 610, rot: r() * 360 });
+  }
+
+  const tl = gsap.timeline({ paused: true });
+  MD.lines(tl);
+
+  /* ---------- the ground: beams drift the whole film, one crosses each cut ---------- */
+  tl.fromTo("#beamA", { x: -600, rotation: 28 }, { x: 1400, rotation: 28, duration: 16.533, ease: "none" }, 0);
+  tl.fromTo("#beamB", { x: 900, rotation: 32 }, { x: -700, rotation: 32, duration: 16.533, ease: "none" }, 0);
+
+  /* ---------- S1 ---------- */
+  tl.set(PILE.slice(4), { opacity: 0 }, 0); // the bottom row is already there at frame 0 (thumbnail)
+  MD.punch(tl, "#s1-amt", "B0.3", 0.05);
+  // coins land from the camera side (big, blurred) so none ever crosses the headline
+  PILE.slice(4).forEach((c, i) => tl.fromTo(c, { y: -70, scale: 1.9, rotation: -30 + i * 7, opacity: 0, filter: "blur(10px)" },
+    { y: 0, scale: 1, rotation: (i % 3 - 1) * 8, opacity: 1, filter: "blur(0px)", duration: 0.38, ease: "back.out(2.4)", immediateRender: false }, MD.t("B0.6") + i * 0.1));
+  MD.punch(tl, "#s1-rig", "B4.8", 0.03);
+  tl.fromTo("#s1-rig", { rotationX: 6, rotationY: -6 }, { rotationX: 2, rotationY: 4, duration: 2.6, ease: "sine.inOut" }, 0);
+  tl.to("#s1-rig", { scale: 2.6, opacity: 0, filter: "blur(18px)", duration: 0.45, ease: "power3.in" }, MD.t("B8") - 0.45);
+
+  /* ---------- S2 ---------- */
+  MD.fly(tl, "#g2", "B8", { z: -1100, y: 160, rx: 26, dur: 0.75 });
+  tl.set(G2, { v: 0.5 }, 0);
+  needleTo(tl, G2, 0.06, "B9", 0.8, "back.out(2.6)");
+  MD.sweep(tl, "#g2", "B8.8", 0.9);
+  DROP.forEach((c, i) => tl.fromTo(c, { y: 0, opacity: 1, scale: 1 }, { y: 720, scale: 0.35, opacity: 0, duration: 0.5, ease: "power2.in" }, MD.t("B9.6") + i * 0.18));
+  [0, 1, 2, 3, 4].forEach((i) => needleTo(tl, G2, i % 2 ? 0.06 : 0.11, `B${11.6 + i * 0.4}`, 0.15, "power2.out"));
+  tl.to("#night", { opacity: 1, duration: 0.12, ease: "power2.in" }, MD.t("B13.2"));
+  tl.to("#g2", { boxShadow: "0 0 0 2px rgba(196,150,42,.55), 0 0 120px 10px rgba(196,150,42,.35)", duration: 0.4 }, MD.t("B13.2"));
+  tl.fromTo("#g2", { rotationX: 10, rotationY: 8 }, { rotationX: 4, rotationY: -4, duration: 3.2, ease: "sine.inOut", immediateRender: false }, MD.t("B8.8"));
+  MD.whip(tl, "#s2-rig", "#s3-rig", "B16", 1);
+
+  /* ---------- S3: three real quiz screens, tapped ---------- */
+  const SCR = [["#c1", "#c1a", "#t1", "B18", "B16"], ["#c2", "#c2a", "#t2", "B21", "B19"], ["#c3", "#c3a", "#t3", "B24", "B22"]];
+  SCR.forEach(([c, ans, tap, tAt, inAt], k) => {
+    const t = MD.t(tAt), tp = document.querySelector(tap).style;
+    tl.set(c, { transformOrigin: `${tp.left} ${tp.top}` }, 0); // zoom lands on the tapped option
+    tl.fromTo(c, { scale: 1 }, { scale: 1.32, duration: 0.5, ease: "expo.out", immediateRender: false }, t - 0.15);
+    tl.fromTo(c, { z: -900, x: k ? 520 : 0, y: k ? 0 : 180, rotationX: k ? 4 : 22, rotationY: k ? -34 : -14, opacity: 0, filter: "blur(14px)" },
+      { z: 0, x: 0, y: 0, rotationX: 4, rotationY: -8, opacity: 1, filter: "blur(0px)", duration: 0.75, ease: "expo.out", immediateRender: k === 0 }, MD.t(inAt));
+    MD.sweep(tl, c, inAt + "+0.4", 0.8);
+    tl.set(tap, { opacity: 0 }, 0);
+    tl.fromTo(tap, { x: 70, y: 110, opacity: 0, scale: 1.3 }, { x: 0, y: 0, opacity: 1, scale: 1, duration: 0.35, ease: "power3.out", immediateRender: false }, t - 0.35);
+    tl.fromTo(tap + " .ring", { scale: 0.5, opacity: 1 }, { scale: 1.6, opacity: 0, duration: 0.45, ease: "power2.out", immediateRender: false }, t);
+    tl.fromTo(ans, { opacity: 0 }, { opacity: 1, duration: 0.18, ease: "power1.out", immediateRender: false }, t + 0.04);
+    tl.to(tap, { opacity: 0, duration: 0.2 }, t + 0.45);
+    tl.fromTo(c, { rotationY: -8 }, { rotationY: -3, duration: 0.9, ease: "sine.inOut", immediateRender: false }, t + 0.2);
+    if (k < 2) tl.to(c, { x: -560, z: -500, rotationY: 28, opacity: 0, filter: "blur(16px)", duration: 0.4, ease: "power3.in" }, MD.t(SCR[k + 1][4]) - 0.3);
+  });
+  tl.to("#s3-rig", { scale: 0.9, opacity: 0, filter: "blur(12px)", duration: 0.35, ease: "power3.in" }, MD.t("B28") - 0.35);
+
+  /* ---------- S4 (drop): the light comes back ---------- */
+  tl.to("#night", { opacity: 0, duration: 0.25, ease: "power2.out" }, MD.t("drop"));
+  tl.fromTo("#flash", { opacity: 0 }, { opacity: 0.85, duration: 0.06, yoyo: true, repeat: 1, ease: "power2.out" }, MD.t("drop") - 0.04);
+  tl.fromTo("#nota", { scale: 1.5, z: 300, filter: "blur(14px)" }, { scale: 1, z: 0, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, MD.t("drop"));
+  tl.fromTo("#chkdisc", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(2)" }, MD.t("B30"));
+  MD.stamp(tl, "#nota", MD.t("B30"), 0.08);
+  SP.forEach((s, i) => tl.fromTo(s.id, { x: 0, y: 0, rotation: 0, opacity: 0, scale: 0.4 },
+    { x: s.x, y: s.y, rotation: s.rot, opacity: 0.9, scale: 1, duration: 0.9, ease: "expo.out" }, MD.t("B30") + (i % 6) * 0.012));
+  tl.to("#sparks", { y: 30, opacity: 0.6, duration: 3.5, ease: "sine.inOut" }, MD.t("B31.8"));
+  MD.fly(tl, "#leak", "B32", { z: -800, y: 160, rx: 20, dur: 0.75 });
+  tl.to("#leak", { rotationX: 10, rotationY: -6, duration: 3.5, ease: "sine.inOut" }, MD.t("B32.8"));
+  MD.sweep(tl, "#leak", "B35", 0.9);
+  tl.to("#leak", { y: -28, scale: 1.035, duration: 2.4, ease: "sine.inOut" }, MD.t("B35.2"));
+  tl.to("#s4-rig", { scale: 1.08, opacity: 0, filter: "blur(14px)", duration: 0.35, ease: "power3.in" }, MD.t("logo") - 0.35);
+
+  /* ---------- S5 ---------- */
+  MD.fly(tl, "#g5", "B40", { z: -700, y: -80, rx: -20, dur: 0.7 });
+  MD.sweep(tl, "#g5", "B41", 0.9);
+  tl.fromTo("#btn", { y: 120, opacity: 0, scale: 0.85, filter: "blur(10px)" }, { y: 0, opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, MD.t("B43"));
+  MD.cursor(tl, "#arrow", [
+    { at: "B44", x: 980, y: 1180 },
+    { at: "B45", x: 700, y: 975, click: true, dur: 0.5 },
+  ]);
+  tl.fromTo("#btn", { scale: 1 }, { scale: 0.95, duration: 0.09, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, MD.t("B45"));
+  MD.sweep(tl, "#btn", "B45.5", 0.8);
+
+  MD.finish(tl);
+  window.__timelines = window.__timelines || {};
+  window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

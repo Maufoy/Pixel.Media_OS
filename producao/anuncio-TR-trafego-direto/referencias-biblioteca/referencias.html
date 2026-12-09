@@ -1,0 +1,860 @@
+<title>Anúncios de tráfego que duram</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: mural de referência — cabeçalho curto, 4 cartões grandes (os validados), depois a grade dos demais, fecho com o padrão visual. Cartão = criativo 9:16 à esquerda, leitura à direita. */
+:root{
+  --bg:#f6f5f1; --surface:#ffffff; --fg:#1a1915; --muted:#6b675c; --line:#e2dfd4;
+  --gold:#a87a12; --gold-text:#7a5706; --gold-soft:#f3e7c6; --ink-on-gold:#1a1915;
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"Inter", "Segoe UI", system-ui, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12110e; --surface:#1c1a16; --fg:#efece4; --muted:#a39d8e; --line:#2e2b24;
+  --gold:#e0b44a; --gold-text:#e0b44a; --gold-soft:#3a2f14; --ink-on-gold:#12110e; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12110e; --surface:#1c1a16; --fg:#efece4; --muted:#a39d8e; --line:#2e2b24;
+  --gold:#e0b44a; --gold-text:#e0b44a; --gold-soft:#3a2f14; --ink-on-gold:#12110e; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 var(--body)}
+.wrap{max-width:1240px;margin:0 auto;padding-block:40px 64px;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));
+  display:grid;gap:40px}
+header{display:grid;gap:12px;max-width:760px}
+.eyebrow{font:700 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--gold-text)}
+h1{font:800 clamp(30px,5vw,48px)/1.05 var(--display);margin:0;text-wrap:balance;letter-spacing:-.01em}
+header p{margin:0;color:var(--muted);max-width:65ch}
+h2{font:600 22px/1.2 var(--display);margin:0;text-wrap:balance}
+.sec{display:grid;gap:18px}
+.sec-head{display:grid;gap:4px}
+.sec-head p{margin:0;color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,560px),1fr));gap:18px}
+.ad{display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px;background:var(--surface);
+  border:1px solid var(--line);border-radius:10px;padding:14px;align-items:start}
+.ad.big{grid-template-columns:240px minmax(0,1fr)}
+.media{background:#000;border-radius:6px;overflow:hidden;max-width:100%}
+.media video,.media img{display:block;width:100%;height:auto;max-height:430px;object-fit:contain;background:#000}
+.info{display:grid;gap:10px;min-width:0}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.days{font:500 12px/1 var(--mono);background:var(--gold);color:var(--ink-on-gold);padding:8px 10px;border-radius:4px;font-variant-numeric:tabular-nums}
+.days b{font-weight:700;font-size:14px}
+.chip{font:500 12px/1 var(--mono);color:var(--muted);border:1px solid var(--line);padding:8px 10px;border-radius:4px}
+.chip.ver{color:var(--fg);background:var(--gold-soft);border-color:transparent}
+h3{font:600 19px/1.2 var(--display);margin:0}
+.hook{margin:0;font-weight:600;font-size:15.5px;line-height:1.4}
+dl{margin:0;display:grid;gap:4px}
+dt{font:700 11px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+dd{margin:0;font-size:14px}
+dd.copy{border-left:3px solid var(--gold);padding-left:10px}
+details{font-size:13.5px}
+summary{cursor:pointer;color:var(--muted);font-weight:500}
+summary:focus-visible,.lib:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.body{white-space:pre-line;margin:8px 0 0;color:var(--fg);background:var(--bg);padding:10px 12px;border-radius:6px;max-height:320px;overflow:auto}
+.lib{color:var(--gold-text);font-weight:600;font-size:13.5px;text-decoration:none}
+.lib:hover{text-decoration:underline}
+.common{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px clamp(16px,3vw,28px);display:grid;gap:14px}
+.common ol{margin:0;padding-left:20px;display:grid;gap:10px;max-width:80ch}
+.common li::marker{font-family:var(--mono);color:var(--gold-text);font-weight:700}
+.common .note{margin:0;color:var(--muted);font-size:14px;max-width:80ch}
+footer{color:var(--muted);font-size:13px;max-width:80ch}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.tabs button{font:600 15px/1 var(--display);color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:999px;padding:11px 18px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.tabs button:hover{color:var(--fg);border-color:var(--muted)}
+.tabs button[aria-selected="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.tabs button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.tabs .n{font:700 12px/1 var(--mono);background:var(--gold-soft);color:var(--fg);padding:4px 7px;border-radius:999px}
+.panel{display:grid;gap:40px}
+.panel[hidden]{display:none}
+.media.multi{background:transparent}
+.strip{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:6px;background:#000}
+.strip img{flex:0 0 100%;max-width:100%;scroll-snap-align:start;object-fit:contain}
+.strip:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.strip-n{margin:6px 0 0;font:500 12px/1.3 var(--mono);color:var(--muted)}
+@media (max-width:560px){
+  .ad,.ad.big{grid-template-columns:minmax(0,1fr)}
+  .media{max-width:280px;justify-self:center;width:100%}
+}
+</style>
+
+<div class="wrap">
+<header>
+  <span class="eyebrow">Biblioteca de Anúncios do Meta · Brasil · conferido em 23/11/2026</span>
+  <h1>Anúncios de tráfego que duram</h1>
+  <p>Anúncios de agências e gestores de tráfego que estão no ar há mais tempo. Abri um por um hoje e todos continuam ativos. A primeira aba tem os 16 da pesquisa de 22/11 (quase todos vídeo). A segunda tem só imagens e carrosséis.</p>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Escolher aba">
+  <button type="button" role="tab" id="t-todos" aria-controls="p-todos" aria-selected="true">Os 16 da pesquisa</button>
+  <button type="button" role="tab" id="t-imagens" aria-controls="p-imagens" aria-selected="false">Só imagens <span class="n">16</span></button>
+</nav>
+
+<div class="panel" id="p-todos" role="tabpanel" aria-labelledby="t-todos">
+<section class="sec">
+  <div class="sec-head"><h2>Os mais validados</h2><p>Tempo no ar e várias versões ao mesmo tempo. O número de versões é o da coleta de 22/11.</p></div>
+  <div class="grid">
+<article class="ad big">
+  <div class="media"><video controls playsinline preload="none" poster="01-blueberry.jpg" src="01-blueberry.mp4"></video></div>
+  <div class="info">
+    <div class="meta"><span class="days"><b>383</b> dias no ar</span><span class="chip ver">6 versões</span><span class="chip">Vídeo · 1min47</span></div>
+    <h3>Blueberry Marketing</h3>
+    <p class="hook">“Precisando de uma estratégia de marketing digital para impulsionar o seu negócio?”</p>
+    <dl>
+      <dt>O que se vê</dt><dd>O dono fala direto para a câmera, de camiseta preta, andando pelo escritório com a equipe trabalhando atrás e uma placa de “620 clientes” na parede. Legenda palavra por palavra no meio da tela.</dd>
+      <dt>O que dá para copiar</dt><dd class="copy">Mostrar a operação de verdade: equipe, escritório e um número de clientes no cenário. É prova sem precisar dizer. Oferta simples no fim: consultoria grátis.</dd>
+    </dl>
+    <details><summary>Texto completo do anúncio</summary><p class="body">🚀 Precisando de uma estratégia de marketing digital para impulsionar o seu negócio?
+Nós podemos ajudar. 
+Aqui na Blueberry, uma agência especializada em pequenos e médios empreendedores a alcançar o sucesso online.</p></details>
+    <a class="lib" href="https://www.facebook.com/ads/library/?id=830374746376812" target="_blank" rel="noopener">Ver na Biblioteca · no ar desde 5 nov 2025 ↗</a>
+  </div>
+</article>
+<article class="ad big">
+  <div class="media"><video controls playsinline preload="none" poster="02-obstinados.jpg" src="02-obstinados.mp4"></video></div>
+  <div class="info">
+    <div class="meta"><span class="days"><b>357</b> dias no ar</span><span class="chip ver">6 versões</span><span class="chip">Vídeo · 34s</span></div>
+    <h3>Obstinados 100 Limites</h3>
+    <p class="hook">“SEU NEGÓCIO PRECISA DE CLIENTES TODOS OS DIAS?”</p>
+    <dl>
+      <dt>O que se vê</dt><dd>Selfie gravada na cadeira, com o rosto bem perto. Uma tarja fixa no topo o vídeo inteiro: “TRÁFEGO PAGO R$ 527,00”. Legenda pequena dinâmica. Sem edição elaborada.</dd>
+      <dt>O que dá para copiar</dt><dd class="copy">O preço fixo na tela do começo ao fim. Quem passa já sabe quanto custa antes de ouvir uma palavra. Inimigo claro (indicação e sorte), escassez (vagas limitadas) e “continue assistindo seus concorrentes crescerem”.</dd>
+    </dl>
+    <details><summary>Texto completo do anúncio</summary><p class="body">🚀 🔥 SEU NEGÓCIO PRECISA DE CLIENTES TODOS OS DIAS? 🔥 🚀
+Chega de esperar indicações ou depender da sorte para vender! Com nosso tráfego pago estratégico, você terá um fluxo constante de clientes qualificados buscando exatamente o que você oferece!
+💰 Por apenas R$ 527/mês, nós criamos e otimizamos anúncios altamente lucrativos, que colocam seu negócio na frente das pessoas certas!
+⏳ Vagas LIMITADAS! Garanta agora sua estratégia de vendas ou continue assistindo seus concorrentes crescerem!
+📩 Chama no direct e comece a vender mais AGORA! 🔥</p></details>
+    <a class="lib" href="https://www.facebook.com/ads/library/?id=1361458742396443" target="_blank" rel="noopener">Ver na Biblioteca · no ar desde 1 dez 2025 ↗</a>
+  </div>
+</article>
+<article class="ad big">
+  <div class="media"><video controls playsinline preload="none" poster="03-growth-odonto.jpg" src="03-growth-odonto.mp4"></video></div>
+  <div class="info">
+    <div class="meta"><span class="days"><b>130</b> dias no ar</span><span class="chip ver">7 versões</span><span class="chip">Vídeo · 17s</span></div>
+    <h3>Growth Odonto</h3>
+    <p class="hook">“Dentista, chega de pagar por lead e continuar com a cadeira vazia.”</p>
+    <dl>
+      <dt>O que se vê</dt><dd>Sem rosto falando: imagens do escritório da agência (logo na parede de tijolo, time no computador). Por cima, quatro textos fixos: selo azul “DENTISTA”, promessa em caixa branca, dor em caixa vermelha e “clique em Saiba Mais 👇” embaixo.</dd>
+      <dt>O que dá para copiar</dt><dd class="copy">O nicho num selo no topo. Um vídeo curto, só de imagens com texto, já basta, e dá para fazer um por nicho trocando o selo. A promessa vai além do lead: “agendados e comparecidos”.</dd>
+    </dl>
+    <details><summary>Texto completo do anúncio</summary><p class="body">Dentista, chega de pagar por lead e continuar com a cadeira vazia.
+A verdade é simples: não adianta gerar contato se o paciente não agenda ou não comparece.
+É por isso que a Growth vai além do tráfego pago.
+Nós captamos os pacientes e te entregamos agendados e comparecidos.
+Sem você ficar preso naquela novela entre agência, secretária e lead que some.
+Se você quer entender como sua clínica pode receber novos pacientes todos os dias,
+clique no botão e preencha o formulário.</p></details>
+    <a class="lib" href="https://www.facebook.com/ads/library/?id=1345587391116602" target="_blank" rel="noopener">Ver na Biblioteca · no ar desde 16 jul 2026 ↗</a>
+  </div>
+</article>
+<article class="ad big">
+  <div class="media"><video controls playsinline preload="none" poster="04-metro-quadrado.jpg" src="04-metro-quadrado.mp4"></video></div>
+  <div class="info">
+    <div class="meta"><span class="days"><b>100</b> dias no ar</span><span class="chip ver">4 versões</span><span class="chip">Vídeo · 1min21</span></div>
+    <h3>Metro Quadrado (perfil maferpizzoni)</h3>
+    <p class="hook">“Tráfego potencializa o que já existe… você só está pagando mais caro para ser ignorado mais rápido.”</p>
+    <dl>
+      <dt>O que se vê</dt><dd>Duas mulheres conversando num rooftop à noite, prédios iluminados atrás. Parece um trecho de podcast ou de bastidor, com legenda pequena embaixo. Não tem cara de anúncio.</dd>
+      <dt>O que dá para copiar</dt><dd class="copy">O formato de conversa, que parece conteúdo e não anúncio. Fala com um nicho só (imobiliário) e troca “custo por lead” por CAC, a métrica que o dono entende.</dd>
+    </dl>
+    <details><summary>Texto completo do anúncio</summary><p class="body">No mercado imobiliário, tráfego potencializa o que já existe. Se não existe posicionamento, funil e inteligência comercial por trás, você só está pagando mais caro para ser ignorado mais rápido.
+A Metro Quadrado não é uma agência genérica. Somos um ecossistema de marketing imobiliário construído sobre três pilares:
+▸ Posicionamento: para você deixar de ser mais um e virar referência na sua região.
+▸ Funis de venda: para transformar atenção em atendimento e atendimento em contrato.
+▸ Inteligência Comercial: porque não nos interessa o quanto você paga por lead. Nos interessa o seu CAC.
+Se você é corretor, imobiliária ou construtora e quer vender com recorrência, autoridade e previsibilidade, clique no link e fale com um de nossos estrategistas.</p></details>
+    <a class="lib" href="https://www.facebook.com/ads/library/?id=1798412858257756" target="_blank" rel="noopener">Ver na Biblioteca · no ar desde 15 ago 2026 ↗</a>
+  </div>
+</article>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sec-head"><h2>No ar há muito tempo</h2><p>Uma versão só, em ordem de dias no ar.</p></div>
+  <div class="grid">
+<article class="ad">
+  <div class="media"><video controls playsinline preload="none" poster="05-action-digital.jpg" src="05-action-digital.mp4"></video></div>
+  <div class="info">
+    <div class="meta"><span class="days"><b>570</b> dias no ar</span><span class="chip">1 versão</span><span class="chip">Vídeo · 25s</span></div>
+    <h3>Action Digital</h3>
+    <p class="hook">“Dono de construtora, o tráfego pago é a chave para fechar contratos maiores.”</p>
+    <dl>
+      <dt>O que se vê</dt><dd>Rapaz de camisa preta falando para a câmera, fundo escuro com a bandeira do Brasil. Selo laranja fixo no topo: “EXCLUSIVO PARA DONOS DE CONSTRUTORA!”. Legenda gigante, uma palavra por vez.</dd>
+      <dt>O que dá para copiar</dt><dd class="copy">O selo “exclusivo para [nicho]” fixo no topo. É o anúncio mais antigo da lista (570 dias). A legenda grande palavra por palavra prende quem assiste sem som.</dd>
+    </dl>
+    <details><summary>Texto completo do anúncio</summary><p class="body">Dono de construtora, o tráfego pago é a chave para fechar contratos maiores e mais frequentes! 🚧
+Vamos te mostrar como impulsionar seu faturamento de forma consistente. 
+Agende uma reunião agora!</p></details>
+    <a class="lib" href="https://www.facebook.com/ads/library/?id=598081339210937" target="_blank" rel="noopener">Ver na Biblioteca · no ar desde 2 mai 2025 ↗</a>
+  </div>
+</article>
+<article class="ad">
+  <div class="media"><video controls playsinline preload="none" poster="06-luiz-didek.jpg" src="06-luiz-didek.mp4"></video></div>
+  <div class="info">
+    <div class="meta"><span class="days"><b>454</b> dias no ar</span><span class="chip">1 versão</span><span class="chip">Vídeo · 38s</span></div>
+    <h3>Luiz Didek</h3>
+    <p class="hook">“ESCRITÓRIO DE ENGENHARIA: VOCÊ ESTÁ PERDENDO MILHÕES!”</p>
+    <dl>
+      <dt>O que se vê</dt><dd>Gravação de tela do CRM de um cliente (funil “Proposta enviada · R$ 2.814.186,67 · 52 negócios”). Pergunta fixa em caixa preta, com o nicho em amarelo. Fecha com a conta: indicação R$ 989 mil x tráfego R$ 1,8 mi (65%).</dd>
+      <dt>O que dá para copiar</dt><dd class="copy">A prova é a tela do sistema, não um depoimento. Os números reais aparecem na imagem e se repetem no texto. Também ataca a indicação, mostrando quanto ela deixa na mesa.</dd>
+    </dl>
+    <details><summary>Texto completo do anúncio</summary><p class="body">💡 ESCRITÓRIO DE ENGENHARIA: VOCÊ ESTÁ PERDENDO MILHÕES! 
+A pergunta que não quer calar... 🤔
+❓ “Quantas oportunidades seu escritório está PERDENDO por vender só por indicação?”
+🔍 A RESPOSTA ESTÁ NOS NÚMEROS REAIS:
+📈 Pipeline de escritório de engenharia:
+* Total em propostas:  R$ 2,8 MILHÕES
+* Indicação: R$ 989 mil (35%)
+* Tráfego Pago: R$ 1,8 MILHÕES (65%)
+🤯  ISSO MESMO! 65% DA DEMANDA VEIO DO DIGITAL!
+💰 A CONTA É SIMPLES: 
+Dependendo só de indicação = R$ 989 mil
+Com tráfego pago = R$ 2,8 milhões
+ DIFERENÇA: R$ 1,8 MILHÕES a mais! 🚀
+💡 A pergunta real é: Quanto dinheiro seu escritório está deixando na mesa?
+👉 Ainda acha que engenharia não funciona no digital?
+—
+#EscritorioDeEngenharia #TrafegoPago #28Milhoes #PipelineReal #CRM #IndicacaoVsDigital #OportunidadesPerdidas #ResultadosReais #EngenhariaDigital #ROI</p></details>
+    <a class="lib" href="https://www.facebook.com/ads/library/?id=1743275203022043" target="_blank" rel="noopener">Ver na Biblioteca · no ar desde 26 ago 2025 ↗</a>
+  </div>
+</article>
+<article class="ad">
+  <div class="media"><img src="07-foco-hype.jpg" alt="Arte do anúncio de Foco&amp;Hype" loading="lazy"></div>
+  <div class="info">
+    <div class="meta"><span class="days"><b>315</b> dias no ar</span><span class="chip">1 versão</span><span class="chip">Imagem estática</span></div>
+    <h3>Foco&amp;Hype</h3>
+    <p class="hook">“Seu negócio ainda não aparece em destaque no Google e no Maps?”</p>
+    <dl>
+      <dt>O que se vê</dt><dd>Fundo azul sólido, título branco com “PRIMEIRA PÁGINA” em destaque, a marca do Google Meu Negócio no meio e o preço gigante: “R$ 197,00 · pagamento único”.</dd>
+      <dt>O que dá para copiar</dt><dd class="copy">Um serviço pequeno, de preço fechado e entrega clara, como porta de entrada. O preço é o maior elemento da arte. Não é tráfego, é perfil no Google, mas a mecânica vale.</dd>
+    </dl>
+    <details><summary>Texto completo do anúncio</summary><p class="body">Seu negócio ainda não aparece em destaque no Google e no Maps?
+Você está perdendo clientes para seus concorrentes!
+Nós criamos ou otimizamos seu perfil no Google Meu Negócio para que sua empresa ganhe destaque nas pesquisas do Google — sem precisar investir em tráfego pago.
+Seja encontrado por quem realmente está procurando o que você oferece!
+Configuração completa por apenas R$197,00!
+Clique no botão abaixo e fale conosco agora mesmo pelo WhatsApp!</p></details>
+    <a class="lib" href="https://www.facebook.com/ads/library/?id=1210278383814919" target="_blank" rel="noopener">Ver na Biblioteca · no ar desde 12 jan 2026 ↗</a>
+  </div>
+</article>
+<article class="ad">
+  <div class="media"><video controls playsinline preload="none" poster="08-wave.jpg" src="08-wave.mp4"></video></div>
+  <div class="info">
+    <div class="meta"><span class="days"><b>308</b> dias no ar</span><span class="chip">1 versão</span><span class="chip">Vídeo · 16s</span></div>
+    <h3>Wave Gestão de Tráfego</h3>
+    <p class="hook">“Negócios que crescem não dependem de post viral.”</p>
+    <dl>
+      <dt>O que se vê</dt><dd>O gestor fala para a câmera no escritório. Título fixo no topo, “NOVOS CLIENTES TODOS OS DIAS!”, e legenda em caixa azul. Cita a região (“grande Florianópolis”).</dd>
+      <dt>O que dá para copiar</dt><dd class="copy">O título-promessa fixo no topo e o vídeo curto (16s). Fala com a cidade, o que torna o anúncio local sem esforço. Fecha com um pedido só: clicar e marcar reunião.</dd>
+    </dl>
+    <details><summary>Texto completo do anúncio</summary><p class="body">Negócios que crescem não dependem de post viral.
+Eles investem em estratégia, dados e tráfego pago.
+Na Wave Ads, criamos campanhas focadas em:
+✔️ Atração de clientes certos
+✔️ Leads qualificados
+✔️ Crescimento previsível
+Se sua empresa já vende e quer vender com constância,
+o próximo passo é tráfego bem feito.
+📲 Chama no WhatsApp.</p></details>
+    <a class="lib" href="https://www.facebook.com/ads/library/?id=1597467691440564" target="_blank" rel="noopener">Ver na Biblioteca · no ar desde 19 jan 2026 ↗</a>
+  </div>
+</article>
+<article class="ad">
+  <div class="media"><video controls playsinline preload="none" poster="09-netuai.jpg" src="09-netuai.mp4"></video></div>
+  <div class="info">
+    <div class="meta"><span class="days"><b>249</b> dias no ar</span><span class="chip">1 versão</span><span class="chip">Vídeo · 57s</span></div>
+    <h3>Netuai</h3>
+    <p class="hook">“Tráfego pago de verdade tem nome: estratégia, gestão e resultado.”</p>
+    <dl>
+      <dt>O que se vê</dt><dd>Depoimento de um parceiro (camisa xadrez, num salão), sorrindo e falando para a câmera. O telefone do WhatsApp fica fixo no canto o tempo todo, com o selo “Tráfego pago sério”.</dd>
+      <dt>O que dá para copiar</dt><dd class="copy">Um cliente falando no lugar da agência. O contato fixo na tela ajuda quem não clica. O texto faz o contraste “não é botão de impulsionar / é planejamento”.</dd>
+    </dl>
+    <details><summary>Texto completo do anúncio</summary><p class="body">🚀 Tráfego pago de verdade tem nome: estratégia, gestão e resultado.
+E é exatamente isso que o @marcelohonorato2 reforça no seu depoimento. 👇
+🤝 Em parceria com a Netuai Web Marketing, ele destaca algo essencial:
+👉 Seus clientes são atendidos por uma equipe que não “impulsiona post”…
+👉 Mas sim estrutura campanhas com inteligência, análise e foco em resultado real.
+💬 “Hoje, os clientes que atendo contam com a Netuai no tráfego pago, porque sabemos que não é sobre gastar… é sobre investir com estratégia.”
+E é aqui que mora a diferença:
+🔥 Tráfego pago sério não é sorte
+🔥 Não é botão de impulsionar
+🔥 Não é achismo
+✔️ É planejamento
+✔️ É análise de dados
+✔️ É posicionamento digital forte
+✔️ É escala com previsibilidade
+Se você quer parar de perder dinheiro e começar a crescer com consistência, você precisa de quem entende do jogo.
+📲 Fale agora com a Netuai: (34) 99809-7611
+🚀 Bora escalar seu negócio!
+#trafegopago #marketingdigital #netuai #gestaodetrafego #empresas #vendasonline #negocios</p></details>
+    <a class="lib" href="https://www.facebook.com/ads/library/?id=868673172878022" target="_blank" rel="noopener">Ver na Biblioteca · no ar desde 19 mar 2026 ↗</a>
+  </div>
+</article>
+<article class="ad">
+  <div class="media"><img src="10-guilherme-marketing.jpg" alt="Arte do anúncio de Guilherme.marketing" loading="lazy"></div>
+  <div class="info">
+    <div class="meta"><span class="days"><b>241</b> dias no ar</span><span class="chip">1 versão</span><span class="chip">Imagem estática</span></div>
+    <h3>Guilherme.marketing</h3>
+    <p class="hook">“Tráfego pago? “É só impulsionar o post”. “Meu sobrinho faz os anúncios pra gente”.”</p>
+    <dl>
+      <dt>O que se vê</dt><dd>Arte roxa em duas colunas: “Por quem não faz Ads”, com balões das frases do leigo, e “Por quem faz Ads”, com uma lista técnica enorme (GA4, CAPI, tCPA, LTV…) que termina em “Depende”.</dd>
+      <dt>O que dá para copiar</dt><dd class="copy">A comparação leigo x profissional em duas colunas. O tamanho da lista mostra o trabalho sem explicar nada. As frases do dono fazem quem já pensou assim se reconhecer e rir.</dd>
+    </dl>
+    <details><summary>Texto completo do anúncio</summary><p class="body">Tráfego pago? “É só impulsionar o post”
+”Bota 100 reais no Google que vende”
+”Vamos fazer um anúncio e ficar milionário?”
+”Meu sobrinho faz os anúncios pra gente”
+“Bora testar 100 criativos com R$ 10 e encontrar o campeão”
+Mas tráfego pago em 2025 é um bicho totalmente diferente.
+Veja o que ele realmente envolve:
+-Análise da Jornada do Cliente
+-Google Analytics 4
+-“Não pause campanhas que vendem”
+-Palavras-chave de cauda longa
+-Pesquisa de público-alvo
+-Campanhas Performance Max
+-Otimização de criativos dinâmicos (DCO)
+-Inteligência Artificial em campanhas
+-Cálculo de LTV e CAC
+-Estrutura de campanhas
+-Feeds de produtos (Merchant Center)
+-Otimização da Taxa de Conversão (CRO)
+-Dashboards e relatórios mensais
+-Server-Side Tagging
+-Atualizações das plataformas
+-Análise e iteração de criativos
+-Controle de orçamento (Pacing)
+-Testes A/B
+-Públicos personalizados e semelhantes
+-API de Conversões (CAPI)
+-Intenção de busca
+-Negativação de palavras-chave
+-“Depende”
+-Gestão de lances (tCPA, tROAS)
+-Modelos de atribuição
+-Looker Studio
+-Estratégia multicanal
+-Adaptação às políticas de privacidade
+E com certeza esqueci de algumas várias coisas... 😬
+Apenas impulsionar posts ou aumentar o orçamento não traz resultados em tráfego pago.
+Uma verdadeira estratégia de mídia paga, marketing holístico e olhar analítico contínuo, sim.
+INSTAGRAM.COM
+Guilherme.marketing
+Acessar o perfil do Instagram</p></details>
+    <a class="lib" href="https://www.facebook.com/ads/library/?id=959946909861534" target="_blank" rel="noopener">Ver na Biblioteca · no ar desde 27 mar 2026 ↗</a>
+  </div>
+</article>
+<article class="ad">
+  <div class="media"><video controls playsinline preload="none" poster="11-idv-growth.jpg" src="11-idv-growth.mp4"></video></div>
+  <div class="info">
+    <div class="meta"><span class="days"><b>229</b> dias no ar</span><span class="chip ver">várias versões (a página não diz quantas)</span><span class="chip">Vídeo quadrado · 42s</span></div>
+    <h3>IDV Growth</h3>
+    <p class="hook">“Advogado, os seus concorrentes já estão utilizando o tráfego pago.”</p>
+    <dl>
+      <dt>O que se vê</dt><dd>Sentado num estúdio de podcast (microfone de braço, luz azul), com a camiseta da marca. Fala de braço cruzado, legenda amarela palavra por palavra. Formato 1:1.</dd>
+      <dt>O que dá para copiar</dt><dd class="copy">O nicho na primeira palavra e o concorrente como ameaça. O título do link, “Indicação não sustenta advocacia”, ataca a indicação.</dd>
+    </dl>
+    <details><summary>Texto completo do anúncio</summary><p class="body">Advogado, os seus concorrentes já estão utilizando o tráfego pago. Você está ignorando e ficando invisível</p></details>
+    <a class="lib" href="https://www.facebook.com/ads/library/?id=950004381119844" target="_blank" rel="noopener">Ver na Biblioteca · no ar desde 8 abr 2026 ↗</a>
+  </div>
+</article>
+<article class="ad">
+  <div class="media"><video controls playsinline preload="none" poster="12-potencializou.jpg" src="12-potencializou.mp4"></video></div>
+  <div class="info">
+    <div class="meta"><span class="days"><b>187</b> dias no ar</span><span class="chip">1 versão</span><span class="chip">Vídeo · 30s</span></div>
+    <h3>Potencializou</h3>
+    <p class="hook">“Se você é dono de loja de móveis e fatura acima de 50k, isso é para você.”</p>
+    <dl>
+      <dt>O que se vê</dt><dd>Mulher falando para a câmera dentro de um galpão. Faixa fixa no topo, “EXCLUSIVO PARA MARCENARIAS · Faturamento acima de R$ 30K/mês”, com a foto do dono da agência. Legenda com palavra-chave em roxo.</dd>
+      <dt>O que dá para copiar</dt><dd class="copy">Filtro de faturamento no gancho: quem não tem o porte se afasta sozinho. Vídeo e texto usam números e nichos diferentes (marcenaria e 30k na arte, loja de móveis e 50k no texto), sinal de que testam variações.</dd>
+    </dl>
+    <details><summary>Texto completo do anúncio</summary><p class="body">Se você é dono de loja de móveis e fatura acima de 50k, isso é para você.
+O problema não é falta de produto.
+É falta de previsibilidade.
+Hoje você depende de arquitetos, indicações ou movimento de loja.
+Mas e se sua loja tivesse pedidos de orçamento todos os dias?
+Nós estruturamos campanhas de tráfego pago específicas para o setor moveleiro, focadas em:
+• Gerar seus próprios clientes
+• Criar previsibilidade de vendas
+• Diminuir a dependência de terceiros
+Previsibilidade não é sorte.
+É estratégia.
+Se você quer entender como aplicar isso na sua loja, envie uma mensagem agora.</p></details>
+    <a class="lib" href="https://www.facebook.com/ads/library/?id=1513463083791385" target="_blank" rel="noopener">Ver na Biblioteca · no ar desde 20 mai 2026 ↗</a>
+  </div>
+</article>
+<article class="ad">
+  <div class="media"><video controls playsinline preload="none" poster="13-i-hate-likes.jpg" src="13-i-hate-likes.mp4"></video></div>
+  <div class="info">
+    <div class="meta"><span class="days"><b>152</b> dias no ar</span><span class="chip">1 versão</span><span class="chip">Vídeo · 13s</span></div>
+    <h3>I Hate Likes</h3>
+    <p class="hook">“10 anos como gestor e possuo portfólio para te enviar.”</p>
+    <dl>
+      <dt>O que se vê</dt><dd>Uma impressora soltando etiquetas de envio, em loop. Texto: “Possui Ecommerce mas ainda não segue esse perfil?” e “Toque abaixo e comece a seguir 👇”. O objetivo é ganhar seguidor no Instagram.</dd>
+      <dt>O que dá para copiar</dt><dd class="copy">Uma cena que o dono do nicho reconhece na hora (etiqueta de pedido saindo = venda). O vídeo não tenta vender o serviço, só traz a pessoa para o perfil. O texto fala de outra coisa (autoridade de 10 anos).</dd>
+    </dl>
+    <details><summary>Texto completo do anúncio</summary><p class="body">10 anos como gestor e possuo portfólio para te enviar. Gestão de anúncios pode ser um desafio caso você não tenha um especialista.
+✅ Estratégia com tráfego pago para vender mais
+✅ Otimizações para melhorar os resultados
+✅ Planejamento para datas comerciais
+✅ Análise de resultados online
+✓ Clique no link para marcarmos uma reunião. Estou te esperando</p></details>
+    <a class="lib" href="https://www.facebook.com/ads/library/?id=978436185006128" target="_blank" rel="noopener">Ver na Biblioteca · no ar desde 24 jun 2026 ↗</a>
+  </div>
+</article>
+<article class="ad">
+  <div class="media"><img src="14-jet-go.jpg" alt="Arte do anúncio de Agência Jet GO" loading="lazy"></div>
+  <div class="info">
+    <div class="meta"><span class="days"><b>129</b> dias no ar</span><span class="chip">1 versão</span><span class="chip">Imagem estática</span></div>
+    <h3>Agência Jet GO</h3>
+    <p class="hook">“Sem tempo pra cuidar das redes sociais da sua empresa?”</p>
+    <dl>
+      <dt>O que se vê</dt><dd>Fundo branco, “REDES SOCIAIS?” enorme em vermelho, dois celulares com perfis do Instagram, preço “a partir de R$ 99,99” e o WhatsApp escrito na arte.</dd>
+      <dt>O que dá para copiar</dt><dd class="copy">Preço de entrada muito baixo e prova de volume (9 anos, 15.000 clientes). Concorre por preço, então não é o posicionamento da Pixel, mas mostra o que o dono vê ao lado do nosso anúncio.</dd>
+    </dl>
+    <details><summary>Texto completo do anúncio</summary><p class="body">Sem tempo pra cuidar das redes sociais da sua empresa? A Jet assume tudo por você: conteúdo, gestão e tráfego pago — a partir de R$99,99. 9 anos de experiência e mais de 15.000 clientes atendidos. Fale com a gente agora.</p></details>
+    <a class="lib" href="https://www.facebook.com/ads/library/?id=1553613362971643" target="_blank" rel="noopener">Ver na Biblioteca · no ar desde 17 jul 2026 ↗</a>
+  </div>
+</article>
+<article class="ad">
+  <div class="media"><video controls playsinline preload="none" poster="15-1000ideias.jpg" src="15-1000ideias.mp4"></video></div>
+  <div class="info">
+    <div class="meta"><span class="days"><b>118</b> dias no ar</span><span class="chip">1 versão</span><span class="chip">Vídeo · 33s</span></div>
+    <h3>1000Ideias</h3>
+    <p class="hook">“Sua loja de ouro e joias ainda não tem tráfego pago? Você está perdendo clientes todo dia!”</p>
+    <dl>
+      <dt>O que se vê</dt><dd>O dono da agência sentado com uma bandeja de correntes e anéis de ouro na mesa. Abre com a palavra “OURO” animada em azul, legenda grande e fecha com “Ó, clica no link”.</dd>
+      <dt>O que dá para copiar</dt><dd class="copy">O cenário do nicho dentro do vídeo (as joias na mesa), não só no texto. A especialização vem com número: “mais de 100 lojas”.</dd>
+    </dl>
+    <details><summary>Texto completo do anúncio</summary><p class="body">🚨 Sua loja de ouro e joias ainda não tem tráfego pago? Você está perdendo clientes todo dia!A 1000Ideias é especializada em tráfego para empresas de compra de ouro e já ajudou mais de 100 lojas a atrair mais clientes e vender mais.👉 Campanhas no Meta, Google e TikTok
+👉 Mais de 100 clientes atendidos e satisfeitos
+👉 Estratégia exclusiva para o nicho de ouro e joiasNão deixa seu concorrente sair na frente. Fala com a gente agora! 📲</p></details>
+    <a class="lib" href="https://www.facebook.com/ads/library/?id=1552668063004471" target="_blank" rel="noopener">Ver na Biblioteca · no ar desde 28 jul 2026 ↗</a>
+  </div>
+</article>
+<article class="ad">
+  <div class="media"><video controls playsinline preload="none" poster="16-pragmato.jpg" src="16-pragmato.mp4"></video></div>
+  <div class="info">
+    <div class="meta"><span class="days"><b>110</b> dias no ar</span><span class="chip">1 versão</span><span class="chip">Vídeo · 46s</span></div>
+    <h3>Pragmato</h3>
+    <p class="hook">“PARA DONOS DE LOJAS DE ACESSÓRIOS AUTOMOTIVOS”</p>
+    <dl>
+      <dt>O que se vê</dt><dd>Gravado dentro de uma loja do nicho: prateleiras de multimídia, insulfilm sendo aplicado e o rapaz falando entre os produtos. Tarja laranja fixa com o nicho no topo e legenda amarela.</dd>
+      <dt>O que dá para copiar</dt><dd class="copy">O vídeo é feito no ambiente do cliente. A lista do texto usa os serviços que o motorista procura. Serve de modelo para a frente de lojas de carro.</dd>
+    </dl>
+    <details><summary>Texto completo do anúncio</summary><p class="body">🚘 PARA DONOS DE LOJAS DE ACESSÓRIOS AUTOMOTIVOS
+Se sua empresa trabalha com instalação de multimídia, som automotivo, películas, lâmpadas, manutenção de ar-condicionado e outros serviços automotivos, podemos ajudar você a gerar novas oportunidades todos os dias.
+Criamos campanhas de tráfego pago para conectar sua loja com motoristas da sua cidade que já estão procurando por:
+✅ Instalação de multimídia
+✅ Som e acessórios automotivos
+✅ Insulfilm e películas automotivas
+✅ Manutenção e higienização de ar-condicionado
+✅ Troca de lâmpadas e iluminação
+✅ Serviços de instalação e manutenção automotiva
+Nossa estratégia é focada em gerar conversas qualificadas diretamente no WhatsApp, aumentando o movimento da loja e as oportunidades para sua equipe comercial.
+📲 **Clique no botão abaixo, fale com nossa equipe e descubra como atrair mais clientes para sua loja automotiva.**</p></details>
+    <a class="lib" href="https://www.facebook.com/ads/library/?id=2268212830644311" target="_blank" rel="noopener">Ver na Biblioteca · no ar desde 5 ago 2026 ↗</a>
+  </div>
+</article>
+  </div>
+</section>
+
+<section class="common">
+  <h2>O que os criativos têm em comum</h2>
+  <ol>
+    <li><b>Vídeo vertical gravado no celular, com gente falando para a câmera.</b> São 13 vídeos e 3 imagens. Em 10 dos vídeos aparece uma pessoa falando, quase sempre o dono, de camiseta lisa, no escritório ou na loja. Nenhum é animação de marca ou motion polido.</li>
+    <li><b>Uma tarja fixa no topo que fica o vídeo inteiro.</b> Ela diz o nicho (“DENTISTA”, “EXCLUSIVO PARA DONOS DE CONSTRUTORA”, “PARA DONOS DE LOJAS DE ACESSÓRIOS AUTOMOTIVOS”), o preço (“TRÁFEGO PAGO R$ 527,00”) ou a promessa (“NOVOS CLIENTES TODOS OS DIAS!”). Quem para no anúncio sabe se é para ele antes do primeiro segundo de fala.</li>
+    <li><b>Legenda grande queimada no vídeo</b>, muitas vezes uma palavra por vez, com uma palavra em cor de destaque (amarelo, roxo, azul). Feito para quem assiste sem som.</li>
+    <li><b>O cenário faz o papel de prova.</b> A equipe trabalhando com a placa de 620 clientes, a tela do CRM com R$ 2,8 milhões, as joias na mesa, a loja de som automotivo. Mostram o mundo do cliente ou a operação real, em vez de dizer “somos especialistas”.</li>
+    <li><b>As 3 imagens desta lista têm uma ideia só, em cor chapada:</b> o preço gigante (R$ 197, R$ 99,99) ou a comparação em duas colunas leigo x profissional. A aba “Só imagens” tem mais 13.</li>
+  </ol>
+  <p class="note">Para o lote TR: as nossas artes são estáticas em HTML, e o que mais dura no mercado é vídeo selfie com tarja de nicho. Vale gravar pelo menos os TRs de nicho (carro, imóvel, escola) nesse formato: celular, tarja fixa no topo com o nicho, legenda grande.</p>
+</section>
+</div>
+
+<div class="panel" id="p-imagens" role="tabpanel" aria-labelledby="t-imagens" hidden>
+<section class="sec">
+  <div class="sec-head"><h2>Só imagens, em ordem de dias no ar</h2><p>Imagens estáticas e carrosséis de 8 anunciantes, todos com 100 dias ou mais. Achei abrindo a página de cada anunciante da pesquisa e separando os anúncios sem vídeo. Sem login, a Biblioteca só mostra a primeira página de cada busca, então esta lista não é tudo o que existe.</p></div>
+  <div class="grid">
+<article class="ad">
+  <div class="media multi"><div class="strip" tabindex="0" aria-label="Telas do carrossel, role para o lado"><img src="imagens/1315477970347824-1.jpg" alt="Tela 1 do anúncio de Metro Quadrado (perfil maferpizzoni)" loading="lazy"><img src="imagens/1315477970347824-2.jpg" alt="Tela 2 do anúncio de Metro Quadrado (perfil maferpizzoni)" loading="lazy"><img src="imagens/1315477970347824-3.jpg" alt="Tela 3 do anúncio de Metro Quadrado (perfil maferpizzoni)" loading="lazy"><img src="imagens/1315477970347824-4.jpg" alt="Tela 4 do anúncio de Metro Quadrado (perfil maferpizzoni)" loading="lazy"><img src="imagens/1315477970347824-5.jpg" alt="Tela 5 do anúncio de Metro Quadrado (perfil maferpizzoni)" loading="lazy"><img src="imagens/1315477970347824-6.jpg" alt="Tela 6 do anúncio de Metro Quadrado (perfil maferpizzoni)" loading="lazy"><img src="imagens/1315477970347824-7.jpg" alt="Tela 7 do anúncio de Metro Quadrado (perfil maferpizzoni)" loading="lazy"><img src="imagens/1315477970347824-8.jpg" alt="Tela 8 do anúncio de Metro Quadrado (perfil maferpizzoni)" loading="lazy"></div><p class="strip-n">8 imagens · role para o lado →</p></div>
+  <div class="info">
+    <div class="meta"><span class="days"><b>353</b> dias no ar</span><span class="chip">1 versão</span><span class="chip">Carrossel · 8 telas</span></div>
+    <h3>Metro Quadrado (perfil maferpizzoni)</h3>
+    <p class="hook">“Existe um termostato no mercado imobiliário que poucos percebem.”</p>
+    <dl>
+      <dt>O que se vê</dt><dd>Carrossel editorial: capa azul com título branco em caixa alta, telas brancas só de texto com uma linha vertical fina, fotos em preto e branco, e a última tela com a foto da dona pedindo para seguir. Não vende nada, leva para o perfil.</dd>
+      <dt>O que dá para copiar</dt><dd class="copy">Um carrossel de conteúdo útil para o nicho (corretor), impulsionado para ganhar seguidor. É a imagem mais antiga da aba: o anunciante paga para crescer a audiência e vende depois, com o vídeo e as imagens de oferta.</dd>
+    </dl>
+    <details><summary>Texto completo do anúncio</summary><p class="body">Para um corretor de imóveis que não sabe para onde está indo, qualquer caminho serve…
+Siga @maferpizzoni para conteúdos de valor sobre marketing e mercado imobiliário ❤️‍🔥
+#mercadoimobiliário #corretordeimóveis #corretoraltopadrao</p></details>
+    <a class="lib" href="https://www.facebook.com/ads/library/?id=1315477970347824" target="_blank" rel="noopener">Ver na Biblioteca · no ar desde 5 dez 2025 ↗</a>
+  </div>
+</article>
+<article class="ad">
+  <div class="media"><img src="07-foco-hype.jpg" alt="Arte do anúncio de Foco&amp;Hype" loading="lazy"></div>
+  <div class="info">
+    <div class="meta"><span class="days"><b>315</b> dias no ar</span><span class="chip">1 versão</span><span class="chip">Imagem estática</span></div>
+    <h3>Foco&amp;Hype</h3>
+    <p class="hook">“Seu negócio ainda não aparece em destaque no Google e no Maps?”</p>
+    <dl>
+      <dt>O que se vê</dt><dd>Fundo azul sólido, título branco com “PRIMEIRA PÁGINA” em destaque, a marca do Google Meu Negócio no meio e o preço gigante: “R$ 197,00 · pagamento único”.</dd>
+      <dt>O que dá para copiar</dt><dd class="copy">Um serviço pequeno, de preço fechado, como porta de entrada. O preço é o maior elemento da arte.</dd>
+    </dl>
+    <details><summary>Texto completo do anúncio</summary><p class="body">Seu negócio ainda não aparece em destaque no Google e no Maps?
+Você está perdendo clientes para seus concorrentes!
+Nós criamos ou otimizamos seu perfil no Google Meu Negócio para que sua empresa ganhe destaque nas pesquisas do Google — sem precisar investir em tráfego pago.
+Seja encontrado por quem realmente está procurando o que você oferece!
+Configuração completa por apenas R$197,00!
+Clique no botão abaixo e fale conosco agora mesmo pelo WhatsApp!</p></details>
+    <a class="lib" href="https://www.facebook.com/ads/library/?id=1210278383814919" target="_blank" rel="noopener">Ver na Biblioteca · no ar desde 12 jan 2026 ↗</a>
+  </div>
+</article>
+<article class="ad">
+  <div class="media multi"><div class="strip" tabindex="0" aria-label="Telas do carrossel, role para o lado"><img src="imagens/953715583792098-1.jpg" alt="Tela 1 do anúncio de Guilherme.marketing" loading="lazy"><img src="imagens/953715583792098-2.jpg" alt="Tela 2 do anúncio de Guilherme.marketing" loading="lazy"><img src="imagens/953715583792098-3.jpg" alt="Tela 3 do anúncio de Guilherme.marketing" loading="lazy"><img src="imagens/953715583792098-4.jpg" alt="Tela 4 do anúncio de Guilherme.marketing" loading="lazy"><img src="imagens/953715583792098-5.jpg" alt="Tela 5 do anúncio de Guilherme.marketing" loading="lazy"><img src="imagens/953715583792098-6.jpg" alt="Tela 6 do anúncio de Guilherme.marketing" loading="lazy"><img src="imagens/953715583792098-7.jpg" alt="Tela 7 do anúncio de Guilherme.marketing" loading="lazy"><img src="imagens/953715583792098-8.jpg" alt="Tela 8 do anúncio de Guilherme.marketing" loading="lazy"><img src="imagens/953715583792098-10.jpg" alt="Tela 9 do anúncio de Guilherme.marketing" loading="lazy"></div><p class="strip-n">9 imagens · role para o lado →</p></div>
+  <div class="info">
+    <div class="meta"><span class="days"><b>242</b> dias no ar</span><span class="chip">1 versão</span><span class="chip">Carrossel · 10 telas (9 aqui)</span></div>
+    <h3>Guilherme.marketing</h3>
+    <p class="hook">“A dura verdade que ninguém te contou sobre seus textos: eles não estão sendo lidos.”</p>
+    <dl>
+      <dt>O que se vê</dt><dd>Carrossel de identidade forte: amarelo-claro e roxo, contorno preto grosso, ilustrações (olhos, cérebro, cubo mágico), posts falsos de “tweet” com a foto dele e uma seta “arrasta pro lado” em toda tela.</dd>
+      <dt>O que dá para copiar</dt><dd class="copy">Conteúdo educativo impulsionado, sem oferta. Uma identidade visual tão marcada que a pessoa reconhece o perfil antes de ler o nome. A última tela leva para o link da bio.</dd>
+    </dl>
+    <details><summary>Texto completo do anúncio</summary><p class="body">A dura verdade que ninguém te contou sobre seus textos:
+Eles não estão sendo lidos.
+Você gasta horas pesquisando. Escreve um post genial, uma legenda perfeita, uma página ou um e-mail matador.
+E a maioria das pessoas desiste nos primeiros 3 segundos.
+O motivo? Não é o seu conteúdo. É o formato.
+Online, ninguém lê. As pessoas escaneiam.
+(…)
+Arrasta para o lado neste carrossel e veja na prática como essa simples mudança transforma a leitura.
+Agora me diz: você já tinha pensado no impacto do FORMATO dos seus textos ou só se preocupava com o conteúdo? Seja sincero. 👇</p></details>
+    <a class="lib" href="https://www.facebook.com/ads/library/?id=953715583792098" target="_blank" rel="noopener">Ver na Biblioteca · no ar desde 26 mar 2026 ↗</a>
+  </div>
+</article>
+<article class="ad">
+  <div class="media"><img src="10-guilherme-marketing.jpg" alt="Arte do anúncio de Guilherme.marketing" loading="lazy"></div>
+  <div class="info">
+    <div class="meta"><span class="days"><b>241</b> dias no ar</span><span class="chip">1 versão</span><span class="chip">Imagem estática</span></div>
+    <h3>Guilherme.marketing</h3>
+    <p class="hook">“Tráfego pago? “É só impulsionar o post”. “Meu sobrinho faz os anúncios pra gente”.”</p>
+    <dl>
+      <dt>O que se vê</dt><dd>Arte roxa em duas colunas: “Por quem não faz Ads”, com balões das frases do leigo, e “Por quem faz Ads”, com uma lista técnica enorme que termina em “Depende”.</dd>
+      <dt>O que dá para copiar</dt><dd class="copy">A comparação leigo x profissional em duas colunas. O tamanho da lista mostra o trabalho sem explicar nada.</dd>
+    </dl>
+    <details><summary>Texto completo do anúncio</summary><p class="body">Tráfego pago? “É só impulsionar o post”
+”Bota 100 reais no Google que vende”
+”Vamos fazer um anúncio e ficar milionário?”
+”Meu sobrinho faz os anúncios pra gente”
+“Bora testar 100 criativos com R$ 10 e encontrar o campeão”
+Mas tráfego pago em 2025 é um bicho totalmente diferente.
+Veja o que ele realmente envolve:
+-Análise da Jornada do Cliente
+-Google Analytics 4
+-“Não pause campanhas que vendem”
+-Palavras-chave de cauda longa
+-Pesquisa de público-alvo
+-Campanhas Performance Max
+-Otimização de criativos dinâmicos (DCO)
+-Inteligência Artificial em campanhas
+-Cálculo de LTV e CAC
+-Estrutura de campanhas
+-Feeds de produtos (Merchant Center)
+-Otimização da Taxa de Conversão (CRO)
+-Dashboards e relatórios mensais
+-Server-Side Tagging
+-Atualizações das plataformas
+-Análise e iteração de criativos
+-Controle de orçamento (Pacing)
+-Testes A/B
+-Públicos personalizados e semelhantes
+-API de Conversões (CAPI)
+-Intenção de busca
+-Negativação de palavras-chave
+-“Depende”
+-Gestão de lances (tCPA, tROAS)
+-Modelos de atribuição
+-Looker Studio
+-Estratégia multicanal
+-Adaptação às políticas de privacidade
+E com certeza esqueci de algumas várias coisas... 😬
+Apenas impulsionar posts ou aumentar o orçamento não traz resultados em tráfego pago.
+Uma verdadeira estratégia de mídia paga, marketing holístico e olhar analítico contínuo, sim.
+INSTAGRAM.COM
+Guilherme.marketing
+Acessar o perfil do Instagram</p></details>
+    <a class="lib" href="https://www.facebook.com/ads/library/?id=959946909861534" target="_blank" rel="noopener">Ver na Biblioteca · no ar desde 27 mar 2026 ↗</a>
+  </div>
+</article>
+<article class="ad">
+  <div class="media"><img src="imagens/1258560502928435.jpg" alt="Arte do anúncio de Growth Odonto" loading="lazy"></div>
+  <div class="info">
+    <div class="meta"><span class="days"><b>189</b> dias no ar</span><span class="chip">1 versão</span><span class="chip">Imagem estática</span></div>
+    <h3>Growth Odonto</h3>
+    <p class="hook">“Implantodontista, lotamos sua agenda com pacientes prontos para fechar protocolo!”</p>
+    <dl>
+      <dt>O que se vê</dt><dd>Fundo bege, letra grossa marrom tipo cartaz antigo e uma ilustração de implante dentário. A arte é uma conta: “100 contatos, 20 avaliações = 6 protocolos fechados. Não é sorte.” Faixa marrom no pé com a chamada.</dd>
+      <dt>O que dá para copiar</dt><dd class="copy">Pôr a conta do funil na arte, com números redondos. O dono entende na hora quanto entra e quanto fecha. Visual que foge do padrão azul de agência.</dd>
+    </dl>
+    <details><summary>Texto completo do anúncio</summary><p class="body">Implantodontista, lotamos sua agenda com pacientes prontos para fechar protocolo!
+Cansado de depender apenas de indicações ou sorte pra fechar implantes? Nós entendemos o seu desafio. Nossa estratégia posiciona sua clínica como referência em protocolos, atraindo pacientes qualificados e prontos para agir.
+Descubra como encher sua agenda com interessados reais, sem desperdício de verba, sazonalidade ou frustração.
+Clique agora e preencha o formulário para dar o próximo passo rumo a uma clínica cheia de protocolos.</p></details>
+    <a class="lib" href="https://www.facebook.com/ads/library/?id=1258560502928435" target="_blank" rel="noopener">Ver na Biblioteca · no ar desde 18 mai 2026 ↗</a>
+  </div>
+</article>
+<article class="ad">
+  <div class="media"><img src="imagens/1696911455066866.jpg" alt="Arte do anúncio de Growth Odonto" loading="lazy"></div>
+  <div class="info">
+    <div class="meta"><span class="days"><b>189</b> dias no ar</span><span class="chip ver">2 versões (contagem da página de resultados)</span><span class="chip">Imagem quadrada</span></div>
+    <h3>Growth Odonto</h3>
+    <p class="hook">“Implantodontista, quantos pacientes a sua clínica está deixando de fechar por falta de estratégia?”</p>
+    <dl>
+      <dt>O que se vê</dt><dd>Cartaz “PROCURA-SE IMPLANTODONTISTA” em amarelo e branco sobre azul-marinho, implante em 3D à direita, lista de 4 serviços com ícones amarelos e um botão amarelo “Clique em Saiba Mais”.</dd>
+      <dt>O que dá para copiar</dt><dd class="copy">O formato “procura-se” inverte a venda: parece que a agência está escolhendo o cliente. A lista com ícones resume o serviço em quatro linhas.</dd>
+    </dl>
+    <details><summary>Texto completo do anúncio</summary><p class="body">Implantodontista, quantos pacientes a sua clínica está deixando de fechar por falta de estratégia?
+Hoje, não basta ser um bom profissional.
+Se a sua clínica quer crescer de forma previsível, você precisa atrair os pacientes certos, fortalecer sua operação e criar mais oportunidades reais de fechamento.
+Muitos dentistas ainda dependem apenas de indicação, da sorte ou de ações soltas que não geram constância.
+E é aí que a clínica trava.
+A Growth ajuda dentistas a atraírem mais pacientes, estruturarem melhor o crescimento da clínica e criarem um caminho mais claro para aumentar os resultados.
+Se você quer entender como isso pode funcionar na sua realidade,
+clique abaixo e preencha o formulário para falar com a nossa equipe.</p></details>
+    <a class="lib" href="https://www.facebook.com/ads/library/?id=1696911455066866" target="_blank" rel="noopener">Ver na Biblioteca · no ar desde 18 mai 2026 ↗</a>
+  </div>
+</article>
+<article class="ad">
+  <div class="media"><img src="imagens/1684898855749245.jpg" alt="Arte do anúncio de IDV Growth" loading="lazy"></div>
+  <div class="info">
+    <div class="meta"><span class="days"><b>185</b> dias no ar</span><span class="chip ver">várias versões (a página não diz quantas)</span><span class="chip">Imagem quadrada</span></div>
+    <h3>IDV Growth</h3>
+    <p class="hook">“Advogado, comece a receber novos clientes todos os dias no seu WhatsApp.”</p>
+    <dl>
+      <dt>O que se vê</dt><dd>Verde e amarelo com a bandeira do Brasil ao fundo. Título gigante “ADVOGADO, TÁ PRECISANDO DE NOVOS CLIENTES?”, três promessas com ícones, a faixa “Pare de depender de indicação” e um botão verde de WhatsApp desenhado na arte.</dd>
+      <dt>O que dá para copiar</dt><dd class="copy">Nicho como primeira palavra, em letra enorme. Indicação como inimigo. O botão de WhatsApp desenhado deixa claro o que acontece depois do clique.</dd>
+    </dl>
+    <details><summary>Texto completo do anúncio</summary><p class="body">Advogado, comece a receber novos clientes todos os dias no seu WhatsApp.
+Pare de depender de indicação
+Clique aqui e fale conosco
+Learn More</p></details>
+    <a class="lib" href="https://www.facebook.com/ads/library/?id=1684898855749245" target="_blank" rel="noopener">Ver na Biblioteca · no ar desde 22 mai 2026 ↗</a>
+  </div>
+</article>
+<article class="ad">
+  <div class="media"><img src="imagens/844420722079700.jpg" alt="Arte do anúncio de Growth Odonto" loading="lazy"></div>
+  <div class="info">
+    <div class="meta"><span class="days"><b>171</b> dias no ar</span><span class="chip">1 versão</span><span class="chip">Imagem estática</span></div>
+    <h3>Growth Odonto</h3>
+    <p class="hook">“Dentista, você não precisa carregar sozinho a captação, o agendamento e o follow-up dos seus pacientes.”</p>
+    <dl>
+      <dt>O que se vê</dt><dd>Foto escura de um consultório vazio (cadeira, refletor, monitor). Por cima, “TRÁFEGO E CRC PARA DENTISTA” com o nicho em verde-água grande e quatro linhas pequenas em branco.</dd>
+      <dt>O que dá para copiar</dt><dd class="copy">Foto do lugar de trabalho do cliente, não da agência. O nicho é a maior palavra da arte.</dd>
+    </dl>
+    <details><summary>Texto completo do anúncio</summary><p class="body">Dentista, você não precisa carregar sozinho a captação, o agendamento e o follow-up dos seus pacientes.
+Com a Growth Odonto, seu consultório conta com uma estratégia completa para atrair pacientes qualificados e conduzir melhor cada oportunidade até a avaliação.
+A gente une tráfego pago, estratégia de captação e processo comercial odontológico, sem você precisar contratar um CRC do zero ou perder tempo tentando treinar uma equipe sem método.
+Do primeiro contato ao follow-up, o foco é simples:
+mais pacientes qualificados, mais avaliações e mais previsibilidade para o seu consultório.
+Clique em Saiba Mais e preencha o formulário para entender como podemos ajudar o seu consultório a crescer com mais estratégia.</p></details>
+    <a class="lib" href="https://www.facebook.com/ads/library/?id=844420722079700" target="_blank" rel="noopener">Ver na Biblioteca · no ar desde 5 jun 2026 ↗</a>
+  </div>
+</article>
+<article class="ad">
+  <div class="media"><img src="imagens/952044441208958.jpg" alt="Arte do anúncio de Growth Odonto" loading="lazy"></div>
+  <div class="info">
+    <div class="meta"><span class="days"><b>158</b> dias no ar</span><span class="chip ver">2 versões (contagem da página de resultados)</span><span class="chip">Imagem quadrada</span></div>
+    <h3>Growth Odonto</h3>
+    <p class="hook">“Você já se perguntou por que alguns colegas conseguem fechar 10 protocolos por mês?”</p>
+    <dl>
+      <dt>O que se vê</dt><dd>Fundo branco, só texto: “O que faz implantodontistas fecharem 10 protocolos por mês não está na agência, mas num detalhe que ninguém te contou.” O nicho em azul. Nenhuma imagem.</dd>
+      <dt>O que dá para copiar</dt><dd class="copy">A arte só com uma frase de curiosidade. Custa zero para produzir e parece um post, não um anúncio.</dd>
+    </dl>
+    <details><summary>Texto completo do anúncio</summary><p class="body">Você já se perguntou por que alguns colegas conseguem fechar 10 protocolos por mês, enquanto outros mal conseguem lotar a agenda?
+Spoiler: não tem nada a ver com agência “milagrosa” ou sorte.
+Existe um detalhe que ninguém te contou e é exatamente esse detalhe que separa quem escala resultados de quem continua preso à instabilidade.
+É um ajuste estratégico que transforma interesse em pacientes reais prontos para fechar protocolos, mês após mês.
+Imagine sua clínica com previsibilidade, faturamento em alta e você no controle do crescimento.
+Sem depender de indicações aleatórias, sem cair em promessas vazias e sem sentir que está remando contra a maré.
+Apenas um método simples, validado e lucrativo.
+👉 Preencha o formulário e fale com nossa equipe.
+Descubra o detalhe que pode colocar você entre os implantodontistas que realmente dominam esse mercado.</p></details>
+    <a class="lib" href="https://www.facebook.com/ads/library/?id=952044441208958" target="_blank" rel="noopener">Ver na Biblioteca · no ar desde 18 jun 2026 ↗</a>
+  </div>
+</article>
+<article class="ad">
+  <div class="media"><img src="imagens/1742748800139409.jpg" alt="Arte do anúncio de I Hate Likes" loading="lazy"></div>
+  <div class="info">
+    <div class="meta"><span class="days"><b>152</b> dias no ar</span><span class="chip">1 versão</span><span class="chip">Imagem estática</span></div>
+    <h3>I Hate Likes</h3>
+    <p class="hook">“10 anos como gestor e possuo portfólio para te enviar.”</p>
+    <dl>
+      <dt>O que se vê</dt><dd>Foto do gestor de braços cruzados, fundo escuro. Por cima, uma frase: “Estou buscando 5 e-commerces que não conseguem sair do R$ 100.000 mensal para conhecer nosso método de alavanca”, mais um print de painel de resultados.</dd>
+      <dt>O que dá para copiar</dt><dd class="copy">Pessoa real + print de painel como prova. Seleciona o cliente pelo faturamento e pela escassez (“5 e-commerces”).</dd>
+    </dl>
+    <details><summary>Texto completo do anúncio</summary><p class="body">10 anos como gestor e possuo portfólio para te enviar. Gestão de anúncios pode ser um desafio caso você não tenha um especialista.
+✅ Estratégia com tráfego pago para vender mais
+✅ Otimizações para melhorar os resultados
+✅ Planejamento para datas comerciais
+✅ Análise de resultados online
+✓ Clique no link para marcarmos uma reunião. Estou te esperando</p></details>
+    <a class="lib" href="https://www.facebook.com/ads/library/?id=1742748800139409" target="_blank" rel="noopener">Ver na Biblioteca · no ar desde 24 jun 2026 ↗</a>
+  </div>
+</article>
+<article class="ad">
+  <div class="media"><img src="imagens/2492987721174865.jpg" alt="Arte do anúncio de Potencializou" loading="lazy"></div>
+  <div class="info">
+    <div class="meta"><span class="days"><b>147</b> dias no ar</span><span class="chip">1 versão</span><span class="chip">Imagem estática</span></div>
+    <h3>Potencializou</h3>
+    <p class="hook">“Se você é dono de loja de móveis e fatura acima de 50k, isso é para você.”</p>
+    <dl>
+      <dt>O que se vê</dt><dd>Foto escura de showroom de móveis. Título branco “É DONO DE LOJA DE MÓVEIS?” e uma caixa com a promessa de uma conversa de 45 minutos, com as palavras-chave em vermelho.</dd>
+      <dt>O que dá para copiar</dt><dd class="copy">Pergunta com o nicho como título e um próximo passo pequeno e concreto (45 minutos) no lugar de “fale conosco”.</dd>
+    </dl>
+    <details><summary>Texto completo do anúncio</summary><p class="body">Se você é dono de loja de móveis e fatura acima de 50k, isso é para você.
+O problema não é falta de produto.
+É falta de previsibilidade.
+Hoje você depende de arquitetos, indicações ou movimento de loja.
+Mas e se sua loja tivesse pedidos de orçamento todos os dias?
+Nós estruturamos campanhas de tráfego pago específicas para o setor moveleiro, focadas em:
+• Gerar seus próprios clientes
+• Criar previsibilidade de vendas
+• Diminuir a dependência de terceiros
+Previsibilidade não é sorte.
+É estratégia.
+Se você quer entender como aplicar isso na sua loja, envie uma mensagem agora.</p></details>
+    <a class="lib" href="https://www.facebook.com/ads/library/?id=2492987721174865" target="_blank" rel="noopener">Ver na Biblioteca · no ar desde 29 jun 2026 ↗</a>
+  </div>
+</article>
+<article class="ad">
+  <div class="media"><img src="imagens/935505922883799.jpg" alt="Arte do anúncio de Potencializou" loading="lazy"></div>
+  <div class="info">
+    <div class="meta"><span class="days"><b>146</b> dias no ar</span><span class="chip">1 versão</span><span class="chip">Imagem estática</span></div>
+    <h3>Potencializou</h3>
+    <p class="hook">“Se você é dono de loja de móveis e fatura acima de 50k, isso é para você.”</p>
+    <dl>
+      <dt>O que se vê</dt><dd>Mesma base escura de showroom, com o título condensado “TRÁFEGO PAGO PARA LOJAS DE MÓVEIS” e uma caixa com a promessa (clientes, visitas, vendas em vermelho).</dd>
+      <dt>O que dá para copiar</dt><dd class="copy">O mesmo texto com duas artes diferentes, rodando lado a lado: a Potencializou testa o título da imagem e mantém a legenda.</dd>
+    </dl>
+    <details><summary>Texto completo do anúncio</summary><p class="body">Se você é dono de loja de móveis e fatura acima de 50k, isso é para você.
+O problema não é falta de produto.
+É falta de previsibilidade.
+Hoje você depende de arquitetos, indicações ou movimento de loja.
+Mas e se sua loja tivesse pedidos de orçamento todos os dias?
+Nós estruturamos campanhas de tráfego pago específicas para o setor moveleiro, focadas em:
+• Gerar seus próprios clientes
+• Criar previsibilidade de vendas
+• Diminuir a dependência de terceiros
+Previsibilidade não é sorte.
+É estratégia.
+Se você quer entender como aplicar isso na sua loja, envie uma mensagem agora.</p></details>
+    <a class="lib" href="https://www.facebook.com/ads/library/?id=935505922883799" target="_blank" rel="noopener">Ver na Biblioteca · no ar desde 30 jun 2026 ↗</a>
+  </div>
+</article>
+<article class="ad">
+  <div class="media"><img src="imagens/2135346290358782.jpg" alt="Arte do anúncio de Growth Odonto" loading="lazy"></div>
+  <div class="info">
+    <div class="meta"><span class="days"><b>146</b> dias no ar</span><span class="chip">1 versão</span><span class="chip">Imagem estática</span></div>
+    <h3>Growth Odonto</h3>
+    <p class="hook">“Você está pronto para descobrir a Nova Fonte de Faturamento que está transformando o mercado de implantes?”</p>
+    <dl>
+      <dt>O que se vê</dt><dd>Foto de banco de imagem (dentista sorrindo de jaleco) com faixas diagonais azuis, “DOMINE O MERCADO DE IMPLANTES”, “10x mais vendas de protocolos” e um botão vermelho “Saiba mais”.</dd>
+      <dt>O que dá para copiar</dt><dd class="copy">É a mais “cara de anúncio” da Growth e tem menos dias no ar que as artes de conta e de “procura-se”. Promete um método com nome (Método 10X).</dd>
+    </dl>
+    <details><summary>Texto completo do anúncio</summary><p class="body">Você está pronto para descobrir a Nova Fonte de Faturamento que está transformando o mercado de implantes e protocolos odontológicos no Brasil? 🚀
+Chega de depender de convênios e de ter a agenda vazia! A Growth Odonto, maior HUB de inteligência e execução para dentistas do país, revela o Método 10X, comprovado para gerar até 10x mais vendas de procedimentos de alto ticket.
+Imagine sua clínica com a agenda cheia de pacientes que valorizam seu trabalho e pagam pelo melhor. É a sua chance de ter uma gestão de clínica odontológica mais lucrativa e a liberdade que você sempre buscou. Este é o caminho para você DOMINAR O MERCADO DE IMPLANTES e se posicionar como autoridade.
+Toque em &quot;SAIBA MAIS&quot; e garanta seu acesso ao método que vai revolucionar seu consultório!</p></details>
+    <a class="lib" href="https://www.facebook.com/ads/library/?id=2135346290358782" target="_blank" rel="noopener">Ver na Biblioteca · no ar desde 30 jun 2026 ↗</a>
+  </div>
+</article>
+<article class="ad">
+  <div class="media multi"><div class="strip" tabindex="0" aria-label="Telas do carrossel, role para o lado"><img src="14-jet-go.jpg" alt="Tela 1 do anúncio de Agência Jet GO" loading="lazy"><img src="imagens/1689738662281466.jpg" alt="Tela 2 do anúncio de Agência Jet GO" loading="lazy"></div><p class="strip-n">2 imagens · role para o lado →</p></div>
+  <div class="info">
+    <div class="meta"><span class="days"><b>129</b> dias no ar</span><span class="chip">1 versão</span><span class="chip">Imagem estática · 2 anúncios</span></div>
+    <h3>Agência Jet GO</h3>
+    <p class="hook">“Sem tempo pra cuidar das redes sociais da sua empresa?”</p>
+    <dl>
+      <dt>O que se vê</dt><dd>Fundo branco, “REDES SOCIAIS?” enorme em vermelho, celulares com perfis do Instagram, preço “a partir de R$ 99,99” e o WhatsApp escrito. A segunda arte (outro anúncio, também com 129 dias) troca “Sociais” por letra manuscrita.</dd>
+      <dt>O que dá para copiar</dt><dd class="copy">Preço de entrada muito baixo e prova de volume (9 anos, 15.000 clientes). Duas artes quase iguais no ar ao mesmo tempo: o teste é só no detalhe da tipografia.</dd>
+    </dl>
+    <details><summary>Texto completo do anúncio</summary><p class="body">Sem tempo pra cuidar das redes sociais da sua empresa? A Jet assume tudo por você: conteúdo, gestão e tráfego pago — a partir de R$99,99. 9 anos de experiência e mais de 15.000 clientes atendidos. Fale com a gente agora.</p></details>
+    <a class="lib" href="https://www.facebook.com/ads/library/?id=1553613362971643" target="_blank" rel="noopener">Ver na Biblioteca · no ar desde 17 jul 2026 ↗</a>
+  </div>
+</article>
+<article class="ad">
+  <div class="media"><img src="imagens/4504970646388680.jpg" alt="Arte do anúncio de Growth Odonto" loading="lazy"></div>
+  <div class="info">
+    <div class="meta"><span class="days"><b>117</b> dias no ar</span><span class="chip ver">várias versões (a página não diz quantas)</span><span class="chip">Imagem estática</span></div>
+    <h3>Growth Odonto</h3>
+    <p class="hook">“Você já viu colegas talentosos desistirem por falta de pacientes?”</p>
+    <dl>
+      <dt>O que se vê</dt><dd>Foto de consultório com o selo azul “DENTISTA” no topo e o placar de um cliente em caixas pretas: 250 leads, 82 consultas, 30 tratamentos fechados, ticket médio de R$ 5.000, faturamento total de R$ 150 mil.</dd>
+      <dt>O que dá para copiar</dt><dd class="copy">O funil de um cliente com números, do lead ao faturamento. Mesma ideia do “100 contatos = 6 protocolos”, agora como resultado real.</dd>
+    </dl>
+    <details><summary>Texto completo do anúncio</summary><p class="body">Você já viu colegas talentosos desistirem por falta de pacientes?
+Excelente dentista, mas agenda vazia? 
+Nós podemos ajudar!
+Posicionamos sua autoridade
+Atraímos os pacientes certos com tráfego pago inteligente
+Transformamos interesse em consultas
+Quer uma agenda cheia sem precisar implorar por indicações?
+Descubra como crescer! Clique e preencha o formulário.
+Multiplique o seu faturamento com a Growth
+Sign Up</p></details>
+    <a class="lib" href="https://www.facebook.com/ads/library/?id=4504970646388680" target="_blank" rel="noopener">Ver na Biblioteca · no ar desde 29 jul 2026 ↗</a>
+  </div>
+</article>
+<article class="ad">
+  <div class="media"><img src="imagens/1368673078668814.jpg" alt="Arte do anúncio de Metro Quadrado (perfil maferpizzoni)" loading="lazy"></div>
+  <div class="info">
+    <div class="meta"><span class="days"><b>100</b> dias no ar</span><span class="chip ver">várias versões (a página não diz quantas)</span><span class="chip">Imagem estática</span></div>
+    <h3>Metro Quadrado (perfil maferpizzoni)</h3>
+    <p class="hook">“Tráfego potencializa o que já existe… você só está pagando mais caro para ser ignorado mais rápido.”</p>
+    <dl>
+      <dt>O que se vê</dt><dd>Foto da equipe (cinco pessoas) num evento, em tom azul. Título em itálico serifado: “Imobiliárias que lideram o mercado não esperam indicação.” Rodapé: “Garanta sua sessão.”</dd>
+      <dt>O que dá para copiar</dt><dd class="copy">A mesma legenda do vídeo de 100 dias, agora com imagem: o anunciante roda o texto vencedor em vários formatos. A foto do time faz o papel de prova.</dd>
+    </dl>
+    <details><summary>Texto completo do anúncio</summary><p class="body">No mercado imobiliário, tráfego potencializa o que já existe. Se não existe posicionamento, funil e inteligência comercial por trás, você só está pagando mais caro para ser ignorado mais rápido.
+A Metro Quadrado não é uma agência genérica. Somos um ecossistema de marketing imobiliário construído sobre três pilares:
+▸ Posicionamento: para você deixar de ser mais um e virar referência na sua região.
+▸ Funis de venda: para transformar atenção em atendimento e atendimento em contrato.
+▸ Inteligência Comercial: porque não nos interessa o quanto você paga por lead. Nos interessa o seu CAC.
+Se você é corretor, imobiliária ou construtora e quer vender com recorrência, autoridade e previsibilidade, clique no link e fale com um de nossos estrategistas.
+Learn More</p></details>
+    <a class="lib" href="https://www.facebook.com/ads/library/?id=1368673078668814" target="_blank" rel="noopener">Ver na Biblioteca · no ar desde 15 ago 2026 ↗</a>
+  </div>
+</article>
+  </div>
+</section>
+
+<section class="common">
+  <h2>O que as imagens têm em comum</h2>
+  <ol>
+    <li><b>O nicho é a maior palavra da arte.</b> “IMPLANTODONTISTA”, “DENTISTA”, “ADVOGADO”, “É DONO DE LOJA DE MÓVEIS?”, “Imobiliárias que lideram…”. Em 10 das 16 o nicho está no título, em destaque.</li>
+    <li><b>Um número concreto na própria imagem.</b> “100 contatos, 20 avaliações = 6 protocolos”, o placar de 250 leads até R$ 150 mil, “R$ 100.000 mensal”, R$ 197, R$ 99,99. O número está na arte, não só na legenda.</li>
+    <li><b>Dois estilos dominam.</b> Foto real escura (consultório, showroom, equipe, o próprio gestor) com texto branco por cima, ou cartaz de cor chapada com título gigante e lista de 3 a 4 itens com ícones (“Procura-se”, “Advogado”, Foco&Hype, Jet). Só uma usa foto de banco de imagem (Growth, “Domine o mercado de implantes”), e ela tem menos dias no ar que as artes de conta e de “procura-se” do mesmo anunciante.</li>
+    <li><b>Os carrosséis mais antigos não vendem nada.</b> O da Metro Quadrado (353 dias) e o do Guilherme (242 dias) são conteúdo útil para o nicho, com identidade visual forte, impulsionados para ganhar seguidor.</li>
+    <li><b>Quem dura testa várias artes ao mesmo tempo.</b> A Growth Odonto tem 8 imagens com mais de 60 dias para o mesmo nicho, a Potencializou roda duas artes com o mesmo texto e a Metro Quadrado roda a legenda do vídeo também em imagem.</li>
+  </ol>
+  <p class="note">Para o lote TR, que é todo de estáticos: os modelos mais próximos são o cartaz de cor chapada com o nicho em cima e uma conta simples na arte (“X contatos = Y vendas”), e a foto escura do lugar de trabalho do cliente com o nicho em letra grande.</p>
+</section>
+</div>
+
+<footer>Fonte: Biblioteca de Anúncios do Meta, anúncios ativos no Brasil. Dias no ar contados da data de início mostrada na própria biblioteca até 23/11/2026. Tempo no ar é sinal, não prova: agência pequena às vezes esquece anúncio ligado. Os vídeos e imagens são cópias para estudo, salvas em producao/anuncio-TR-trafego-direto/referencias-biblioteca/.</footer>
+</div>
+<script>
+(function(){
+  var tabs=[["todos",document.getElementById("t-todos"),document.getElementById("p-todos")],["imagens",document.getElementById("t-imagens"),document.getElementById("p-imagens")]];
+  function show(name){
+    if(name!=="imagens") name="todos";
+    tabs.forEach(function(t){var on=t[0]===name;t[1].setAttribute("aria-selected",on?"true":"false");t[1].tabIndex=on?0:-1;t[2].hidden=!on;});
+  }
+  tabs.forEach(function(t){t[1].addEventListener("click",function(){ if(location.hash!=="#"+t[0]) location.hash=t[0]; show(t[0]); });});
+  window.addEventListener("hashchange",function(){show(location.hash.slice(1));});
+  show(location.hash.slice(1));
+})();
+</script>
