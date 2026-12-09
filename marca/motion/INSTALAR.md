@@ -11,7 +11,7 @@ Nada aqui pede senha ou chave de API no chat. Cada pessoa entra na própria cont
 A pasta Pixel Media é um repositório Git. É isso que garante que os dois computadores usam **a mesma versão** do guia, dos modelos e das ferramentas. O OneDrive copia arquivos, mas não diz qual versão é a boa e cria conflito quando duas máquinas editam ao mesmo tempo.
 
 1. Instale o Git: `winget install Git.Git` (Mac: `brew install git`).
-2. Na máquina nova, baixe o repositório (o endereço é o do repositório privado da Pixel no GitHub):
+2. Na máquina nova, baixe o repositório (repositório privado da Pixel no GitHub: `Maufoy/Pixel.Media_OS`):
    ```powershell
    git clone <endereço-do-repositório> "$env:USERPROFILE\Documents\Pixel Media"
    ```

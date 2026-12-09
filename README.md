@@ -65,7 +65,7 @@ npm install -g agent-browser @anthropic-ai/claude-code
 **2. Baixar o repositório** (fora de pastas sincronizadas como OneDrive ou Dropbox: elas corrompem a pasta `.git`)
 
 ```powershell
-git clone https://github.com/Maufoy/pixelmedia-claude.os.git "$env:USERPROFILE\Documents\Pixel Media"
+git clone https://github.com/Maufoy/Pixel.Media_OS.git "$env:USERPROFILE\Documents\Pixel Media"
 ```
 
 **3. Kit de motion:** siga [`marca/motion/INSTALAR.md`](marca/motion/INSTALAR.md) (skill `motion-director`, HyperFrames, conta do Higgsfield, voz clonada). Termina com o `verificar.ps1` mostrando tudo OK.
