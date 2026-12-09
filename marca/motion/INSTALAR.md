@@ -13,7 +13,7 @@ A pasta Pixel Media é um repositório Git. É isso que garante que os dois comp
 1. Instale o Git: `winget install Git.Git` (Mac: `brew install git`).
 2. Na máquina nova, baixe o repositório (repositório privado da Pixel no GitHub: `Maufoy/Pixel.Media_OS`):
    ```powershell
-   git clone <endereço-do-repositório> "$env:USERPROFILE\Documents\Pixel Media"
+   git clone https://github.com/Maufoy/Pixel.Media_OS.git "$env:USERPROFILE\Documents\Pixel Media"
    ```
 3. Antes de começar um vídeo: `git pull` (pega o que mudou). Depois de aprovar uma mudança no kit: `git add`, `git commit` e `git push`.
 
