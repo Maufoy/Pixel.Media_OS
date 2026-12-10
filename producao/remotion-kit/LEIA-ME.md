@@ -16,6 +16,14 @@ npm run render         # gera out/E001.mp4
 npm run render:reels   # gera out/E001-Reels.mp4 (9:16)
 npm run render:pixel   # gera out/video.mp4 (motion da Pixel Media)
 ```
+
+### Som do motion da Pixel Media
+Os áudios não vão para o Git (regra `producao/**/*.wav`); gere de novo em cada máquina:
+```bash
+node ferramentas/gerar-sfx.mjs                       # efeitos sonoros (public/sfx/)
+python ferramentas/gerar-narracao.py pm_alex           # narração grátis com Kokoro (public/narracao/ e src/pixel-media/narracao.json)
+python ferramentas/gerar-trilha.py public/trilha/esperanca.wav   # trilha grátis com MusicGen
+```
 Para mudar valor, prefixo, rótulo e cores, edite as constantes no topo de `src/E001.tsx`.
 
 ## Efeito novo

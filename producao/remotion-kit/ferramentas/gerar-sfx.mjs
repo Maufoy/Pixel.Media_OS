@@ -32,7 +32,26 @@ const tone = (sec, f0, f1, decay, type = "sin") => {
 };
 const noise = (sec) => buf(sec).map(() => rnd());
 
+// reverb de sala grande (Schroeder: 4 pentes + 2 passa-tudo): dá o ar "de cinema"
+const reverb = (x, cauda = 1.6, molhado = 0.35) => {
+  const n = x.length + Math.round(cauda * SR), dry = new Float32Array(n); dry.set(x);
+  const wet = new Float32Array(n);
+  for (const [ms, g] of [[29.7, 0.84], [37.1, 0.83], [41.1, 0.82], [43.7, 0.81]]) {
+    const d = Math.round((ms / 1000) * SR), b = new Float32Array(n); let lp = 0;
+    for (let i = 0; i < n; i++) { const fb = i >= d ? b[i - d] : 0; lp = lp * 0.3 + fb * 0.7; b[i] = dry[i] + lp * g; wet[i] += b[i] * 0.25; }
+  }
+  let y = wet;
+  for (const [ms, g] of [[5.0, 0.7], [1.7, 0.7]]) {
+    const d = Math.round((ms / 1000) * SR), o = new Float32Array(n);
+    for (let i = 0; i < n; i++) { const xd = i >= d ? y[i - d] : 0, od = i >= d ? o[i - d] : 0; o[i] = -g * y[i] + xd + g * od; }
+    y = o;
+  }
+  return dry.map((v, i) => v * (1 - molhado) + y[i] * molhado);
+};
+const REVERB = { whoosh: 0.3, "whoosh-grande": 0.4, swish: 0.25, pop: 0.2, "pop-grave": 0.3, brilho: 0.45, sino: 0.4, impacto: 0.45, hit: 0.5, subida: 0.35, notificacao: 0.3, enviar: 0.3, erro: 0.25 };
+
 function wav(name, x) {
+  if (REVERB[name]) x = reverb(x, 1.6, REVERB[name]);
   x = norm(x);
   const n = x.length, b = Buffer.alloc(44 + n * 2);
   b.write("RIFF", 0); b.writeUInt32LE(36 + n * 2, 4); b.write("WAVE", 8); b.write("fmt ", 12);
@@ -93,7 +112,10 @@ wav("risco", (() => { const x = noise(0.3); const y = lowpass(highpass(x, 1800),
 wav("subida", (() => { const x = noise(0.9); const y = lowpass(x, (t) => 300 + 7000 * (t / 0.9) ** 2); return highpass(y, 150).map((v, i) => v * (i / x.length) ** 1.6); })());
 
 // impacto: grave caindo + ruído
-wav("impacto", mix(tone(1.0, 140, 40, 3.5).map((v) => v * 1.0), lowpass(noise(0.5), (t) => 2500 * Math.exp(-t * 8)).map((v, i) => v * 0.8 * Math.exp(-i / 5000))));
+wav("impacto", mix(tone(1.8, 120, 32, 1.8).map((v) => v * 1.0), lowpass(noise(0.5), (t) => 2500 * Math.exp(-t * 8)).map((v, i) => v * 0.8 * Math.exp(-i / 5000))));
+
+// hit de cinema: grave profundo + estalo de tambor
+wav("hit", mix(tone(1.4, 90, 38, 2.2), lowpass(noise(0.35), (t) => 4000 * Math.exp(-t * 14)).map((v, i) => v * 0.9 * Math.exp(-i / 2500)), tone(0.3, 180, 70, 12).map((v) => v * 0.6)));
 
 // notificação: duas notas
 wav("notificacao", (() => { const a = tone(0.5, 1319, 1319, 7), b = tone(0.5, 1760, 1760, 6); const x = buf(0.6); a.forEach((v, i) => (x[i] += v)); b.forEach((v, i) => { const j = i + Math.round(0.1 * SR); if (j < x.length) x[j] += v; }); return x; })());
