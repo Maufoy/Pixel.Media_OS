@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<!-- Pixel · VSL "Vídeos editados com IA" (animatic). Made with motion-director on HyperFrames. -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<link rel="stylesheet" href="assets/brand.css" />
+<link rel="stylesheet" href="assets/md.css" />
+<link rel="stylesheet" href="assets/md-world.css" />
+<link rel="stylesheet" href="assets/theme.css" />
+<script src="assets/beats.js"></script>
+<style>
+  html, body { width: 1080px; height: 1920px; margin: 0; }
+  #root { background: #F3F1EE; overflow: hidden; font-family: var(--font-body); color: #0A0909; }
+  /* papel com grade fina, igual aos styleframes */
+  .ground { position: absolute; inset: 0; background:
+      linear-gradient(rgba(10,9,9,.045) 2px, transparent 2px) 0 0/72px 72px,
+      linear-gradient(90deg, rgba(10,9,9,.045) 2px, transparent 2px) 0 0/72px 72px,
+      radial-gradient(1100px 900px at 50% 30%, #FFFFFF, transparent 70%), #F3F1EE; }
+  /* o pixel dourado da marca, fora de foco */
+  .px { position: absolute; width: 150px; height: 150px; border-radius: 27px; background: #C4962A; filter: blur(14px); opacity: .75; }
+  .px.s { width: 90px; height: 90px; border-radius: 16px; filter: blur(9px); }
+  .k { font-family: var(--font-display); font-weight: 800; letter-spacing:-.025em; line-height: 0.9; white-space: nowrap; }
+  .h { position: absolute; left: 90px; font-size: 150px; }
+  .gold { color: #C4962A; }
+  .grey { color: #6B6B6B; }
+  .card { position: absolute; background: #fff; border-radius: 34px; box-shadow: 0 50px 120px rgba(10,9,9,.18), 0 0 0 2px rgba(10,9,9,.05); }
+  .card::after, .btn::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    background: linear-gradient(105deg, transparent calc(var(--sheen, -40%) - 18%), rgba(255,255,255,.5) var(--sheen, -40%), transparent calc(var(--sheen, -40%) + 18%)); }
+  .dark { background: #141211; color: #F8F7F6; box-shadow: 0 60px 140px rgba(10,9,9,.35), 0 0 0 2px rgba(196,150,42,.35); }
+  .dark::after { background: linear-gradient(105deg, transparent calc(var(--sheen, -40%) - 18%), rgba(255,255,255,.14) var(--sheen, -40%), transparent calc(var(--sheen, -40%) + 18%)); }
+  .mono { font-family: Consolas, "Courier New", monospace; font-weight: 700; }
+  .ck { display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 12px; background: #C4962A; color: #0A0909; font-weight: 900; font-size: 38px; flex: none; }
+  .ck.off { background: transparent; box-shadow: inset 0 0 0 4px #C9C6C2; }
+  .row { display: flex; align-items: center; gap: 28px; }
+  .bub { background: #D9FDD3; border-radius: 22px; }
+  .tagp { position: absolute; left: 18px; top: 18px; background: #0A0909; color: #E4C98C; font: 800 26px var(--font-display); letter-spacing: .1em; text-transform: uppercase; padding: 10px 20px; border-radius: 999px; }
+  .pf { width: 380px; height: 500px; overflow: hidden; border: 8px solid #fff; }
+  .pf .vz { width: 100%; height: 100%; border-radius: 24px; overflow: hidden; }
+  .pf video, .scr video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .phone { position: absolute; left: 160px; top: 370px; width: 760px; height: 1250px; border-radius: 86px; background: #0A0909; padding: 22px; box-shadow: 0 60px 140px rgba(10,9,9,.35), 0 0 0 2px rgba(196,150,42,.35); }
+  .scr { position: relative; width: 100%; height: 100%; border-radius: 66px; overflow: hidden; background: #000; }
+  .scr .vz { position: absolute; inset: 0; }
+  .btn { position: absolute; left: 56px; right: 56px; height: 130px; border-radius: 999px; display: flex; align-items: center; justify-content: center; gap: 22px; font-size: 52px; font-weight: 800; overflow: hidden; }
+  .btn.ink { background: #0A0909; color: #F8F7F6; border-radius: 20px; }
+  .btn.gold-b { background: linear-gradient(180deg, #D9AE4B, #C4962A 60%, #A07820); color: #0A0909;
+    box-shadow: 0 26px 70px rgba(196,150,42,.45), inset 0 3px 0 rgba(255,255,255,.5); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="45" data-width="1080" data-height="1920" data-fps="30">
+
+  <audio id="score" data-start="0" data-duration="45" data-volume="1" src="assets/score.wav"></audio>
+
+  <div class="ground"></div>
+  <div class="px" id="pxA" style="right:-30px;top:170px"></div>
+  <div class="px s" id="pxB" style="left:50px;top:1560px"></div>
+  <div class="px s" id="pxC" style="left:-30px;top:520px;opacity:.5"></div>
+
+  <!-- mídia do portfólio fica fora das cenas: o renderer exige vídeo sem pai temporizado -->
+  <div id="pfw" style="position:absolute;inset:0;perspective:1600px">
+      <div class="card pf md-obj" id="p1" style="left:120px;top:640px"><div class="vz"><video id="v1" class="clip" data-start="12" data-duration="4.5" src="assets/shots/02-vila-equinocio-c-pagina-do-imovel.mp4" muted playsinline></video></div><div class="tagp">Imóveis</div></div>
+      <div class="card pf md-obj" id="p2" style="left:560px;top:600px"><div class="vz"><video id="v2" class="clip" data-start="12" data-duration="4.5" src="assets/shots/05-fisio-c-tratamentos.mp4" muted playsinline></video></div><div class="tagp">Saúde</div></div>
+      <div class="card pf md-obj" id="p3" style="left:140px;top:1130px"><div class="vz"><video id="v3" class="clip" data-start="12" data-duration="4.5" src="assets/shots/04-mare-b-kit-completo.mp4" muted playsinline></video></div><div class="tagp">Loja</div></div>
+      <div class="card pf md-obj" id="p4" style="left:580px;top:1100px"><div class="vz"><video id="v4" class="clip" data-start="12" data-duration="4.5" src="assets/shots/06-pororoca-a-sirene-pm.mp4" muted playsinline></video></div><div class="tagp">Cursos</div></div>
+  </div>
+  <div id="phw" style="position:absolute;inset:0;perspective:1600px">
+      <div class="phone md-obj" id="phone"><div class="scr"><div class="vz" id="ps1"><video id="v5" class="clip" data-start="16.5" data-duration="2.5" src="assets/shots/03-mapa-no-topo-c-top-3.mp4" muted playsinline></video></div><div class="vz" id="ps2"><video id="v6" class="clip" data-start="19" data-duration="2.5" src="assets/shots/07-atelie-mare-c-artes-profissionais.mp4" muted playsinline></video></div><div class="vz" id="ps3"><video id="v7" class="clip" data-start="21.5" data-duration="2.5" src="assets/shots/01-pixel-a-gancho-voce-quer.mp4" muted playsinline></video></div></div></div>
+  </div>
+
+  <!-- S1 · gancho (B0-B6): o quadro 0 já está cheio -->
+  <section id="s1" class="clip md-scene" data-start="0" data-duration="3">
+    <div class="md-world"><div data-layout-allow-overflow class="md-rig" id="s1-rig" style="transform-origin:540px 900px">
+      <div class="k md-line grey" id="s1-a" data-in="present@0" data-out="blur@B5.5" style="position:absolute;left:90px;top:300px;font-size:64px;letter-spacing:-.025em">Precisa postar vídeo para vender,</div>
+      <div class="k h md-line" id="s1-b" data-in="present@0" data-out="blur@B5.5" style="top:386px">mas não gosta</div>
+      <div class="k h md-line" id="s1-c" data-in="present@0" data-out="blur@B5.5" style="top:521px">de <span class="gold">gravar?</span></div>
+      <div class="card dark md-obj" id="cam" style="left:250px;top:830px;width:580px;height:820px;border-radius:60px;overflow:hidden">
+        <div style="position:absolute;inset:0;background:radial-gradient(400px 500px at 50% 40%,#3a3633,#151312)"></div>
+        <div style="position:absolute;left:50%;top:210px;width:260px;height:330px;margin-left:-130px;border:5px dashed rgba(255,255,255,.35);border-radius:50% 50% 46% 46%"></div>
+        <div class="mono" style="position:absolute;top:44px;width:100%;text-align:center;font-size:34px;color:#fff;opacity:.85"><span id="recdot" style="color:#FF3B30">●</span> 00:00</div>
+        <div id="rec" style="position:absolute;left:215px;top:600px;width:150px;height:150px;border-radius:50%;border:8px solid #fff;box-sizing:border-box;display:flex;align-items:center;justify-content:center">
+          <div style="width:104px;height:104px;border-radius:50%;background:#FF3B30;box-shadow:0 0 50px rgba(255,59,48,.7)"></div></div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- S2 · dor (B6-B12): caro, demora -->
+  <section id="s2" class="clip md-scene" data-start="3" data-duration="3">
+    <div class="md-world"><div data-layout-allow-overflow class="md-rig" id="s2-rig">
+      <div class="card md-obj" id="orc" style="zoom:1.2;left:33px;top:333px;width:640px;padding:46px;box-sizing:border-box">
+        <div style="font-size:30px;color:#6B6B6B;font-weight:700;letter-spacing:.06em;text-transform:uppercase">Orçamento</div>
+        <div class="k" style="font-size:52px;letter-spacing:-.025em;margin:8px 0 34px">Edição de vídeo</div>
+        <div style="display:grid;grid-template-columns:1fr auto;gap:22px 20px;font-size:36px;font-weight:600">
+          <span>Diária de gravação</span><span>R$ 1.500</span>
+          <span>Edição por vídeo</span><span>R$ 400 <small style="font-size:26px;color:#6B6B6B">x5</small></span>
+          <span>Prazo</span><span>15 dias</span>
+        </div>
+        <div style="height:2px;background:#E6E5E3;margin:34px 0 26px"></div>
+        <div style="display:flex;justify-content:space-between;font-size:44px;font-weight:800"><span>Total</span><span>R$ 3.500</span></div>
+      </div>
+      <div class="card md-obj" id="cal" style="zoom:1.2;left:575px;top:110px;width:320px;padding:26px;box-sizing:border-box">
+        <div style="font-size:28px;font-weight:800;margin-bottom:18px">Novembro</div>
+        <div id="days" style="display:grid;grid-template-columns:repeat(7,1fr);gap:8px"></div>
+      </div>
+      <div class="k h md-line" id="s2-caro" data-in="scale@B7" data-out="blur@B11.6" style="top:190px;font-size:170px">Caro.</div>
+      <div class="k h md-line gold" id="s2-dem" data-in="scale@B8.5" data-out="blur@B11.6" style="top:1130px;left:90px;font-size:170px">Demora.</div>
+    </div></div>
+  </section>
+
+  <!-- S3 · você manda (B12-B18): WhatsApp -->
+  <section id="s3" class="clip md-scene" data-start="6" data-duration="3">
+    <div class="md-world"><div data-layout-allow-overflow class="md-rig" id="s3-rig">
+      <div class="k h md-line" id="s3-a" data-in="words@B12.23" data-out="blur@B17.62" style="top:300px">Você</div>
+      <div class="k h md-line gold" id="s3-b" data-in="words@B12.6" data-out="blur@B17.62" style="top:435px">manda.</div>
+      <div class="card md-obj" id="chat" style="left:170px;top:610px;width:740px;height:740px;overflow:hidden;background:#EFEAE2">
+        <div style="background:#fff;height:130px;display:flex;align-items:center;gap:24px;padding:0 40px;box-shadow:0 2px 0 #E6E5E3">
+          <div style="width:78px;height:78px;border-radius:50%;background:#0A0909;display:flex;align-items:center;justify-content:center"><div style="width:34px;height:34px;border-radius:7px;background:#C4962A"></div></div>
+          <div><div style="font-size:38px;font-weight:800">Pixel Media</div><div style="font-size:26px;color:#25A35A;font-weight:600">online</div></div>
+        </div>
+        <div style="position:absolute;left:34px;right:34px;top:164px;display:flex;flex-direction:column;align-items:flex-end;gap:20px">
+          <div class="bub" id="b1" style="padding:18px;display:flex;gap:20px;align-items:center;width:460px;box-sizing:border-box">
+            <div style="width:96px;height:96px;border-radius:50%;background:#E0185E;color:#fff;font:italic 800 34px Georgia,serif;display:flex;align-items:center;justify-content:center">Maré</div>
+            <div><div style="font-size:32px;font-weight:700">logo.png</div><div style="font-size:24px;color:#6B6B6B">PNG · 240 KB</div></div>
+          </div>
+          <div class="bub" id="b2" style="padding:10px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;width:520px;box-sizing:border-box">
+            <img src="assets/shots/kit-1.png" style="width:100%;height:160px;object-fit:cover;border-radius:14px">
+            <img src="assets/shots/kit-2.png" style="width:100%;height:160px;object-fit:cover;border-radius:14px">
+            <img src="assets/shots/amigas.png" style="width:100%;height:160px;object-fit:cover;border-radius:14px">
+          </div>
+          <div class="bub" id="typing" style="padding:22px 30px;font-size:44px;color:#6B6B6B;letter-spacing:.2em">•••</div>
+          <div class="bub" id="b3" style="padding:22px 28px;font-size:36px;font-weight:600;max-width:560px;margin-top:-104px">Quero divulgar a promoção de fim de ano<span style="font-size:22px;color:#6B6B6B;margin-left:16px">14:02 ✓✓</span></div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- S4 · a gente monta (B18-B24): timeline -->
+  <section id="s4" class="clip md-scene" data-start="9" data-duration="3">
+    <div class="md-world"><div data-layout-allow-overflow class="md-rig" id="s4-rig">
+      <div class="k h md-line" id="s4-a" data-in="words@B18.23" data-out="blur@B23.62" style="top:300px">A gente</div>
+      <div class="k h md-line gold" id="s4-b" data-in="words@B18.75" data-out="blur@B23.62" style="top:435px">monta.</div>
+      <div class="card dark md-obj" id="tline" style="left:110px;top:600px;width:860px;padding:40px;box-sizing:border-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:30px">
+          <div style="display:flex;align-items:center;gap:16px;font-size:30px;font-weight:800"><div style="width:30px;height:30px;border-radius:7px;background:#C4962A"></div>Pixel · edição</div>
+          <div class="mono" style="font-size:26px;color:#8C8984">mare-promo.mp4</div>
+        </div>
+        <div style="display:flex;gap:30px;margin-bottom:34px">
+          <img id="prev" src="assets/shots/a-kit.jpg" style="width:150px;height:230px;object-fit:cover;border-radius:18px;box-shadow:0 0 0 3px #C4962A">
+          <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px">
+            <div id="rlab" style="font-size:26px;color:#8C8984;font-weight:700">renderizando</div>
+            <div style="font-size:96px;font-weight:800;letter-spacing:-.025em"><span id="pct" style="display:inline-block">0</span><span style="color:#C4962A;margin-left:14px">%</span></div>
+            <div style="height:16px;border-radius:9px;background:#2A2725;overflow:hidden"><div id="bar" style="width:100%;height:100%;border-radius:9px;background:linear-gradient(90deg,#8A6618,#D3A73F);transform-origin:0 50%;transform:scaleX(0)"></div></div>
+          </div>
+        </div>
+        <div id="tracks" style="position:relative">
+          <div class="mono" style="display:flex;justify-content:space-between;font-size:20px;color:#6B6B6B;margin:0 0 12px 170px"><span>00:00</span><span>00:15</span><span>00:30</span><span>00:45</span></div>
+          <div id="head" style="position:absolute;left:170px;top:0;bottom:-6px;width:4px;background:#F8F7F6;border-radius:2px;z-index:2"></div>
+        </div>
+      </div>
+      <svg class="md-obj" id="arrow4" style="left:0;top:0;opacity:0;filter:drop-shadow(0 10px 18px rgba(0,0,0,.35))" width="86" height="86" viewBox="0 0 24 24"><path d="M4 2l15 9.5-6.5 1.2 3.8 7.4-2.8 1.4-3.8-7.4L5 18.4z" fill="#fff" stroke="#0A0909" stroke-width="1.4" stroke-linejoin="round"/></svg>
+    </div></div>
+  </section>
+
+  <!-- S5 · olha o que sai (B24-B48): portfólio -->
+  <section id="s5" class="clip md-scene" data-start="12" data-duration="4.5">
+    <div class="md-world"><div data-layout-allow-overflow class="md-rig" id="s5-rig">
+      <div class="k h md-line" id="s5-a" data-in="words@B24.18" data-out="blur@B32.6" style="top:280px">Olha o</div>
+      <div class="k h md-line" id="s5-b" data-in="words@B24.7" data-out="blur@B32.6" style="top:415px">que <span class="gold">sai.</span></div>
+    </div></div>
+  </section>
+
+  <!-- S5b · mais 3 vídeos, um por vez no celular (B33-B48) -->
+  <section id="s5b" class="clip md-scene" data-start="16.5" data-duration="7.5">
+    <div class="md-world"><div data-layout-allow-overflow class="md-rig" id="s5b-rig">
+      <div class="k md-line" id="s5b-t1" data-in="scale@B33" data-out="blur@B47.33" style="position:absolute;left:0;right:0;text-align:center;top:150px;font-size:96px">Vídeos de exemplo<span class="gold">.</span></div>
+    </div></div>
+  </section>
+
+  <!-- S6 · IA + humanos (B48-B55) -->
+  <section id="s6" class="clip md-scene" data-start="24" data-duration="3.5">
+    <div class="md-world"><div data-layout-allow-overflow class="md-rig" id="s6-rig">
+      <div class="k h md-line" id="s6-a" data-in="words@B48.23" data-out="blur@B54.42" style="top:300px;font-size:118px">Editado com IA.</div>
+      <div class="k h md-line grey" id="s6-b" data-in="words@B49.87" data-out="blur@B54.42" style="top:406px;font-size:118px">Dirigido por</div>
+      <div class="k h md-line gold" id="s6-c" data-in="scale@B51.03" data-out="blur@B54.42" style="top:512px;font-size:118px">humanos.</div>
+      <div class="card md-obj" id="chk" style="left:190px;top:900px;width:700px;padding:50px 56px;box-sizing:border-box">
+        <div style="font-size:28px;color:#6B6B6B;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:30px">Cada vídeo passa por</div>
+        <div class="k" style="display:flex;flex-direction:column;gap:30px;font-size:50px;letter-spacing:-.02em">
+          <div class="row"><span class="ck off" id="c1"><span class="ckm" id="m1">✓</span></span>Roteiro</div>
+          <div class="row"><span class="ck off" id="c2"><span class="ckm" id="m2">✓</span></span>Cenas em motion</div>
+          <div class="row"><span class="ck off" id="c3"><span class="ckm" id="m3">✓</span></span>Revisão</div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- S7 · oferta (B55-B71): o cartão de entrega enche e vira o preço -->
+  <section id="s7" class="clip md-scene" data-start="27.5" data-duration="8">
+    <div class="md-world"><div data-layout-allow-overflow class="md-rig" id="s7-rig">
+      <div class="card md-obj" id="deal" style="left:120px;top:290px;width:840px;height:1000px;padding:50px 56px;box-sizing:border-box">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div style="display:flex;align-items:center;gap:16px;font-size:32px;font-weight:800"><div style="width:30px;height:30px;border-radius:7px;background:#C4962A"></div>Pixel · entrega</div>
+          <div id="done" style="font-size:30px;font-weight:800;color:#C4962A;opacity:0">100% ✓</div>
+        </div>
+        <div class="mono" style="font-size:24px;color:#6B6B6B;margin:12px 0 14px">5 vídeos em motion design</div>
+        <div style="height:10px;border-radius:5px;background:#EEECE9;overflow:hidden"><div id="dbar" style="height:100%;background:linear-gradient(90deg,#8A6618,#D3A73F);transform-origin:0 50%;transform:scaleX(0)"></div></div>
+        <div class="k md-line" id="s7-price" data-in="scale@B56.78" data-out="blur@B71" style="letter-spacing:-.025em;line-height:1;margin:30px 0 10px;font-size:220px;color:#C4962A;display:inline-block"><span style="font-size:96px;vertical-align:top;letter-spacing:-.025em;margin-right:10px">R$</span>499</div>
+        <div class="md-line" id="s7-pill" data-in="scale@B63" data-out="blur@B71" style="width:fit-content;background:#0A0909;color:#F8F7F6;font-size:36px;font-weight:800;padding:12px 26px;border-radius:12px;margin-bottom:34px">menos de R$100 por vídeo</div>
+        <div style="display:flex;flex-direction:column;gap:22px;font-size:40px;font-weight:700;letter-spacing:-.01em">
+          <div class="row md-line" id="s7-i1" data-in="wipe@B58.11" data-out="blur@B71" style="gap:24px"><span class="ck" style="width:48px;height:48px;font-size:32px">✓</span>5 vídeos de até 1 minuto</div>
+          <div class="row md-line" id="s7-i2" data-in="wipe@B60.33" data-out="blur@B71" style="gap:24px"><span class="ck" style="width:48px;height:48px;font-size:32px">✓</span>Prontos em 3 dias úteis</div>
+          <div class="row md-line" id="s7-i3" data-in="wipe@B62.11" data-out="blur@B71" style="gap:24px"><span class="ck" style="width:48px;height:48px;font-size:32px">✓</span>1 ajuste por vídeo</div>
+        </div>
+        <div class="md-line" id="s7-parc" data-in="words@B65.22" data-out="blur@B71" style="font-size:34px;color:#6B6B6B;font-weight:600;margin-top:30px">ou em até 3x no cartão</div>
+        <div class="btn ink md-obj" id="btnA" style="bottom:50px">Entregar</div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- S8 · CTA (B71-B78): o mesmo cartão; Entregar vira Chama no WhatsApp -->
+  <section id="s8" class="clip md-scene" data-start="35.5" data-duration="3.5">
+    <div class="md-world"><div data-layout-allow-overflow class="md-rig" id="s8-rig">
+      <img class="md-obj" id="logo" src="assets/logo.svg" alt="Pixel Media" style="left:320px;top:150px;width:440px;opacity:0" />
+      <div class="card md-obj" id="deal2" style="left:120px;top:290px;width:840px;height:1000px;padding:50px 56px;box-sizing:border-box">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div style="display:flex;align-items:center;gap:16px;font-size:32px;font-weight:800"><div style="width:30px;height:30px;border-radius:7px;background:#C4962A"></div>Pixel · entrega</div>
+          <div id="done2" style="font-size:30px;font-weight:800;color:#C4962A">100% ✓</div>
+        </div>
+        <div class="mono" style="font-size:24px;color:#6B6B6B;margin:12px 0 14px">5 vídeos em motion design</div>
+        <div style="height:10px;border-radius:5px;background:#EEECE9;overflow:hidden"><div id="dbar2" style="height:100%;background:linear-gradient(90deg,#8A6618,#D3A73F)"></div></div>
+        <div class="k md-line" id="s8-price" data-in="present@B71" data-out="end" style="letter-spacing:-.025em;line-height:1;margin:30px 0 10px;font-size:220px;color:#C4962A;display:inline-block"><span style="font-size:96px;vertical-align:top;letter-spacing:-.025em;margin-right:10px">R$</span>499</div>
+        <div class="md-line" id="s8-pill" data-in="present@B71" data-out="end" style="width:fit-content;background:#0A0909;color:#F8F7F6;font-size:36px;font-weight:800;padding:12px 26px;border-radius:12px;margin-bottom:34px">menos de R$100 por vídeo</div>
+        <div style="display:flex;flex-direction:column;gap:22px;font-size:40px;font-weight:700;letter-spacing:-.01em">
+          <div class="row md-line" id="s8-i1" data-in="present@B71" data-out="end" style="gap:24px"><span class="ck" style="width:48px;height:48px;font-size:32px">✓</span>5 vídeos de até 1 minuto</div>
+          <div class="row md-line" id="s8-i2" data-in="present@B71" data-out="end" style="gap:24px"><span class="ck" style="width:48px;height:48px;font-size:32px">✓</span>Prontos em 3 dias úteis</div>
+          <div class="row md-line" id="s8-i3" data-in="present@B71" data-out="end" style="gap:24px"><span class="ck" style="width:48px;height:48px;font-size:32px">✓</span>1 ajuste por vídeo</div>
+        </div>
+        <div class="md-line" id="s8-parc" data-in="present@B71" data-out="end" style="font-size:34px;color:#6B6B6B;font-weight:600;margin-top:30px">ou em até 3x no cartão</div>
+        <div class="btn ink md-obj" id="btnA2" style="bottom:50px">Entregar</div>
+        <div class="btn gold-b md-obj" id="btnB2" style="bottom:50px;opacity:0">
+          <svg width="58" height="58" viewBox="0 0 24 24"><path fill="#0A0909" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.8-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
+          <span>Chama no WhatsApp</span></div>
+      </div>
+      <svg class="md-obj" id="hand" style="left:0;top:0;opacity:0;filter:drop-shadow(0 10px 18px rgba(0,0,0,.35))" width="96" height="96" viewBox="0 0 24 24"><path d="M9 11V4.5a1.5 1.5 0 0 1 3 0V10l.1-.9a1.5 1.5 0 0 1 3 .3v1.1a1.5 1.5 0 0 1 3 .2v1.2a1.5 1.5 0 0 1 3 .4V17a5 5 0 0 1-5 5h-2.6a5 5 0 0 1-4-2l-3.9-5.2a1.5 1.5 0 0 1 2.3-1.9L9 14.5Z" fill="#fff" stroke="#0A0909" stroke-width="1.3" stroke-linejoin="round"/></svg>
+    </div></div>
+  </section>
+
+  <div id="flash" style="position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none"></div>
+  <div class="md-grain"></div>
+</div>
+<script src="assets/md.js"></script>
+<script src="assets/theme.js"></script>
+<script>
+  /* ---------- montagem do DOM (determinística) ---------- */
+  const days = document.getElementById("days"), DAYS = [];
+  for (let i = 1; i <= 28; i++) {
+    days.insertAdjacentHTML("beforeend", `<div style="position:relative;height:38px;border-radius:7px;box-shadow:inset 0 0 0 2px #E6E5E3;font:700 17px var(--font-body);color:#8C8984;display:flex;align-items:center;justify-content:center">${i}<i id="dx${i}" style="position:absolute;left:6px;right:6px;top:18px;height:3px;background:#C4962A;transform-origin:0 50%;transform:scaleX(0)"></i></div>`);
+    if (i <= 19) DAYS.push(`#dx${i}`);
+  }
+  const TR = [["ROTEIRO", [[0, 100]]], ["CENAS", [[0, 22], [23, 48], [49, 73], [74, 100]]], ["TEXTO", [[4, 30], [34, 60], [64, 90]]], ["TRILHA", [[0, 58]]]];
+  const tracks = document.getElementById("tracks"), BLOCKS = [];
+  TR.forEach(([n, bs], ti) => {
+    const blocks = bs.map(([a, b], bi) => { BLOCKS.push({ id: `#tb${ti}_${bi}`, ti, bi }); return `<div id="tb${ti}_${bi}" style="position:absolute;left:${a}%;width:${b - a - 0.6}%;top:0;bottom:0;border-radius:10px;transform-origin:0 50%;background:${n == "TRILHA" ? "repeating-linear-gradient(90deg,#C4962A 0 4px,transparent 4px 9px)" : "linear-gradient(180deg,#D9AE4B,#A07820)"};opacity:${n == "TRILHA" ? 0.8 : 1}"></div>`; }).join("");
+    tracks.insertAdjacentHTML("beforeend", `<div style="display:flex;align-items:center;height:74px;margin-bottom:12px"><div style="width:170px;font:800 24px var(--font-display);letter-spacing:.06em;color:#C9C6C2">${n}</div><div style="position:relative;flex:1;height:58px;border-radius:10px;background:#1F1C1A">${blocks}</div></div>`);
+  });
+
+  const tl = gsap.timeline({ paused: true });
+  MD.lines(tl);
+  const T = MD.t, END = 39;
+
+  /* ---------- o fundo: os pixels da marca derivam o filme inteiro ---------- */
+  tl.fromTo("#pxA", { x: 0, y: 0, rotation: 16 }, { x: -120, y: 260, rotation: 28, duration: END, ease: "none" }, 0);
+  tl.fromTo("#pxB", { x: 0, y: 0, rotation: -10 }, { x: 160, y: -220, rotation: 8, duration: END, ease: "none" }, 0);
+  tl.fromTo("#pxC", { x: 0, y: 0, rotation: 30 }, { x: 90, y: 340, rotation: 18, duration: END, ease: "none" }, 0);
+  const out = (rig, at, o = {}) => tl.to(rig, { scale: o.scale ?? 1.25, opacity: 0, filter: "blur(16px)", duration: 0.4, ease: "power3.in" }, T(at) - 0.4);
+
+  /* ---------- S1 · gancho ---------- */
+  tl.fromTo("#cam", { rotationX: 14, rotationY: -12, rotationZ: 2 }, { rotationX: 6, rotationY: 8, rotationZ: -1, duration: 3, ease: "sine.inOut" }, 0);
+  ["B1", "B2", "B3"].forEach((b) => { tl.fromTo("#rec", { scale: 1.12 }, { scale: 1, duration: 0.3, ease: "expo.out", immediateRender: false }, T(b)); tl.fromTo("#recdot", { opacity: 0.2 }, { opacity: 1, duration: 0.25, immediateRender: false }, T(b)); });
+  [0, 1, 2, 3, 4, 5].forEach((i) => tl.to("#rec", { x: i % 2 ? -10 : 10, duration: 0.05, ease: "none" }, T("B4") + i * 0.05));
+  tl.to("#rec", { x: 0, scale: 0, opacity: 0, duration: 0.3, ease: "back.in(2)" }, T("B4.6"));
+  MD.punch(tl, "#s1-rig", "B4.6", 0.03);
+  out("#s1-rig", "B6", { scale: 1.6 });
+
+  /* ---------- S2 · dor ---------- */
+  MD.fly(tl, "#orc", "B6", { z: -1000, y: 160, rx: 24, ry: -10, dur: 0.75 });
+  MD.fly(tl, "#cal", "B6.6", { z: -900, y: 200, rx: 20, ry: 12, dur: 0.75 });
+  tl.fromTo("#orc", { rotationY: 12, rotationZ: -2 }, { rotationY: 4, rotationZ: 0, duration: 2.4, ease: "sine.inOut", immediateRender: false }, T("B7.5"));
+  tl.fromTo("#cal", { rotationZ: 0 }, { rotationZ: 5, duration: 0.4, ease: "power2.out", immediateRender: false }, T("B7.9"));
+  MD.stamp(tl, "#s2-caro", T("B7.2"), 0.2);
+  MD.stamp(tl, "#s2-dem", T("B8.7"), 0.2);
+  MD.punch(tl, "#s2-rig", "B7", 0.04);
+  MD.punch(tl, "#s2-rig", "B8.5", 0.04);
+  DAYS.forEach((d, i) => tl.to(d, { scaleX: 1, duration: 0.12, ease: "power2.out" }, T("B8.6") + i * 0.1));
+  MD.whip(tl, "#s2-rig", "#s3-rig", "B12", 1);
+
+  /* ---------- S3 · você manda ---------- */
+  MD.fly(tl, "#chat", "B12", { z: -900, y: 200, rx: 20, ry: -14, dur: 0.8 });
+  tl.fromTo("#chat", { rotationX: 14, rotationY: -12 }, { rotationX: 6, rotationY: -4, duration: 3.4, ease: "sine.inOut", immediateRender: false }, T("B12.6"));
+  [["#b1", "B13.5"], ["#b2", "B14.48"], ["#b3", "B15.6"]].forEach(([b, at]) => {
+    tl.fromTo(b, { opacity: 0, scale: 0.6, y: 40, transformOrigin: "100% 100%" }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(2)" }, T(at));
+  });
+  tl.fromTo("#typing", { opacity: 0, scale: 0.6, transformOrigin: "100% 100%" }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, T("B15.08"));
+  tl.to("#typing", { opacity: 0, duration: 0.12 }, T("B15.6") - 0.05);
+  MD.sweep(tl, "#chat", "B16.5", 0.9);
+  MD.zoomThrough(tl, "#s3-rig", "#s4-rig", "B18", "540px 1100px");
+
+  /* ---------- S4 · a gente monta ---------- */
+  MD.fly(tl, "#tline", "B18", { z: -900, y: 180, rx: 22, ry: 14, dur: 0.8 });
+  tl.fromTo("#tline", { rotationX: 12, rotationY: 14, rotationZ: -2 }, { rotationX: 4, rotationY: 4, rotationZ: 0, duration: 3.3, ease: "sine.inOut", immediateRender: false }, T("B18.6"));
+  BLOCKS.forEach((b) => tl.fromTo(b.id, { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: "power3.out" }, T("B18.75") + b.ti * 0.35 + b.bi * 0.07));
+  tl.fromTo("#head", { x: 0 }, { x: 560, duration: 2.2, ease: "none" }, T("B18.75"));
+  const P = { v: 0 }, pct = document.getElementById("pct");
+  tl.fromTo(P, { v: 0 }, { v: 100, duration: 2, ease: "power1.inOut", onUpdate() { pct.textContent = Math.round(P.v); } }, T("B19.12"));
+  tl.fromTo("#bar", { scaleX: 0 }, { scaleX: 1, duration: 2, ease: "power1.inOut" }, T("B19.12"));
+  tl.fromTo("#rlab", { color: "#8C8984" }, { color: "#C4962A", duration: 0.2, immediateRender: false }, T("B23.55"));
+  MD.stamp(tl, "#pct", T("B23.62"), 0.15);
+  MD.sweep(tl, "#tline", "B23.55", 0.7);
+  MD.cursor(tl, "#arrow4", [{ at: "B19.88", x: 1100, y: 1700 }, { at: "B21", x: 780, y: 1440, dur: 0.6 }, { at: "B22.5", x: 840, y: 1500, dur: 0.8 }]);
+  tl.to("#arrow4", { opacity: 0, duration: 0.2 }, T("B23.55"));
+  MD.whip(tl, "#s4-rig", "#s5-rig", "B24", 1);
+
+  /* ---------- S5 · olha o que sai: um cartão por nicho falado ---------- */
+  [["#p1", "B24.88", -6, -380], ["#p2", "B26.19", 5, 380], ["#p3", "B27.5", 4, -380], ["#p4", "B28.81", -5, 380]].forEach(([p, at, r, x]) => {
+    tl.fromTo(p, { z: -900, x, y: 120, rotation: r * 3, rotationY: x > 0 ? -40 : 40, opacity: 0, filter: "blur(14px)" },
+      { z: 0, x: 0, y: 0, rotation: r, rotationY: 0, opacity: 1, filter: "blur(0px)", duration: 0.7, ease: "expo.out" }, T(at));
+    MD.sweep(tl, p, at + "+0.35", 0.7);
+    tl.fromTo(p + " .vz", { scale: 1.12 }, { scale: 1, duration: 2.5, ease: "sine.out", immediateRender: false }, T(at));
+  });
+  tl.fromTo(["#s5-rig", "#pfw"], { scale: 1 }, { scale: 0.95, duration: 3, ease: "sine.inOut", immediateRender: false }, T("B29.69"));
+  tl.to("#pfw", { xPercent: -70, opacity: 0, filter: "blur(16px)", duration: 0.35, ease: "power3.in" }, T("B33") - 0.3);
+  tl.fromTo("#phw", { xPercent: 70, opacity: 0, filter: "blur(16px)" }, { xPercent: 0, opacity: 1, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, T("B33"));
+  MD.whip(tl, "#s5-rig", "#s5b-rig", "B33", 1);
+
+  /* ---------- S5b · celular: um vídeo por vez, cada um entra empurrando o anterior ---------- */
+  tl.fromTo("#phone", { rotationY: -14, rotationX: 8 }, { rotationY: 6, rotationX: 2, duration: 7.5, ease: "sine.inOut" }, T("B33"));
+  ["#ps2", "#ps3"].forEach((v, i) => {
+    const at = T(i ? "B43" : "B38");
+    tl.fromTo(v, { xPercent: 100 }, { xPercent: 0, duration: 0.35, ease: "expo.out" }, at);
+    MD.punch(tl, "#phone", i ? "B43" : "B38", 0.03);
+  });
+  out("#s5b-rig", "B48", { scale: 0.8 });
+  out("#phw", "B48", { scale: 0.8 });
+
+  /* ---------- S6 · IA + humanos ---------- */
+  /* a cena nunca para: a câmera sobe devagar e o checklist chega cedo (antes ficava 0,6s parado e parecia travado) */
+  tl.fromTo("#s6-rig", { y: 50 }, { y: -40, duration: 3.5, ease: "none" }, T("B48"));
+  MD.fly(tl, "#chk", "B49.4", { z: -800, y: 200, rx: 20, ry: 12, dur: 0.75 });
+  tl.fromTo("#chk", { rotationX: 10, rotationY: 14, rotationZ: -2 }, { rotationX: 4, rotationY: 4, rotationZ: 0, duration: 3, ease: "sine.inOut", immediateRender: false }, T("B50.2"));
+  [["#m1", "#c1", "B52.67"], ["#m2", "#c2", "B53.25"], ["#m3", "#c3", "B53.83"]].forEach(([m, c, at]) => {
+    tl.fromTo(m, { opacity: 0 }, { opacity: 1, duration: 0.1 }, T(at));
+    tl.fromTo(c, { backgroundColor: "rgba(196,150,42,0)" }, { backgroundColor: "rgba(196,150,42,1)", duration: 0.15 }, T(at));
+    tl.fromTo(c, { scale: 1.35 }, { scale: 1, duration: 0.35, ease: "back.out(3)", immediateRender: false }, T(at));
+  });
+  MD.punch(tl, "#s6-rig", "B51.03", 0.04);
+  out("#s6-rig", "B55", { scale: 1.3 });
+
+  /* ---------- S7 · oferta: o cartão enche e vira o preço ---------- */
+  MD.fly(tl, "#deal", "B55", { z: -1000, y: 220, rx: 24, dur: 0.7 });
+  tl.fromTo("#dbar", { scaleX: 0 }, { scaleX: 1, duration: 1.0, ease: "power2.inOut" }, T("B55.53"));
+  tl.fromTo("#done", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.5)" }, T("B56.78") - 0.1);
+  /* o momento assinatura: R$499 carimba junto com a fala */
+  tl.fromTo("#flash", { opacity: 0 }, { opacity: 0.6, duration: 0.06, yoyo: true, repeat: 1, ease: "power2.out" }, T("preco") - 0.03);
+  MD.stamp(tl, "#s7-price", T("preco") + 0.05, 0.18);
+  MD.punch(tl, "#s7-rig", "preco", 0.05);
+  /* o preço respira até o corte e volta a 1 antes do CTA, que repete o cartão parado */
+  tl.to("#s7-price", { scale: 1.04, duration: 1.6, yoyo: true, repeat: 3, ease: "sine.inOut" }, T("B58"));
+  MD.sweep(tl, "#deal", "B57.31", 0.9);
+  tl.fromTo("#deal", { rotationX: 6, rotationY: -6 }, { rotationX: 2, rotationY: 4, duration: 7, ease: "sine.inOut", immediateRender: false }, T("B57.67"));
+  tl.fromTo("#s7-price", { scale: 1 }, { scale: 1.025, duration: 1, ease: "sine.inOut", yoyo: true, repeat: 3, immediateRender: false }, T("B66.56"));
+  MD.punch(tl, "#s7-pill", "B63.18", 0.06);
+
+  tl.to("#deal", { rotationX: 0, rotationY: 0, duration: 0.5, ease: "power2.out" }, T("B70.56"));
+
+  /* ---------- S8 · CTA: Entregar vira Chama no WhatsApp ---------- */
+  tl.to("#btnA2", { rotationX: 90, opacity: 0, duration: 0.22, ease: "power2.in" }, T("B71.22"));
+  tl.fromTo("#btnB2", { rotationX: -90, opacity: 0 }, { rotationX: 0, opacity: 1, duration: 0.35, ease: "back.out(2)" }, T("B71.22") + 0.2);
+  tl.fromTo("#logo", { y: -40, opacity: 0, filter: "blur(10px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, T("B71.75"));
+  MD.cursor(tl, "#hand", [{ at: "B72.12", x: 1120, y: 1600 }, { at: "B73.25", x: 860, y: 1185, click: true, dur: 0.6 }]);
+  tl.fromTo("#btnB2", { scale: 1 }, { scale: 0.95, duration: 0.09, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, T("B73.25"));
+  MD.sweep(tl, "#btnB2", "B73.47", 0.8);
+  ["B74", "B74.75", "B75.5"].forEach((b) => MD.punch(tl, "#btnB2", b, 0.035));
+  tl.to("#hand", { x: 900, y: 1400, opacity: 0, duration: 0.4, ease: "power2.in" }, T("B75.12"));
+
+  MD.finish(tl);
+  window.__timelines = window.__timelines || {};
+  window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

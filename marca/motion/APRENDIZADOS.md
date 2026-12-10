@@ -24,3 +24,4 @@ Formato: **data · vídeo · aprovado/reprovado:** o quê. Por quê. O que fazer
 ## Processo
 - nov/2026 · Vendômetro · aprovado: capturar telas reais do quiz limpando o `sessionStorage` (`vm_estado`) antes de cada captura. Senão a resposta anterior aparece.
 - dez/2026 · VSL oferta · aprovado: quando só o final muda, manter as cenas 1 a 7 idênticas e remapear os tempos (`remapear-tempos.py`), em vez de refazer o filme.
+- dez/2026 · 01b, 05b e 06b · aprovado: para trocar só o final de vídeos já prontos, renderizar o final uma vez (8,6 s), emendar no último quadro limpo com fusão de 0,25 s e refazer a trilha inteira (música esticada em 4 compassos depois do corte, voz e efeitos do próprio vídeo) com o `mixar.ps1`. Scripts em `producao/videos/2026-12-09-final-oferta/ferramentas/`.

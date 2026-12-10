@@ -1,0 +1,64 @@
+{
+  "title": "Pixel · final da oferta (R$299, 10 primeiros) para os vídeos 01, 05 e 06",
+  "bpm": 120,
+  "bars": 5,
+  "maxLength": 9,
+  "beatsPerBar": 4,
+  "tail": 1,
+  "length": 8.6,
+  "vibe": "clean minimal SaaS explainer",
+  "key": "livre",
+  "signature": "o R$499 é riscado e o R$299 carimba em dourado no 'por' da fala",
+  "cues": {
+    "preco": "B3.5",
+    "vagas": "B7",
+    "cta": "B11.2"
+  },
+  "sections": [
+    {
+      "name": "oferta",
+      "from": "B0",
+      "to": "B11.2",
+      "energy": 0.9
+    },
+    {
+      "name": "cta",
+      "from": "B11.2",
+      "to": "B17.2",
+      "energy": 0.6
+    }
+  ],
+  "shots": [
+    {
+      "id": "s7",
+      "from": "B0",
+      "to": "B7",
+      "vo": "De quatrocentos e noventa e nove por duzentos e noventa e nove reais. Cinco vídeos em motion design, prontos em três dias úteis. Menos de sessenta reais por vídeo.",
+      "screen": "fundo off-white; cartão de entrega 'Pixel · 5 vídeos' enche e vira R$499; faixa preta 'OFERTA DE LANÇAMENTO' no topo do cartão; o R$499 é riscado, encolhe e fica cinza, e o R$299 carimba grande em dourado; itens ✓ 5 vídeos em motion design ✓ pronto em 3 dias úteis ✓ 1 ajuste por vídeo; 'R$59,80 por vídeo'; 'em até 3x no cartão' (sem valor de parcela)",
+      "motion": "barra enche B59 a B59.6; R$499 aparece em B59.6; traço risca o R$499 e R$299 carimba em B62.1 (no 'por', cue preco); faixa OFERTA cai em B62.6; itens em wipe B65.5, B68.9, B70.5; 'R$59,80 por vídeo' sobe em B72; parcelamento em B74",
+      "sound": "ding no 100%, risco seco no traço, impacto no R$299, pop em cada item",
+      "voSeconds": 7.93
+    },
+    {
+      "id": "s7b",
+      "from": "B7",
+      "to": "B11.2",
+      "vo": "Mas é só para os dez primeiros clientes.",
+      "screen": "tela nova: 'Só para os' + '10 primeiros' (dourado) + 'clientes' no topo; embaixo, grade 5x2 de quadradinhos no formato do pixel da marca, contorno cinza, e o número 10 grande ao lado; nenhum aparece como vendido",
+      "motion": "o cartão sai para cima em B76; título palavra por palavra no tempo da fala (B76.2); os 10 pixels acendem em dourado um por meia batida de B77.5 a B82; punch na grade em B82",
+      "sound": "tick grave em cada pixel, hit no décimo",
+      "voSeconds": 1.85
+    },
+    {
+      "id": "s8",
+      "from": "B11.2",
+      "to": "B17.2",
+      "vo": "Toca no botão e garante a sua vaga no WhatsApp.",
+      "screen": "cartão volta: R$499 riscado pequeno + R$299 dourado; 'oferta para os 10 primeiros' acima do botão; botão 'Chama no WhatsApp' dourado com ícone; logo da Pixel acima",
+      "motion": "cartão sobe em B83; botão vira com flip em B83.6; logo entra em B84; cursor entra e clica em B85.5, botão afunda; último segundo parado para servir de capa",
+      "sound": "click no botão, brilho curto no sweep",
+      "voSeconds": 1.96
+    }
+  ],
+  "sfx": []
+}

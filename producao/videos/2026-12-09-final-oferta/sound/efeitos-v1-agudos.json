@@ -1,0 +1,197 @@
+{
+ "duracao": 36,
+ "pasta": "sfx",
+ "cues": [
+  {
+   "arquivo": "beep.mp3",
+   "at": 0.5,
+   "ganho": 0.3
+  },
+  {
+   "arquivo": "beep.mp3",
+   "at": 1.0,
+   "ganho": 0.3
+  },
+  {
+   "arquivo": "beep.mp3",
+   "at": 1.5,
+   "ganho": 0.3
+  },
+  {
+   "arquivo": "pop.mp3",
+   "at": 2.3,
+   "ganho": 0.45
+  },
+  {
+   "arquivo": "whoosh.mp3",
+   "at": 3.0,
+   "ganho": 0.5
+  },
+  {
+   "arquivo": "hit.mp3",
+   "at": 3.6,
+   "ganho": 0.7
+  },
+  {
+   "arquivo": "hit.mp3",
+   "at": 4.35,
+   "ganho": 0.7
+  },
+  {
+   "arquivo": "whoosh.mp3",
+   "at": 6.0,
+   "ganho": 0.5
+  },
+  {
+   "arquivo": "pop.mp3",
+   "at": 6.75,
+   "ganho": 0.45
+  },
+  {
+   "arquivo": "pop.mp3",
+   "at": 7.24,
+   "ganho": 0.45
+  },
+  {
+   "arquivo": "pop.mp3",
+   "at": 7.8,
+   "ganho": 0.45
+  },
+  {
+   "arquivo": "whoosh.mp3",
+   "at": 9.0,
+   "ganho": 0.5
+  },
+  {
+   "arquivo": "ding.mp3",
+   "at": 11.81,
+   "ganho": 0.5
+  },
+  {
+   "arquivo": "whoosh.mp3",
+   "at": 12.0,
+   "ganho": 0.5
+  },
+  {
+   "arquivo": "whoosh.mp3",
+   "at": 12.44,
+   "ganho": 0.35
+  },
+  {
+   "arquivo": "whoosh.mp3",
+   "at": 13.1,
+   "ganho": 0.35
+  },
+  {
+   "arquivo": "whoosh.mp3",
+   "at": 13.75,
+   "ganho": 0.35
+  },
+  {
+   "arquivo": "whoosh.mp3",
+   "at": 14.4,
+   "ganho": 0.35
+  },
+  {
+   "arquivo": "whoosh.mp3",
+   "at": 16.5,
+   "ganho": 0.5
+  },
+  {
+   "arquivo": "whoosh.mp3",
+   "at": 18.0,
+   "ganho": 0.45
+  },
+  {
+   "arquivo": "whoosh.mp3",
+   "at": 19.5,
+   "ganho": 0.45
+  },
+  {
+   "arquivo": "whoosh.mp3",
+   "at": 21.0,
+   "ganho": 0.5
+  },
+  {
+   "arquivo": "hit.mp3",
+   "at": 22.52,
+   "ganho": 0.55
+  },
+  {
+   "arquivo": "pop.mp3",
+   "at": 23.33,
+   "ganho": 0.45
+  },
+  {
+   "arquivo": "pop.mp3",
+   "at": 23.63,
+   "ganho": 0.45
+  },
+  {
+   "arquivo": "pop.mp3",
+   "at": 23.92,
+   "ganho": 0.45
+  },
+  {
+   "arquivo": "whoosh.mp3",
+   "at": 24.5,
+   "ganho": 0.5
+  },
+  {
+   "arquivo": "hit.mp3",
+   "at": 25.42,
+   "ganho": 0.85
+  },
+  {
+   "arquivo": "shimmer.mp3",
+   "at": 25.45,
+   "ganho": 0.3,
+   "pico": 0
+  },
+  {
+   "arquivo": "pop.mp3",
+   "at": 26.06,
+   "ganho": 0.45
+  },
+  {
+   "arquivo": "pop.mp3",
+   "at": 27.17,
+   "ganho": 0.45
+  },
+  {
+   "arquivo": "pop.mp3",
+   "at": 28.06,
+   "ganho": 0.45
+  },
+  {
+   "arquivo": "pop.mp3",
+   "at": 28.59,
+   "ganho": 0.5
+  },
+  {
+   "arquivo": "pop.mp3",
+   "at": 29.61,
+   "ganho": 0.35
+  },
+  {
+   "arquivo": "whoosh.mp3",
+   "at": 32.61,
+   "ganho": 0.5
+  },
+  {
+   "arquivo": "clicks.mp3",
+   "at": 33.625,
+   "ganho": 0.7,
+   "corte": [
+    5.98,
+    6.25
+   ]
+  },
+  {
+   "arquivo": "shimmer.mp3",
+   "at": 33.73,
+   "ganho": 0.25,
+   "pico": 0
+  }
+ ]
+}

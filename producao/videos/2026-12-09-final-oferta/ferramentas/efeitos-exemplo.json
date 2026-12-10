@@ -1,0 +1,24 @@
+{
+  "duracao": 16.533,
+  "pasta": "../sound/sfx",
+  "cues": [
+    {"arquivo": "coin.mp3",    "at": 0.62,  "ganho": 0.55},
+    {"arquivo": "whoosh.mp3",  "at": 2.6,   "ganho": 0.7, "pico": 0.885},
+    {"arquivo": "coinbox.mp3", "at": 3.2,   "ganho": 0.5,  "corte": [0, 0.38]},
+    {"arquivo": "coinbox.mp3", "at": 3.56,  "ganho": 0.45, "corte": [0, 0.38]},
+    {"arquivo": "coinbox.mp3", "at": 3.92,  "ganho": 0.4,  "corte": [0, 0.38]},
+    {"arquivo": "switch.mp3",  "at": 4.4,   "ganho": 0.8,  "corte": [0, 1.1], "pico": 0.2},
+    {"arquivo": "whoosh.mp3",  "at": 5.333, "ganho": 0.7, "pico": 0.885},
+    {"arquivo": "click.mp3",   "at": 6.0,   "ganho": 0.6},
+    {"arquivo": "whoosh.mp3",  "at": 6.333, "ganho": 0.6, "pico": 0.885},
+    {"arquivo": "click.mp3",   "at": 7.0,   "ganho": 0.6},
+    {"arquivo": "whoosh.mp3",  "at": 7.333, "ganho": 0.6, "pico": 0.885},
+    {"arquivo": "click.mp3",   "at": 8.0,   "ganho": 0.6},
+    {"arquivo": "hit.mp3",     "at": 9.333, "ganho": 0.9, "pico": 0.131},
+    {"arquivo": "shimmer.mp3", "at": 10.0,  "ganho": 0.45, "pico": 0},
+    {"arquivo": "pop.mp3",     "at": 10.667,"ganho": 0.5,  "corte": [0, 0.2]},
+    {"arquivo": "pop.mp3",     "at": 14.333,"ganho": 0.5,  "corte": [0, 0.2]},
+    {"arquivo": "click.mp3",   "at": 15.0,  "ganho": 0.65},
+    {"arquivo": "shimmer.mp3", "at": 15.167,"ganho": 0.35, "pico": 0}
+  ]
+}

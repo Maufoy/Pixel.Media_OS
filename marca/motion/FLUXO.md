@@ -21,6 +21,17 @@ As regras de visual e som estão em `GUIA-MOTION.md`. Os comandos estão em `mod
 | 11 | **Crítica** | Notas de 1 a 10 em gancho, marca, movimento, leitura, ritmo e acabamento, todas em 8 ou mais: `critique.mjs --verdict` | motion-director | Interno |
 | 12 | **Final** | `deliver.mjs` e depois `ferramentas/mixar.ps1`: MP4 1080 × 1920, 30fps, cerca de −14 LUFS | motion-director e ffmpeg | O dono aprova e sobe na Meta |
 
+## Modelo e esforço no Codex
+
+| Opção | Configuração | Impacto no trabalho |
+|---|---|---|
+| **Mais econômica** | **GPT-6 Luna · Baixo** | Adequada para adaptar um modelo aprovado com instruções claras, organizar os materiais, trocar textos e rodar comandos conhecidos. Se o vídeo pedir um ângulo novo ou ajustes finos no ritmo e na montagem, conte com mais direção e revisão manual. |
+| **Melhor custo-benefício** | **GPT-6.2 Sol · Médio** | Padrão para um vídeo novo. Ajuda a transformar a ideia em briefing, ângulo e roteiro, mantendo a coerência entre cenas, movimento e som. Também dá mais margem para diagnosticar problemas de sincronização e render ao longo da produção. |
+
+Use Luna quando as decisões criativas já estiverem tomadas e a execução seguir um modelo aprovado. Comece com Sol quando a peça ainda precisar de direção criativa ou tiver várias etapas que dependem umas das outras. Se surgir um problema complexo de animação, áudio ou render, suba o Sol para **Alto** nessa etapa e volte ao **Médio** depois.
+
+Essas opções dizem respeito ao uso do Codex. Os créditos de ferramentas externas, como o Higgsfield, são contabilizados à parte. [Guia de seleção de modelos da OpenAI](https://developers.openai.com/api/docs/guides/model-selection)
+
 ## Ao entregar
 - Escreva em `APRENDIZADOS.md` o que foi aprovado e o que foi reprovado neste vídeo. Copie o MP4 aprovado e o styleframe para `exemplos/` (mundo Grade: `exemplos/videos-ia/`).
 - Diga que o som foi **medido**, não ouvido, se ninguém ouviu antes de mandar.

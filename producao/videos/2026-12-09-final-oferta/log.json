@@ -1,0 +1,100 @@
+{
+  "events": [
+    {
+      "at": "2026-12-08T19:01:38.227Z",
+      "cost": 0,
+      "phase": "beatgrid",
+      "secs": 0,
+      "note": "10 shots, 45.00s"
+    },
+    {
+      "at": "2026-12-08T19:03:30.887Z",
+      "cost": 0,
+      "phase": "lint",
+      "secs": 0,
+      "note": "clean"
+    },
+    {
+      "at": "2026-12-08T19:03:44.310Z",
+      "cost": 0,
+      "phase": "lint",
+      "secs": 0,
+      "note": "clean"
+    },
+    {
+      "at": "2026-12-08T19:03:51.465Z",
+      "cost": 0,
+      "phase": "check",
+      "round": 1,
+      "secs": 3.9,
+      "note": "1 errors, 11 warnings"
+    },
+    {
+      "at": "2026-12-08T19:03:55.908Z",
+      "cost": 0,
+      "phase": "lint",
+      "secs": 0,
+      "note": "clean"
+    },
+    {
+      "at": "2026-12-08T19:04:15.308Z",
+      "cost": 0,
+      "phase": "check",
+      "round": 1,
+      "secs": 16.1,
+      "note": "0 errors, 37 warnings"
+    },
+    {
+      "at": "2026-12-08T19:05:17.643Z",
+      "cost": 0,
+      "phase": "render",
+      "round": 1,
+      "secs": 61.4,
+      "note": "45.00s film, 14.2 MB"
+    },
+    {
+      "at": "2026-12-08T19:15:58.281Z",
+      "cost": 0,
+      "phase": "lint",
+      "secs": 0,
+      "note": "clean"
+    },
+    {
+      "at": "2026-12-08T19:16:20.022Z",
+      "cost": 0,
+      "phase": "check",
+      "round": 2,
+      "secs": 15.6,
+      "note": "0 errors, 37 warnings"
+    },
+    {
+      "at": "2026-12-08T19:17:31.021Z",
+      "cost": 0,
+      "phase": "render",
+      "round": 2,
+      "secs": 70,
+      "note": "45.00s film, 20.7 MB"
+    },
+    {
+      "at": "2026-12-09T23:00:23.641Z",
+      "cost": 0,
+      "phase": "lint",
+      "secs": 0,
+      "note": "12 errors"
+    },
+    {
+      "at": "2026-12-09T23:00:38.383Z",
+      "cost": 0,
+      "phase": "lint",
+      "secs": 0,
+      "note": "12 errors"
+    },
+    {
+      "at": "2026-12-09T23:00:47.279Z",
+      "cost": 0,
+      "phase": "lint",
+      "secs": 0,
+      "note": "12 errors"
+    }
+  ]
+}
