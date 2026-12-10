@@ -3,7 +3,8 @@
   "private": true,
   "scripts": {
     "studio": "remotion studio",
-    "render": "remotion render E001 out/E001.mp4"
+    "render": "remotion render E001 out/E001.mp4",
+    "render:reels": "remotion render E001-Reels out/E001-Reels.mp4"
   },
   "dependencies": {
     "@remotion/cli": "4.0.549",
