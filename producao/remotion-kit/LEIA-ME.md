@@ -1,0 +1,21 @@
+# Kit de Efeitos Remotion · Fábrica de Motion
+
+Projeto Remotion separado do kit HyperFrames (`marca/motion/`). Cada efeito é um arquivo em `src/` e vira uma composição em `src/Root.tsx`.
+
+| ID | Efeito | Formato |
+|---|---|---|
+| E001 | Contador de dinheiro (Números) | 1080×1080 · 30 fps · 5 s (150 frames), em loop |
+
+## Como usar
+```bash
+npm install
+npm run studio   # abre o Remotion Studio para ver e ajustar
+npm run render   # gera out/E001.mp4
+```
+Para mudar valor, prefixo, rótulo e cores, edite as constantes no topo de `src/E001.tsx`.
+
+## Efeito novo
+1. Salve o arquivo em `src/E00X.tsx` exportando o componente e a duração.
+2. Registre em `src/Root.tsx`: `<Composition id="E00X" component={E00X} durationInFrames={...} fps={30} width={1080} height={1080} />`.
+
+A pasta `out/` não vai para o Git (regra de `producao/**/out/`).
