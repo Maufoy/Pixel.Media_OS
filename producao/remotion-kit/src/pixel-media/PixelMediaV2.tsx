@@ -1,6 +1,7 @@
 import React from "react";
 import { useCurrentFrame } from "remotion";
 import { PixelMediaScenes } from "./PixelMedia";
+import { Som } from "./Som";
 import MAPA from "./mapa-v2.json";
 
 // Versão sem pausas (29,4 s): uma tabela converte o tempo novo no tempo das cenas
@@ -26,7 +27,14 @@ export const novoParaAntigo = (t: number) => {
   return seg[1] + (t - seg[0]);
 };
 
+const tempoDeCena = (f: number) => novoParaAntigo(f / PM2_FPS - LEAD);
+
 export const PixelMediaV2: React.FC = () => {
   const frame = useCurrentFrame();
-  return <PixelMediaScenes t={novoParaAntigo(frame / PM2_FPS - LEAD)} />;
+  return (
+    <>
+      <PixelMediaScenes t={tempoDeCena(frame)} />
+      <Som tempoDeCena={tempoDeCena} frames={PM2_FRAMES} />
+    </>
+  );
 };

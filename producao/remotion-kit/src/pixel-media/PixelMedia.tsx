@@ -71,7 +71,7 @@ const Title: React.FC<{ t: number; lines: W[][]; size: number; top: number; colo
 // Câmera: impulso na entrada da cena + aproximação reta e lenta (sem balanço)
 const Cam: React.FC<{ t: number; a: number; b: number; s0?: number; s1?: number; kick?: number; ox?: number; oy?: number; dy?: number; children: React.ReactNode }> = ({ t, a, b, s0 = 1, s1 = 1.05, kick = 0.08, ox = 50, oy = 50, dy = 0, children }) => {
   const p = lin(t, a, b + 0.5);
-  const imp = (1 - k(t, a, 0.7)) * kick;
+  const imp = (1 - k(t, a, 0.7)) * kick * 1.6; // impulso mais forte: versão dinâmica
   return <AbsoluteFill style={{ transformOrigin: `${ox}% ${oy}%`, transform: `scale(${(s0 + (s1 - s0) * p + imp).toFixed(4)})` }}><AbsoluteFill style={{ transform: `translateY(${dy}px)` }}>{children}</AbsoluteFill></AbsoluteFill>;
 };
 const Glow: React.FC<{ y?: number; a?: number; c?: string }> = ({ y = 50, a = 0.22, c = GOLD_RGB }) => (
@@ -495,6 +495,37 @@ const S8: React.FC<{ t: number }> = ({ t }) => {
   );
 };
 
+// ───────── dinâmica global ─────────
+const PUNCH = [2.84, 6.7, 8.72, 10.02, 12.82, 14.42, 15.16, 16.18, 17.02, 17.76, 19.5, 20.36, 21.48, 23.78, 24.7, 26.4, 28.92, 29.05, 31.58];
+const punch = (t: number) => {
+  let p = 0;
+  for (const a of PUNCH) { const x = t - a; if (x >= 0 && x < 0.4) p = Math.max(p, Math.min(1, x / 0.05) * (1 - x / 0.4) ** 2); }
+  return p;
+};
+const shake = (t: number) => {
+  let s = 0;
+  for (const [a, amp] of [[2.42, 10], [T8, 14]] as const) { const x = t - a; if (x >= 0 && x < 0.3) s = Math.max(s, amp * (1 - x / 0.3)); }
+  return s;
+};
+const flash = (t: number) => {
+  let f = 0;
+  for (const a of [T2, T3, T4, T5, T6, T7, T8]) { const x = t - a; if (x >= 0 && x < 0.16) f = Math.max(f, 1 - x / 0.16); }
+  return f;
+};
+// pixels dourados subindo devagar no fundo (posições fixas, o render sai sempre igual)
+const PX = Array.from({ length: 22 }, (_, i) => {
+  const r = (n: number) => { const x = Math.sin(i * 127.1 + n * 311.7) * 43758.5453; return x - Math.floor(x); };
+  return { x: 60 + r(1) * 960, y: r(2) * 1920, s: 8 + r(3) * 18, v: 40 + r(4) * 90, o: 0.12 + r(5) * 0.3, ph: r(6) * 6.28 };
+});
+const Pixels: React.FC<{ t: number }> = ({ t }) => (
+  <AbsoluteFill style={{ pointerEvents: "none" }}>
+    {PX.map((p, i) => {
+      const y = (((p.y - t * p.v) % 2020) + 2020) % 2020 - 50;
+      return <div key={i} style={{ position: "absolute", left: p.x + 18 * Math.sin(t * 0.8 + p.ph), top: y, width: p.s, height: p.s, borderRadius: p.s * 0.18, background: GOLD, opacity: p.o * (0.6 + 0.4 * Math.sin(t * 2 + p.ph)) }} />;
+    })}
+  </AbsoluteFill>
+);
+
 // ───────── montagem: cada cena nasce da anterior ─────────
 const circle = (t: number, a: number, x: number, y: number, d = 0.45) => `circle(${f2(io(t, a, a + d) * 160)}% at ${x}px ${y}px)`;
 export const PixelMediaScenes: React.FC<{ t: number }> = ({ t }) => {
@@ -508,8 +539,13 @@ export const PixelMediaScenes: React.FC<{ t: number }> = ({ t }) => {
   // 2→3: faixa inclinada
   const d = io(t, T3, T3 + 0.38);
   const band = `polygon(${f2(-60 + 260 * d)}% 0%, 200% 0%, 200% 100%, ${f2(-160 + 260 * d)}% 100%)`;
+  // dinâmica: soco de zoom nos destaques, tremida no erro e no impacto, flash nos cortes
+  const p = punch(t);
+  const sh = shake(t);
+  const fl = flash(t);
   return (
     <AbsoluteFill style={{ background: BG }}>
+      <AbsoluteFill style={{ transform: `translate(${f2(sh * Math.sin(t * 97))}px, ${f2(sh * Math.cos(t * 83))}px) scale(${(1 + 0.045 * p).toFixed(4)})` }}>
       {t < T2 + 0.5 ? <S1 t={t} /> : null}
       {t >= T2 && t < T3 + 0.4 ? <AbsoluteFill style={{ clipPath: t < T2 + 0.46 ? circle(t, T2, 540, 1452) : undefined }}><S2 t={t} /></AbsoluteFill> : null}
       {t >= T3 && t < T4 + 0.45 ? <AbsoluteFill style={{ clipPath: t < T3 + 0.38 ? band : undefined }}><S3 t={t} /></AbsoluteFill> : null}
@@ -527,6 +563,9 @@ export const PixelMediaScenes: React.FC<{ t: number }> = ({ t }) => {
       {t >= T6 && t < T7 + 0.45 ? <AbsoluteFill style={{ clipPath: t < T6 + 0.46 ? circle(t, T6, 540, 1200) : undefined, transform: `translateY(${f2(-380 * cu)}px)` }}><S6 t={t} /></AbsoluteFill> : null}
       {t >= T7 && t < T8 + 0.5 ? <AbsoluteFill style={{ transform: `translateY(${f2(1920 * (1 - cu))}px)` }}><S7 t={t} /></AbsoluteFill> : null}
       {t >= T8 ? <AbsoluteFill style={{ clipPath: t < T8 + 0.5 ? circle(t, T8, 540, 772, 0.5) : undefined }}><S8 t={t} /></AbsoluteFill> : null}
+      </AbsoluteFill>
+      {(t >= T4 && t < T5) || (t >= T6 && t < T7) ? null : <Pixels t={t} />}
+      {fl > 0 ? <AbsoluteFill style={{ background: `rgba(248,240,220,${f2(fl * 0.32)})` }} /> : null}
     </AbsoluteFill>
   );
 };

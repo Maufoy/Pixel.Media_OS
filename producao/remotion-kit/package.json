@@ -2,10 +2,11 @@
   "name": "pixel-remotion-kit",
   "private": true,
   "scripts": {
-    "studio": "remotion studio",
+    "sfx": "node ferramentas/gerar-sfx.mjs",
+    "studio": "node ferramentas/gerar-sfx.mjs && remotion studio",
     "render": "remotion render E001 out/E001.mp4",
     "render:reels": "remotion render E001-Reels out/E001-Reels.mp4",
-    "render:pixel": "remotion render PixelMedia out/video.mp4"
+    "render:pixel": "node ferramentas/gerar-sfx.mjs && remotion render PixelMedia out/video.mp4"
   },
   "dependencies": {
     "@remotion/cli": "4.0.549",
