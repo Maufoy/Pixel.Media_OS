@@ -1,22 +1,22 @@
 import { loadFont as loadDM } from "@remotion/google-fonts/DMSans";
 import { loadFont as loadOutfit } from "@remotion/google-fonts/Outfit";
 import { AbsoluteFill, Audio, Easing, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
-import { DURACAO, newOf, oldOf } from "./tempo";
-import { FxCta, FxDoes, FxHuman, FxJudge, FxLost, FxMess, FxReveal, FxRevealBack, FxRival, FxVitrine, L, Lot } from "./Anim";
 
 // ÓTICAS VI&VER — campanha "Natal em Família". Anúncio de 45 s, 9:16.
 // Oferta (dos posts de 30/11 do @oticasviver): 1º óculos 30% de desconto, 2º 40%, 3º 60%;
 // parcela em até 10x sem entrada; "Comente QUERO e nossa equipe te chama no Direct".
 // Identidade: vinho quase preto, dourado/amarelo da marca, texto creme. Estrutura e ritmo do motion 004
 // (títulos Outfit pesada com uma linha em itálico dourado, rótulos com traço, cartões escuros, posts reais).
-// Sem locução: os tempos ficaram os da referência.
+// Sem locução: os tempos são os da referência; o som é a trilha "Noite Feliz" e efeitos sonoros (narracao/trilha.py e narracao/sfx.py).
 
 const { fontFamily: OUT_F } = loadOutfit("normal", { weights: ["600", "800"], subsets: ["latin", "latin-ext"] });
 const { fontFamily: DM } = loadDM("normal", { weights: ["500", "700"], subsets: ["latin", "latin-ext"] });
 
 export const VV_FPS = 30;
 const VO = 0.15;
-export const VV_FRAMES = Math.ceil(DURACAO * VV_FPS);
+// sem narração: o vídeo usa os tempos originais da referência (45 s) e a trilha + efeitos sonoros
+export const DURACAO = 45;
+export const VV_FRAMES = DURACAO * VV_FPS;
 const BG = "#140304";
 const GOLD = "#FFC61A";
 const WHITE = "#FFF5E6";
@@ -115,6 +115,26 @@ const Label: React.FC<{ children: React.ReactNode; e: number; color?: string }> 
 );
 const Avatar: React.FC<{ s: number; ring?: string; fill?: string; children?: React.ReactNode }> = ({ s, ring = EDGE, fill = "#2E0E11", children }) => (
   <div style={{ width: s, height: s, borderRadius: s, border: `${Math.max(3, s * 0.05)}px solid ${ring}`, boxSizing: "border-box", background: fill, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, overflow: "hidden" }}>{children}</div>
+);
+
+// ───────── caixa de presente que abre (a tampa leva o laço) ─────────
+const Gift: React.FC<{ t: number; box: string; ribbon: string; open?: number; style?: React.CSSProperties }> = ({ t, box, ribbon, open = 0, style }) => (
+  <div style={{ position: "absolute", left: 470, top: 1120, width: 780, height: 700, transform: "scale(0.64)", transformOrigin: "0 0", ...style }}>
+    {/* corpo */}
+    <div style={{ position: "absolute", left: 40, right: 40, top: 150, bottom: 0, borderRadius: "0 0 18px 18px", background: box, overflow: "hidden" }}>
+      <div style={{ position: "absolute", left: -80 + ((t * 300) % 900), top: -20, width: 80, height: 700, background: "rgba(255,255,255,0.12)", transform: "skewX(-20deg)" }} />
+    </div>
+    <div style={{ position: "absolute", left: 390 - 45, width: 90, top: 150, bottom: 0, background: ribbon }} />
+    <div style={{ position: "absolute", left: 40, right: 40, top: 330, height: 80, background: ribbon }} />
+    {/* tampa + laço */}
+    <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: 150, transform: `translate(${(open * 260).toFixed(1)}px, ${(-open * 520 + open * open * 260).toFixed(1)}px) rotate(${(open * 38).toFixed(2)}deg)`, opacity: 1 - lin(open, 0.75, 1) }}>
+      <div style={{ position: "absolute", left: 390 - 190, top: -150, width: 180, height: 150, borderRadius: "90px 90px 20px 90px", border: `26px solid ${ribbon}`, boxSizing: "border-box", transform: `rotate(${(-12 + Math.sin(t * 3) * 3).toFixed(2)}deg)`, transformOrigin: "100% 100%" }} />
+      <div style={{ position: "absolute", left: 390 + 10, top: -150, width: 180, height: 150, borderRadius: "90px 90px 90px 20px", border: `26px solid ${ribbon}`, boxSizing: "border-box", transform: `rotate(${(12 - Math.sin(t * 3) * 3).toFixed(2)}deg)`, transformOrigin: "0% 100%" }} />
+      <div style={{ position: "absolute", inset: 0, borderRadius: 18, background: box, filter: "brightness(1.15)" }} />
+      <div style={{ position: "absolute", left: 390 - 45, width: 90, top: 0, bottom: 0, background: ribbon }} />
+      <div style={{ position: "absolute", left: 390 - 55, top: -30, width: 110, height: 70, borderRadius: 30, background: ribbon }} />
+    </div>
+  </div>
 );
 
 // ───────── a personagem: mãe de gorro de Natal, abre o presente ─────────
@@ -227,7 +247,7 @@ const Flip: React.FC<{ t: number }> = ({ t }) => {
       <Stage depth={1400} origin="50% 58%">
         <div style={{ position: "absolute", inset: 0, transformStyle: "preserve-3d", transform: `translateZ(${(lin(t, 1.0, 5.3) * 200).toFixed(1)}px) rotateY(${mix(-14, 14, lin(t, 0.4, 5.3)).toFixed(2)}deg) rotateX(4deg)` }}>
           <div style={{ position: "absolute", inset: 0, transform: `translateY(${((1 - rise) * 1100).toFixed(1)}px)` }}>
-            <Lot a={L.caixaNatal} t={t} at={OPEN_AT} pre x={720} y={1300} w={640} hold={50} enter={false} startFrame={2} />
+            <Gift t={t} box={INK} ribbon={WINE} open={openState(t).open} />
             <Character t={t} {...openState(t)} />
             <Reveal3 t={t} open={openState(t).open} up={openState(t).up} color={INK} />
           </div>
@@ -281,7 +301,7 @@ const Vitrine: React.FC<{ t: number }> = ({ t }) => {
       <Stage depth={1400} origin="50% 58%">
         <div style={{ position: "absolute", inset: 0, transformStyle: "preserve-3d", transform: `translateZ(${(lin(t, 1.0, 5.3) * 200).toFixed(1)}px) rotateY(${mix(-14, 14, lin(t, 0.4, 5.3)).toFixed(2)}deg) rotateX(4deg)` }}>
           <div style={{ position: "absolute", inset: 0, opacity: 1 - sw * 0.7, transform: `translateZ(${(-sw * 500).toFixed(1)}px) scale(${(1 - sw * 0.1).toFixed(3)})` }}>
-            <Lot a={L.caixaNatal} t={t} at={OPEN_AT} pre x={720} y={1300} w={640} hold={50} enter={false} startFrame={2} />
+            <Gift t={t} box="#8E0C16" ribbon={GOLD} open={st.open} />
             <Character t={t} {...st} />
             <Reveal3 t={t} open={st.open} up={st.up * (1 - sw)} />
           </div>
@@ -315,18 +335,33 @@ const Vitrine: React.FC<{ t: number }> = ({ t }) => {
 };
 
 // ───────── cena 2: quem da sua família está forçando a vista? ─────────
+const CHART = ["E", "F P", "T O Z", "L P E D", "P E C F D", "E D F C Z P"];
+const Chart: React.FC<{ sharp?: boolean }> = ({ sharp }) => (
+  <div style={{ width: 600, height: 760, borderRadius: 40, background: WHITE, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 18, filter: sharp ? undefined : "blur(7px)" }}>
+    {CHART.map((r, i) => (
+      <div key={i} style={{ fontFamily: OUT_F, fontWeight: 800, fontSize: [190, 130, 96, 74, 58, 46][i], letterSpacing: "0.12em", color: INK, lineHeight: 1 }}>{r}</div>
+    ))}
+  </div>
+);
 const Judge: React.FC<{ t: number }> = ({ t }) => {
   const a = 5.28;
   const c0 = v(7.26);
   const left = 1 - lin(t, c0, c0 + 1.05);
   const swipe = io(t, c0 + 1.02, 0.4);
+  const lx = 300 + Math.sin(t * 2.3) * 170;
+  const ly = 380 + Math.cos(t * 1.7) * 230;
   return (
     <>
       <Back t={t} />
       <Stage depth={1400} origin="50% 58%">
         <div style={{ position: "absolute", inset: 0, transform: `translateZ(${(mix(-300, 0, k(t, a, 0.8)) + lin(t, a, 8.6) * 190).toFixed(1)}px) rotateY(${mix(18, -14, lin(t, a, 8.6)).toFixed(2)}deg) rotateX(5deg)` }}>
-          <div style={{ position: "absolute", left: 240, top: 760, width: 600, height: 840, transform: `translateX(${(-swipe * 1100).toFixed(1)}px) rotate(${(-swipe * 14).toFixed(2)}deg)`, opacity: 1 - swipe * 0.6 }}>
-            <Lot a={L.exame} t={t} at={a} x={300} y={420} w={840} enter={false} />
+          <div style={{ position: "absolute", left: 240, top: 760, transform: `translateX(${(-swipe * 1100).toFixed(1)}px) rotate(${(-swipe * 14).toFixed(2)}deg)`, opacity: 1 - swipe * 0.6, boxShadow: "0 50px 100px rgba(0,0,0,0.7)", borderRadius: 40 }}>
+            <Chart />
+            {/* a lente: onde ela passa, tudo fica nítido */}
+            <div style={{ position: "absolute", inset: 0, clipPath: `circle(130px at ${lx.toFixed(1)}px ${ly.toFixed(1)}px)`, opacity: k(t, v(6.16), 0.3) }}>
+              <Chart sharp />
+            </div>
+            <div style={{ position: "absolute", left: lx - 140, top: ly - 140, width: 280, height: 280, borderRadius: 140, border: `14px solid ${GOLD}`, boxSizing: "border-box", opacity: k(t, v(6.16), 0.3), boxShadow: glow(GOLD_A(0.6), 1) }} />
           </div>
         </div>
       </Stage>
@@ -554,7 +589,6 @@ const Reveal: React.FC<{ t: number }> = ({ t }) => {
   return (
     <>
       <Back t={t} />
-      <FxRevealBack t={t} />
       {[0, 0.16].map((dl) => {
         const u = k(t, hit + dl, 1.1);
         return u > 0 && u < 1 ? <div key={dl} style={{ position: "absolute", left: 540 - 330, top: 420 - 330, width: 660, height: 660, borderRadius: 330, border: `${(8 * (1 - u)).toFixed(1)}px solid ${GOLD}`, boxSizing: "border-box", transform: `scale(${(0.4 + u * 2).toFixed(3)})`, opacity: (1 - u) * 0.8 }} /> : null;
@@ -835,45 +869,46 @@ const Cta: React.FC<{ t: number }> = ({ t }) => {
 };
 
 // ───────── montagem ─────────
-const SCENES: { C: React.FC<{ t: number }>; at: number; Fx?: React.FC<{ t: number }> }[] = [
-  { C: Vitrine, at: 0 , Fx: FxVitrine },
-  { C: Judge, at: 5.28 , Fx: FxJudge },
-  { C: Mess, at: 8.6 , Fx: FxMess },
-  { C: Rival, at: 13.1 , Fx: FxRival },
-  { C: Lost, at: 19.45 , Fx: FxLost },
-  { C: Reveal, at: 23.7 , Fx: FxReveal },
-  { C: Does, at: 27.1 , Fx: FxDoes },
-  { C: Human, at: 33.4 , Fx: FxHuman },
-  { C: Cta, at: 39.2 , Fx: FxCta },
+const SCENES: { C: React.FC<{ t: number }>; at: number }[] = [
+  { C: Vitrine, at: 0 },
+  { C: Judge, at: 5.28 },
+  { C: Mess, at: 8.6 },
+  { C: Rival, at: 13.1 },
+  { C: Lost, at: 19.45 },
+  { C: Reveal, at: 23.7 },
+  { C: Does, at: 27.1 },
+  { C: Human, at: 33.4 },
+  { C: Cta, at: 39.2 },
 ];
-const BEAT = 60 / 116; // a trilha está a 116 bpm
+// impactos de câmera: momentos fortes ganham um tranco curto (combinam com os efeitos sonoros)
+const HITS = [3.3, v(3.97), v(7.46), v(9.34), v(14.3), v(16.96), v(22.13), v(23.73), v(24.85), v(28.3), v(32.61), v(34.25), v(41.45)];
 export const ViverNatal: React.FC = () => {
   const f = useCurrentFrame();
-  const tn = f / VV_FPS;
-  const t = oldOf(tn);
-  const punch = Math.exp(-(tn % BEAT) / 0.09) * (tn > 0.4 ? 1 : 0);
+  const t = f / VV_FPS;
+  const kick = HITS.reduce((m, h) => (t >= h ? Math.max(m, Math.exp(-(t - h) / 0.12)) : m), 0);
+  const shake = kick * 7;
   return (
     <AbsoluteFill style={{ background: BG }}>
-      <AbsoluteFill style={{ transform: `scale(${(1 + 0.014 * punch).toFixed(4)})` }}>
+      <AbsoluteFill style={{ transform: `translate(${(Math.sin(t * 61) * shake).toFixed(2)}px, ${(Math.cos(t * 47) * shake).toFixed(2)}px) scale(${(1 + 0.035 * kick).toFixed(4)})` }}>
         {SCENES.map((s, i) => {
           const next = i + 1 < SCENES.length ? SCENES[i + 1].at : 1e9;
           if (!(t >= s.at && t < next)) return null;
-          // cada cena entra com um zoom rápido (no tempo real da narração)
-          const z = i === 0 ? 0 : 1 - Math.min(1, Math.max(0, (tn - newOf(s.at)) / 0.4));
-          const zz = z * z;
+          // entrada: a cena chega com zoom e giro; depois a câmera continua avançando devagar
+          const z = i === 0 ? 0 : 1 - k(t, s.at, 0.5);
+          const push = 1 + 0.045 * lin(t, s.at, next === 1e9 ? DURACAO : next);
           return (
-            <AbsoluteFill key={i} style={{ overflow: "hidden", transform: `scale(${(1 + 0.16 * zz).toFixed(4)}) rotate(${(zz * (i % 2 ? 2.5 : -2.5)).toFixed(2)}deg)` }}>
+            <AbsoluteFill key={i} style={{ overflow: "hidden", transform: `scale(${(push + 0.22 * z).toFixed(4)}) rotate(${(z * (i % 2 ? 3 : -3)).toFixed(2)}deg)`, filter: z > 0.02 ? `blur(${(z * 10).toFixed(1)}px)` : undefined }}>
               <s.C t={t} />
-              {s.Fx ? <s.Fx t={t} /> : null}
             </AbsoluteFill>
           );
         })}
       </AbsoluteFill>
+      {kick > 0.02 ? <AbsoluteFill style={{ background: "#FFF5E6", opacity: kick * 0.16, pointerEvents: "none" }} /> : null}
       {SCENES.slice(1).map((s) => (
         <Wipe key={s.at} t={t} at={s.at} />
       ))}
-      <Audio src={asset("narracao.wav")} />
-      <Audio src={asset("trilha.wav")} volume={(fr) => interpolate(fr / VV_FPS, [0, 0.3, 0.5, DURACAO - 2.5, DURACAO - 1.2], [0.5, 0.5, 0.16, 0.16, 0.45], cl)} />
+      <Audio src={asset("trilha.wav")} volume={(fr) => interpolate(fr / VV_FPS, [0, 1, DURACAO - 2, DURACAO], [0.75, 0.6, 0.6, 0.8], cl)} />
+      <Audio src={asset("sfx.wav")} />
     </AbsoluteFill>
   );
 };

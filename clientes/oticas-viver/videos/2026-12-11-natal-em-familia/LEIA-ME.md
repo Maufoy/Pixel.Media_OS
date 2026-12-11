@@ -6,10 +6,12 @@ Base: motion 004 da referência, refeito com a marca e a oferta da Vi&Ver (posts
 - Cores: vinho quase preto `#140304`, dourado `#FFC61A`, creme `#FFF5E6`. Texto escuro `#1A0406` sobre o dourado.
 - Imagens (`public/marca/`): logo e símbolo recortados da foto de perfil; três posts reais da campanha.
 - Abertura: personagem (mãe de gorro de Natal) abre o presente e os óculos sobem da caixa.
-- Narração feminina (Kokoro, voz `pf_dora`, pt-BR) e trilha "Jingle Bells" (domínio público) sintetizada com sinos e guizos,
-  geradas por `narracao/gerar.py`. Os `.wav` ficam fora do Git: rode o script para recriar.
-- `src/mapa-voz.json` liga o tempo de cada palavra no código ao tempo falado: o vídeo (≈61 s) segue a voz.
-- Trocar a voz (ex.: ElevenLabs): gerar um novo `public/marca/narracao.wav` frase por frase e refazer o mapa no mesmo script.
+- Sem narração (pedido do atendimento): 45 s nos tempos originais da referência.
+- Trilha sentimental "Noite Feliz" (Gruber, 1818, domínio público) em piano, cordas e celesta: `narracao/trilha.py`.
+- Efeitos sonoros sintetizados (lettering palavra por palavra, whooshes nas trocas de cena, impactos, brilhos,
+  caixa registradora, notificações do Direct): `narracao/sfx.py`, que lê os tempos direto de `src/ViverNatal.tsx`.
+  Mudou um tempo no código? Rode o script de novo. Os `.wav` ficam fora do Git.
+- A narração antiga (Kokoro `pf_dora`, `narracao/gerar.py` + `src/mapa-voz.json`) ficou guardada caso volte.
 
 ## Rodar
 ```
