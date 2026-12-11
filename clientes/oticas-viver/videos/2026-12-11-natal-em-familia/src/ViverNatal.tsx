@@ -115,23 +115,114 @@ const Avatar: React.FC<{ s: number; ring?: string; fill?: string; children?: Rea
   <div style={{ width: s, height: s, borderRadius: s, border: `${Math.max(3, s * 0.05)}px solid ${ring}`, boxSizing: "border-box", background: fill, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, overflow: "hidden" }}>{children}</div>
 );
 
-// ───────── caixa de presente (abertura) ─────────
-const Gift: React.FC<{ t: number; box: string; ribbon: string; style?: React.CSSProperties }> = ({ t, box, ribbon, style }) => (
-  <div style={{ position: "absolute", left: 150, top: 820, width: 780, height: 700, ...style }}>
-    {/* laço */}
-    <div style={{ position: "absolute", left: 390 - 190, top: -150, width: 180, height: 150, borderRadius: "90px 90px 20px 90px", border: `26px solid ${ribbon}`, boxSizing: "border-box", transform: `rotate(${(-12 + Math.sin(t * 3) * 3).toFixed(2)}deg)`, transformOrigin: "100% 100%" }} />
-    <div style={{ position: "absolute", left: 390 + 10, top: -150, width: 180, height: 150, borderRadius: "90px 90px 90px 20px", border: `26px solid ${ribbon}`, boxSizing: "border-box", transform: `rotate(${(12 - Math.sin(t * 3) * 3).toFixed(2)}deg)`, transformOrigin: "0% 100%" }} />
-    {/* tampa */}
-    <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: 150, borderRadius: 18, background: box, filter: "brightness(1.15)" }} />
+// ───────── caixa de presente que abre (a tampa leva o laço) ─────────
+const Gift: React.FC<{ t: number; box: string; ribbon: string; open?: number; style?: React.CSSProperties }> = ({ t, box, ribbon, open = 0, style }) => (
+  <div style={{ position: "absolute", left: 470, top: 1120, width: 780, height: 700, transform: "scale(0.64)", transformOrigin: "0 0", ...style }}>
     {/* corpo */}
     <div style={{ position: "absolute", left: 40, right: 40, top: 150, bottom: 0, borderRadius: "0 0 18px 18px", background: box, overflow: "hidden" }}>
       <div style={{ position: "absolute", left: -80 + ((t * 300) % 900), top: -20, width: 80, height: 700, background: "rgba(255,255,255,0.12)", transform: "skewX(-20deg)" }} />
     </div>
-    <div style={{ position: "absolute", left: 390 - 45, width: 90, top: 0, bottom: 0, background: ribbon }} />
+    <div style={{ position: "absolute", left: 390 - 45, width: 90, top: 150, bottom: 0, background: ribbon }} />
     <div style={{ position: "absolute", left: 40, right: 40, top: 330, height: 80, background: ribbon }} />
-    <div style={{ position: "absolute", left: 390 - 55, top: -30, width: 110, height: 70, borderRadius: 30, background: ribbon }} />
+    {/* tampa + laço */}
+    <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: 150, transform: `translate(${(open * 260).toFixed(1)}px, ${(-open * 520 + open * open * 260).toFixed(1)}px) rotate(${(open * 38).toFixed(2)}deg)`, opacity: 1 - lin(open, 0.75, 1) }}>
+      <div style={{ position: "absolute", left: 390 - 190, top: -150, width: 180, height: 150, borderRadius: "90px 90px 20px 90px", border: `26px solid ${ribbon}`, boxSizing: "border-box", transform: `rotate(${(-12 + Math.sin(t * 3) * 3).toFixed(2)}deg)`, transformOrigin: "100% 100%" }} />
+      <div style={{ position: "absolute", left: 390 + 10, top: -150, width: 180, height: 150, borderRadius: "90px 90px 90px 20px", border: `26px solid ${ribbon}`, boxSizing: "border-box", transform: `rotate(${(12 - Math.sin(t * 3) * 3).toFixed(2)}deg)`, transformOrigin: "0% 100%" }} />
+      <div style={{ position: "absolute", inset: 0, borderRadius: 18, background: box, filter: "brightness(1.15)" }} />
+      <div style={{ position: "absolute", left: 390 - 45, width: 90, top: 0, bottom: 0, background: ribbon }} />
+      <div style={{ position: "absolute", left: 390 - 55, top: -30, width: 110, height: 70, borderRadius: 30, background: ribbon }} />
+    </div>
   </div>
 );
+
+// ───────── a personagem: mãe de gorro de Natal, abre o presente ─────────
+const Character: React.FC<{ t: number; reach: number; cheer: number; happy: number; style?: React.CSSProperties }> = ({ t, reach, cheer, happy, style }) => {
+  const SK = "#F2C29B";
+  const SW = "#B3121B";
+  const HAIR = "#4A2416";
+  const breath = Math.sin(t * 3) * 4;
+  const rA = mix(-22, -96, reach) + mix(0, -40, happy); // braço direito: desce → alcança a tampa → sobe
+  const lA = mix(24, 150, cheer); // braço esquerdo: comemora
+  const arm = (sx: number, sy: number, a: number) => (
+    <g transform={`rotate(${a.toFixed(2)} ${sx} ${sy})`}>
+      <path d={`M${sx} ${sy} L${sx} ${sy + 200}`} stroke={SW} strokeWidth={50} strokeLinecap="round" />
+      <path d={`M${sx} ${sy + 150} L${sx} ${sy + 168}`} stroke={GOLD} strokeWidth={52} />
+      <circle cx={sx} cy={sy + 222} r={27} fill={SK} />
+    </g>
+  );
+  return (
+    <svg width={380} height={760} viewBox="0 0 380 760" style={{ position: "absolute", left: 80, top: 830, overflow: "visible", ...style }}>
+      {/* pernas e sapatos */}
+      <rect x={128} y={560} width={48} height={170} rx={20} fill="#2A0B0E" />
+      <rect x={204} y={560} width={48} height={170} rx={20} fill="#2A0B0E" />
+      <ellipse cx={146} cy={736} rx={44} ry={20} fill="#120304" />
+      <ellipse cx={236} cy={736} rx={44} ry={20} fill="#120304" />
+      <g transform={`translate(0 ${breath.toFixed(1)})`}>
+        {/* cabelo atrás */}
+        <path d="M95 210 Q90 330 130 360 L250 360 Q290 330 285 210 Z" fill={HAIR} />
+        {/* blusa de Natal */}
+        {arm(282, 330, rA)}
+        <path d="M100 340 Q190 290 280 340 L300 590 Q190 615 80 590 Z" fill={SW} />
+        <path d="M92 440 Q190 420 290 440 L292 478 Q190 458 88 478 Z" fill={GOLD} />
+        {[0, 1, 2, 3, 4].map((i) => (
+          <circle key={i} cx={120 + i * 36} cy={512} r={7} fill={WHITE} />
+        ))}
+        {arm(98, 330, lA)}
+        {/* rosto */}
+        <rect x={168} y={262} width={44} height={50} rx={14} fill={SK} />
+        <circle cx={190} cy={205} r={82} fill={SK} />
+        <path d="M108 200 Q112 120 190 118 Q268 120 272 200 Q240 160 190 162 Q140 160 108 200 Z" fill={HAIR} />
+        {/* olhos: abertos → fechados de alegria */}
+        {happy > 0.5 ? (
+          <>
+            <path d="M150 210 Q162 198 174 210" stroke={INK} strokeWidth={6} fill="none" strokeLinecap="round" />
+            <path d="M206 210 Q218 198 230 210" stroke={INK} strokeWidth={6} fill="none" strokeLinecap="round" />
+          </>
+        ) : (
+          <>
+            <ellipse cx={162} cy={208} rx={9} ry={Math.abs(Math.sin(t * 1.3)) < 0.06 ? 2 : 12} fill={INK} />
+            <ellipse cx={218} cy={208} rx={9} ry={Math.abs(Math.sin(t * 1.3)) < 0.06 ? 2 : 12} fill={INK} />
+          </>
+        )}
+        <circle cx={140} cy={240} r={14} fill="#F08A86" opacity={0.6} />
+        <circle cx={240} cy={240} r={14} fill="#F08A86" opacity={0.6} />
+        <path d={`M166 246 Q190 ${(262 + happy * 14).toFixed(1)} 214 246`} stroke={INK} strokeWidth={6} fill={happy > 0.5 ? "#7A1018" : "none"} strokeLinecap="round" />
+        {/* gorro de Natal */}
+        <g transform={`rotate(${(-8 + Math.sin(t * 2.2) * 3).toFixed(2)} 190 140)`}>
+          <path d="M112 150 Q150 40 250 60 Q300 80 318 150 L262 132 Q240 100 210 104 Q160 108 112 150 Z" fill={SW} />
+          <path d="M104 150 Q190 112 276 146 L272 176 Q190 142 108 180 Z" fill={WHITE} />
+          <circle cx={318} cy={156} r={24} fill={WHITE} />
+        </g>
+      </g>
+    </svg>
+  );
+};
+
+// o presente aberto: luz saindo da caixa e os óculos subindo
+const Reveal3: React.FC<{ t: number; open: number; up: number; color?: string }> = ({ t, open, up, color = GOLD }) => (
+  <>
+    {open > 0 ? (
+      <div style={{ position: "absolute", left: 470 + 250 - 260, top: 1120 + 96 - 520, width: 520, height: 520, background: `conic-gradient(from 160deg at 50% 100%, ${GOLD_A(0)} 0deg, ${GOLD_A(0.55 * open)} 20deg, ${GOLD_A(0)} 40deg)`, filter: "blur(6px)", opacity: open }} />
+    ) : null}
+    {open > 0
+      ? Array.from({ length: 10 }, (_, i) => {
+          const u = ((t - 3.3) * 0.9 + i * 0.1) % 1;
+          return <div key={i} style={{ position: "absolute", left: 720 + Math.sin(i * 2.3) * (60 + u * 160), top: 1180 - u * 420, width: 14, height: 14, borderRadius: 7, background: i % 2 ? WHITE : GOLD, opacity: open * Math.sin(u * Math.PI), boxShadow: glow(GOLD_A(0.8), 0.6) }} />;
+        })
+      : null}
+    {up > 0 ? (
+      <Glasses w={300} sw={5} color={color} style={{ position: "absolute", left: 720 - 150, top: 1160 - up * 300, transform: `rotate(${(Math.sin(t * 4) * 6).toFixed(2)}deg) scale(${(0.5 + up * 0.5).toFixed(3)})`, filter: `drop-shadow(0 0 16px ${GOLD_A(0.8)})` }} />
+    ) : null}
+  </>
+);
+const OPEN_AT = 3.3;
+const openState = (t: number) => ({
+  reach: io(t, 2.7, 0.4),
+  open: k(t, OPEN_AT, 0.55),
+  up: pop(t, OPEN_AT + 0.1, 0.6),
+  cheer: pop(t, OPEN_AT + 0.05, 0.45),
+  happy: k(t, OPEN_AT + 0.1, 0.2),
+});
 
 // ───────── cena 1: o melhor presente não cabe na caixa — é ver bem quem você ama ─────────
 // abertura com as cores invertidas: fundo dourado e tudo em vinho escuro ("Neste Natal," gigante, um presente).
@@ -153,7 +244,11 @@ const Flip: React.FC<{ t: number }> = ({ t }) => {
       })}
       <Stage depth={1400} origin="50% 58%">
         <div style={{ position: "absolute", inset: 0, transformStyle: "preserve-3d", transform: `translateZ(${(lin(t, 1.0, 5.3) * 200).toFixed(1)}px) rotateY(${mix(-14, 14, lin(t, 0.4, 5.3)).toFixed(2)}deg) rotateX(4deg)` }}>
-          <Gift t={t} box={INK} ribbon={WINE} style={{ transform: `translateY(${((1 - rise) * 1100).toFixed(1)}px)` }} />
+          <div style={{ position: "absolute", inset: 0, transform: `translateY(${((1 - rise) * 1100).toFixed(1)}px)` }}>
+            <Gift t={t} box={INK} ribbon={WINE} open={openState(t).open} />
+            <Character t={t} {...openState(t)} />
+            <Reveal3 t={t} open={openState(t).open} up={openState(t).up} color={INK} />
+          </div>
         </div>
       </Stage>
       <AbsoluteFill style={{ background: "linear-gradient(180deg, #FFC61A 0%, rgba(255,198,26,0.94) 30%, rgba(255,198,26,0) 40%)", opacity: k(t, 0.6, 0.4) }} />
@@ -196,14 +291,18 @@ const LensGlasses: React.FC<{ w: number; style?: React.CSSProperties }> = ({ w, 
 };
 
 const Vitrine: React.FC<{ t: number }> = ({ t }) => {
-  const off = io(t, v(2.85) - 0.1, 0.6);
+  const st = openState(t);
   const sw = k(t, v(3.97) - 0.2, 0.75);
   return (
     <>
       <Back t={t} />
       <Stage depth={1400} origin="50% 58%">
         <div style={{ position: "absolute", inset: 0, transformStyle: "preserve-3d", transform: `translateZ(${(lin(t, 1.0, 5.3) * 200).toFixed(1)}px) rotateY(${mix(-14, 14, lin(t, 0.4, 5.3)).toFixed(2)}deg) rotateX(4deg)` }}>
-          <Gift t={t} box="#8E0C16" ribbon={GOLD} style={{ opacity: mix(1, 0.3, off) * (1 - sw * 0.6), filter: `grayscale(${off}) brightness(${mix(1, 0.7, off)})`, transform: `translateZ(${(-sw * 500).toFixed(1)}px) scale(${(1 - sw * 0.1).toFixed(3)})` }} />
+          <div style={{ position: "absolute", inset: 0, opacity: 1 - sw * 0.7, transform: `translateZ(${(-sw * 500).toFixed(1)}px) scale(${(1 - sw * 0.1).toFixed(3)})` }}>
+            <Gift t={t} box="#8E0C16" ribbon={GOLD} open={st.open} />
+            <Character t={t} {...st} />
+            <Reveal3 t={t} open={st.open} up={st.up * (1 - sw)} />
+          </div>
           {t > v(3.97) - 0.25 ? <LensGlasses w={760} style={{ left: 160, top: 930, transform: `translateZ(${mix(-700, 140, sw).toFixed(1)}px) rotateY(${mix(50, -6, sw).toFixed(2)}deg)`, opacity: Math.min(1, sw * 3) }} /> : null}
         </div>
       </Stage>
@@ -219,11 +318,8 @@ const Vitrine: React.FC<{ t: number }> = ({ t }) => {
         </Col>
       ) : t < v(3.97) - 0.12 ? (
         <Col top={320} gap={2}>
-          <T t={t} size={88} color={GRAY} words={[["não", 2.85], ["cabe", 3.05]]} />
-          <div style={{ position: "relative" }}>
-            <T t={t} size={140} color={GRAY} words={[["na", 3.13], ["caixa.", 3.19]]} />
-            <div style={{ position: "absolute", left: -20, right: -20, top: "54%", height: 12, borderRadius: 6, background: WHITE, transform: `scaleX(${io(t, v(3.19) + 0.3, 0.3)})`, transformOrigin: "0 50%" }} />
-          </div>
+          <T t={t} size={88} color={GRAY} words={[["cabe", 2.85], ["numa", 3.05]]} />
+          <T t={t} size={140} it words={[["caixinha.", 3.19]]} />
         </Col>
       ) : (
         <Col top={320} gap={2}>
