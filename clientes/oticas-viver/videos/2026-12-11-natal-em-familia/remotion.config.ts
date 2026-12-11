@@ -11,3 +11,5 @@ Config.setRspack(true);
 Config.setVideoImageFormat("jpeg");
 Config.setOverwriteOutput(true);
 Config.setDefaultPremountInSeconds(2);
+// Uma aba por vez: com várias abas, o navegador às vezes descarta camadas 3D e partes da cena piscam.
+Config.setConcurrency(1);
