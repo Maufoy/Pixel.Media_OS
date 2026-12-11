@@ -706,7 +706,7 @@ const Does: React.FC<{ t: number }> = ({ t }) => {
                 const e = pop(t, at, 0.5);
                 const fan = io(t, v(29.48), 0.6);
                 return t < at ? null : (
-                  <Img key={p} src={post([1, 2, 0][i])} style={{ position: "absolute", left: mix(320, [40, 320, 600][i], fan), top: mix(820, [880, 800, 880][i], fan), width: 440, height: 440, objectFit: "cover", borderRadius: 26, border: `3px solid ${EDGE}`, boxShadow: "0 40px 80px rgba(0,0,0,0.65)", transform: `translateZ(${(i === 1 ? 120 : 0) + (1 - e) * 700}px) rotate(${mix([-3, 0, 3][i], [-10, 0, 10][i], fan).toFixed(2)}deg) scale(${(0.9 + 0.1 * e).toFixed(3)})`, opacity: Math.min(1, e * 3), zIndex: i === 1 ? 3 : 1 }} />
+                  <Img key={p} src={post([1, 2, 0][i])} style={{ position: "absolute", left: mix(320, [40, 320, 600][i], fan), top: mix(820, [880, 800, 880][i], fan), width: 440, height: 440, objectFit: "cover", borderRadius: 26, border: `3px solid ${EDGE}`, boxShadow: "0 40px 80px rgba(0,0,0,0.65)", transform: `translateZ(${(i === 1 ? 120 : 0) + (1 - Math.min(1, e)) * 320}px) rotate(${mix([-3, 0, 3][i], [-10, 0, 10][i], fan).toFixed(2)}deg) scale(${(0.9 + 0.1 * e).toFixed(3)})`, opacity: Math.min(1, Math.max(0, e - 0.1) * 3), zIndex: i === 1 ? 3 : 1 }} />
                 );
               })}
             </>
