@@ -1,6 +1,7 @@
 import { loadFont as loadDM } from "@remotion/google-fonts/DMSans";
 import { loadFont as loadOutfit } from "@remotion/google-fonts/Outfit";
-import { AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Audio, Easing, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
+import MAPA from "./mapa-voz.json";
 
 // ÓTICAS VI&VER — campanha "Natal em Família". Anúncio de 45 s, 9:16.
 // Oferta (dos posts de 30/11 do @oticasviver): 1º óculos 30% de desconto, 2º 40%, 3º 60%;
@@ -14,7 +15,17 @@ const { fontFamily: DM } = loadDM("normal", { weights: ["500", "700"], subsets: 
 
 export const VV_FPS = 30;
 const VO = 0.15;
-export const VV_FRAMES = 45 * VV_FPS;
+// o vídeo segue a narração: mapa-voz.json liga o tempo de cada palavra no código (0–45 s) ao tempo falado
+const ANCH = MAPA.anchors as [number, number][];
+export const VV_FRAMES = Math.ceil(MAPA.duration * VV_FPS);
+const oldOf = (n: number) => {
+  for (let i = 1; i < ANCH.length; i++) {
+    const [o0, n0] = ANCH[i - 1];
+    const [o1, n1] = ANCH[i];
+    if (n <= n1) return o0 + ((n - n0) / (n1 - n0)) * (o1 - o0);
+  }
+  return 45;
+};
 const BG = "#140304";
 const GOLD = "#FFC61A";
 const WHITE = "#FFF5E6";
@@ -674,7 +685,7 @@ const Does: React.FC<{ t: number }> = ({ t }) => {
               <Label e={1}>DESCONTO PROGRESSIVO</Label>
               <div style={{ marginTop: 50, display: "flex", flexDirection: "column", gap: 52 }}>
                 {LADDER.map(([name, pct], i) => {
-                  const e = k(t, a + 0.15 + i * 0.22, 0.55);
+                  const e = k(t, [27.9, 28.03, 28.15][i], 0.1);
                   return (
                     <div key={name} style={{ display: "flex", alignItems: "center", gap: 22 }}>
                       <Glasses w={120} sw={5} color={i === 2 ? GOLD : WHITE} />
@@ -880,7 +891,7 @@ const SCENES: { C: React.FC<{ t: number }>; at: number }[] = [
 ];
 export const ViverNatal: React.FC = () => {
   const f = useCurrentFrame();
-  const t = f / VV_FPS;
+  const t = oldOf(f / VV_FPS);
   return (
     <AbsoluteFill style={{ background: BG }}>
       {SCENES.map((s, i) => {
@@ -894,6 +905,8 @@ export const ViverNatal: React.FC = () => {
       {SCENES.slice(1).map((s) => (
         <Wipe key={s.at} t={t} at={s.at} />
       ))}
+      <Audio src={asset("narracao.wav")} />
+      <Audio src={asset("trilha.wav")} volume={(fr) => interpolate(fr / VV_FPS, [0, 0.3, 0.5, MAPA.duration - 2.5, MAPA.duration - 1.2], [0.5, 0.5, 0.16, 0.16, 0.45], cl)} />
     </AbsoluteFill>
   );
 };
