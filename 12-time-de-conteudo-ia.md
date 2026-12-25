@@ -102,7 +102,7 @@ Também funciona pedir em português normal ("produz o carrossel de case da óti
 
 ## Antes da primeira peça
 
-- [x] Identidade visual definida no `marca/guia-da-marca.md` (manual completo: https://claude.ai/artifact/LY9VqZHXk3cZzn4APa7f6G).
+- [x] Identidade visual definida no `marca/guia-da-marca.md` (versão visual: `marca/guia-da-marca.pdf`).
 - [ ] Conferir as palavras-chave ativas no guia contra o que está configurado no ManyChat.
 - [ ] Rodar uma peça de teste (sugestão: o Reel de vagas de Natal de sexta, 20/11, que já tem molde na ficha R07).
 

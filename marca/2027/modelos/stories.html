@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="base.css"><body><script src="../../rebranding-2027/pecas/kit.js"></script><script src="../../rebranding-2027/pecas/pc.js"></script>
+<script src="pecas.js"></script><script src="camadas.js"></script>
+<title>Stories</title>
+<script>
+const bt = (t, o = '') => `<div style="flex:1;padding:46px 20px;text-align:center;font:700 56px Archivo;${o}">${t}</div>`;
+montar([
+  story({nome: 'story-abertura', fundo: 'url(fotos/ra_sa.png) center/cover', x: tit('Tudo começa<br>em um pixel.', 'left:78px;bottom:318px;font-size:140px')}),
+  story({nome: 'story-pergunta', fundo: GE, x: tit('Você sabe quanto custou a sua última venda?', 'left:78px;right:58px;top:470px;font-size:150px') + `<div style="position:absolute;left:82px;right:82px;bottom:340px;background:#fff;display:flex;color:${AZ}">${bt('Sei', 'border-right:4px solid #dbe9fb')}${bt('Nem imagino')}</div>`}),
+  storyFoto({nome: 'story-andre', fundo: AZ, titulo: 'Antes de anunciar, eu pergunto.', foto: 'fotos/n_ret_gelo.jpg', apoio: 'O que você já tentou?'}),
+  storyFoto({nome: 'story-cena', fundo: NO, titulo: 'O anúncio trouxe gente. E a venda?', foto: 'fotos/ft_ima.jpg', pos: '30% 45%', apoio: 'Vamos achar onde parou.'}),
+  story({nome: 'story-convite', fundo: 'url(fotos/ra_sb.png) 0 0/1180px auto', x: tit('Me conta<br>o que você vende.', 'left:78px;top:395px;font-size:108px') + `<div style="position:absolute;left:82px;bottom:340px;background:${GR};color:#fff;padding:48px 64px;font:700 60px Archivo">Me chama no Direct</div>`}),
+]);
+</script>

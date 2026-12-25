@@ -129,7 +129,7 @@ Verba de anúncio é sempre à parte e o cliente paga direto na plataforma. Paga
 - Social: técnico, mas termina no que muda no dinheiro do cliente. Pilares: diagnóstico antes do anúncio · lead qualificado, não lead barato · o ecossistema inteiro vende · sem milagre: dado, teste e ajuste.
 **Terms we own:** Raio-X; "a gente começa pela oferta"; "uma loja, um Natal"; "o 13º tem dono"; "lead qualificado, não lead barato".
 **Never use (and why):** as palavras de "Words to avoid" (soam como fórmula de guru); depoimento, print ou faturamento inventado (regra 1 da marca); rosto do fundador ou de cliente gerado por IA (regra 3); erro de empresa real com nome (elogio público, crítica nunca).
-**Visual (para peças):** Papel #F8F7F6, Tinta #0A0909, Ouro #C4962A (pouco, ~3–5%); DM Sans + Newsreader itálico na palavra que emociona; pedido sempre numa faixa ouro com texto tinta. Detalhes em `marca/guia-da-marca.md`.
+**Visual (para peças):** Azul #1f5fe0, Gelo #dbe9fb, Azul-noite #121c33, Grafite #101214 e Coral #ff5a3c só no pixel e em detalhes; letra Archivo. Detalhes em `marca/guia-da-marca.md`.
 
 ## Proof Points
 **Metrics:** Resultados de anúncios da proposta atual: MISSING. O histórico de maio/2026 da conta PIXEL.CO 01 é de outra proposta e **não serve de referência** (decisão de 13/11/2026). Fato de mercado: em 10/12/2025 o Governo do AP pagou R$ 89,4 milhões da 2ª parcela do 13º a 37,5 mil servidores; o prazo legal é 20/12.

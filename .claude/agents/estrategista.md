@@ -29,7 +29,7 @@ O pedido (um tema, uma data do calendário, "a próxima pauta" ou "a semana") e 
 # Pauta: [título de trabalho]
 - Data de postagem: DD/MM/AAAA · Dia da série: N (Dia 1 = 06/11/2026, então N = data − 05/11)
 - Objetivo: alcance | lead | venda | prova | comunidade
-- Público: A (empresário de Macapá) | B (quem acompanha) | A+B
+- Público: dono de negócio do Amapá | dono de negócio do Brasil
 - Pilar: Agência do Zero | Por que funciona | Marketing pra Macapá | Prova
 - Formato: Reel | Carrossel | Stories | Imagem
 - Molde e referência: [nome do molde] · ficha [R0x/C0x]

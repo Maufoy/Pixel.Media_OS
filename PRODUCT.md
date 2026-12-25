@@ -55,7 +55,7 @@ Pilares fixos da comunicação (arquivo 06): 1 Diagnóstico antes do anúncio ·
 
 ## Brand Commitments
 
-- Nome: **Pixel Media**. Logo e símbolo: um único pixel dourado com cantos de 18%, que é o ponto final de "Pixel Media". Arquivos em `marca/logo/` e `marca/padroes/`. A identidade completa está em `marca/guia-da-marca.md` e no manual (https://claude.ai/artifact/LY9VqZHXk3cZzn4APa7f6G, versão 1).
+- Nome: **Pixel Media**. Símbolo desde 24/12/2026: o P que solta o pixel (`marca/rebranding-2027/simbolo/g-p-solta.svg`). A identidade completa está em `marca/guia-da-marca.md` e `marca/guia-da-marca.pdf`. As páginas no ar seguem a identidade antiga (pixel dourado, `marca/logo/`) até a troca, conforme `marca/rebranding-2027/plano-aplicacao.md`.
 - Proibido: verde (do IG antigo), o logo laranja de pixels arquivado em `marca/_arquivo-versao-laranja/` e o manual v2 (tipografia Druk/Helvetica), que foi rejeitado.
 - **Voz:** direta, honesta, concreta, simples e local (Macapá, Santana, o comércio do centro). Trata o leitor por "você", e o fundador fala na primeira pessoa. Palavras evitadas: "alavancar", "escalar" (com o público principal), "sinergia", "gatilho mental", "fórmula" e "segredo que ninguém conta". Títulos afirmam um fato e não perguntam.
 - **Nada gerado por IA no lugar do real:** IA nunca faz o rosto do fundador, de clientes ou de pessoas reais, nem a fachada ou o produto de um cliente como se fosse foto. IA serve só para apoio (ilustração, fundo, mockup, foto conceitual sem rosto reconhecível).

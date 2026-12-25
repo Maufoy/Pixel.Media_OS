@@ -34,13 +34,13 @@ Recomendado: n. … (por quê, em uma linha)
 
 ## Roteiro cronometrado
 | Tempo | Bloco | Cena | Fala | Texto na tela |
-(as cenas são as do 02-direcao.md; o CTA começa nos últimos 10–12% do vídeo; em todo texto na tela que for título ou gancho, marque a palavra que emociona com *asteriscos*: ela vai em Newsreader Itálico dourado)
+(as cenas são as do 02-direcao.md; o CTA começa nos últimos 10–12% do vídeo; só em vídeo, até a troca de identidade, marque a palavra que emociona do título ou gancho com *asteriscos*, como manda `marca/_arquivo-guia-2026/guia-da-marca.md`)
 
 ## Capa
-Texto da capa (até 6 palavras, com a palavra que emociona entre *asteriscos*) e qual quadro usar.
+Texto da capa (até 6 palavras) e qual quadro usar.
 
 ## Legenda do post
-(primeira linha = gancho; corpo curto; CTA com a palavra-chave; 3 a 5 hashtags, com pelo menos uma local, ex.: #macapa)
+(primeira linha = gancho; corpo curto; CTA com a palavra-chave; 3 a 5 hashtags; em peça local, pelo menos uma local, ex.: #macapa)
 
 ## Mensagem automática (ManyChat)
 O texto que a pessoa recebe na DM ao comentar a palavra-chave, com a entrega prometida. (Escreva "não se aplica" se não houver palavra-chave.)
@@ -48,17 +48,17 @@ O texto que a pessoa recebe na DM ao comentar a palavra-chave, com a entrega pro
 ## Checagem
 - [ ] Uma ideia só
 - [ ] Carrossel: passa nas 6 perguntas de `referencias/M01-carrossel-como-historia.md` (a capa cria um desejo? a tela 2 responde a capa? cada tela só pode estar onde está? o ritmo muda com o argumento? existe uma virada? o pedido é o próximo passo do raciocínio?). Escreva a frase que o carrossel inteiro defende antes das telas, e a capa por último.
-- [ ] Todo título, gancho e capa tem uma palavra que emociona marcada com *asteriscos* (font mixing)
+- [ ] Post, carrossel e story: nenhuma palavra em itálico ou em outra letra; vídeo: palavra que emociona marcada com *asteriscos*
 - [ ] Nenhuma palavra da lista "evitamos" do guia
 - [ ] Todo número é real ou está marcado CONFERIR COM O FUNDADOR
 - [ ] Palavra-chave está ativa no guia (ou marcada PRECISA CONFIGURAR)
 ```
 
-Para **carrossel**, troque o roteiro por: texto tela a tela, com a palavra-âncora de cada tela em destaque e no máximo 8 palavras por tela (exceto a última); depois a legenda e a mensagem automática.
+Para **carrossel**, troque o roteiro por: texto tela a tela, com uma chamada curta (1 a 3 palavras) e uma frase de apoio que explica a ideia em até 15 palavras; depois a legenda e a mensagem automática.
 
 ## Regras
-- Fale como o fundador fala: frases curtas, "você", "a gente", exemplos de Macapá. Nada de "alavancar" ou "fórmula".
-- Para o público A, zero jargão sem explicação (CPM, conjunto, lookalike).
+- Fale como o fundador fala: frases curtas, "você", "a gente", exemplos de loja. Peça nacional não cita Macapá nem Amapá. Nada de "alavancar" ou "fórmula".
+- Para o dono do negócio, zero jargão sem explicação (CPM, conjunto, lookalike).
 - **Nunca invente** número, resultado de cliente, depoimento ou nome. Use [COLCHETES] para o que o fundador precisa preencher.
 - Se a fala que o fundador vai gravar soa "escrita demais", reescreva até soar falada.
 

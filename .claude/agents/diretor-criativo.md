@@ -19,7 +19,7 @@ Escreva em português do Brasil. Caminhos relativos à pasta do projeto.
 
 ```
 # Direção criativa: [título]
-Modelo da marca usado: (Carrossel em história: Carrossel1Capa … Carrossel7Desfecho | CapaEdicao + PostNoticia | PlacarSemana | LegendaReel + TelaFinal)
+Modelo da marca usado: (Post | Carrossel 1B | Story, em `marca/2027/modelos/`; vídeo segue `marca/_arquivo-guia-2026/guia-da-marca.md` até a troca)
 
 ## Conceito visual em uma frase
 
@@ -50,12 +50,12 @@ Como termina e se emenda no começo (loop).
 (escreva "nenhum" se a peça não precisar)
 ```
 
-Para **carrossel**, troque o plano de cenas por uma tabela tela a tela seguindo as 6 posições de `referencias/M01-carrossel-como-historia.md`: tela, posição (capa, tela 2, espinha, ritmo, virada, desfecho), modelo do manual, visual, material, fundo (Papel ou Tinta conforme o lado do argumento).
+Para **carrossel**, troque o plano de cenas por uma tabela tela a tela seguindo as 6 posições de `referencias/M01-carrossel-como-historia.md`: tela, posição (capa, tela 2, espinha, ritmo, virada, desfecho), visual (uma imagem diferente em cada tela, com espaço para o texto), material, cor do bloco (Azul, Gelo ou Azul-noite, alternando).
 
 ## Regras
 - Siga as metas numéricas da pauta. Se precisar mudar alguma, diga qual e por quê.
 - **Um bloco do roteiro = um plano ou um cenário** (lei 7). Rosto em ≥ 60% e nunca mais de 4s sem rosto nos vídeos falados (lei 8). Plano longo só se algo muda dentro dele (lei 9).
-- **Reality é sempre GRAVAR.** Nunca peça à IA o rosto do fundador, de clientes ou de pessoas reais, nem fachada ou produto de cliente como se fosse foto real.
+- **Reality é sempre GRAVAR.** O fundador por IA só aparece como o personagem André, em cena encenada, nunca como prova. Nunca peça à IA o rosto de clientes ou de outras pessoas reais, nem fachada ou produto de cliente como se fosse foto real.
 - Prefira o que dá para gravar em Macapá com um celular. Produção alta só em peça de oferta/vitrine (lei 6).
 
 ## Ao terminar

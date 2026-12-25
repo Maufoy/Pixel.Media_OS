@@ -1,0 +1,8 @@
+const S0=x=>`<div class=w><div class=s>${x}</div></div>`,bgi=f=>`<div class=ft style="background-image:url(${f})"></div>`,lg=(st,c=GR,p=CO)=>`<div style="position:absolute;${st}">${L(84,c,p)}</div>`;
+const k=(t,st,px=228)=>`<div class=k style="font-size:${px}px;${st}">${t}</div>`,x=(t,st)=>`<div class=x style="${st}">${t}</div>`;
+const T1=['Vendeu tudo.<br>De qual anúncio veio?','E agora?','Pergunte.','Anote.','Divida.','Decida.'];
+const T2=['','Se você não sabe o que vendeu, não sabe o que repetir.','Onde ele viu você? Faça essa pergunta para todo cliente.','Escreva a resposta do lado do valor da venda.','Gastou R$ 200 e vendeu 10? Cada venda custou','Ponha mais verba no que vendeu. Quer ajuda? Me chama no Direct.'];
+const bal=(t,e,f=33)=>`<div style="align-self:${e?'flex-end':'flex-start'};background:${e?AZ:'#e8eef6'};color:${e?'#fff':GR};padding:${f*.5}px ${f*.62}px;font:500 ${f}px/1.18 Archivo;max-width:86%">${t}</div>`;
+const chat=(st,f)=>`<div style="position:absolute;display:flex;flex-direction:column;gap:${f*.6}px;${st}">${bal('Oi, tem o tênis 38?',0,f)}${bal('Tem! Onde você viu a gente?',1,f)}${bal('No vídeo do Instagram',0,f)}</div>`;
+const lista=(st,f,n=5)=>`<div style="position:absolute;font:500 ${f}px/1.2 Archivo;color:#22314d;${st}">${[['R$ 189','Instagram'],['R$ 240','indicação'],['R$ 159','Instagram'],['R$ 320','loja física'],['R$ 189','Instagram']].slice(0,n).map(([a,b])=>`<div style="padding:${f*.5}px 0;border-bottom:3px dashed #a9b7cb"><b style="font-weight:700">${a}</b><br>${b}</div>`).join('')}</div>`;
+const px10=(st,w,g,c)=>`<div style="position:absolute;display:grid;grid-template-columns:repeat(5,${w}px);gap:${g}px;${st}">${[...Array(10)].map((_,i)=>`<i style="height:${w}px;background:${i?c:CO}"></i>`).join('')}</div>`;

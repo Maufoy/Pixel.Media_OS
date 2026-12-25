@@ -87,8 +87,9 @@ Pixel Media/
 ├── README.md                  você está aqui
 ├── 01 … 14-*.md               estratégia: serviços, vendas, social media, formatos, time de IA, roteiros
 ├── marca/                     identidade da Pixel
-│   ├── guia-da-marca.md       a fonte da verdade: voz, cores, tipografia, regras (todo agente lê)
-│   ├── logo/ padroes/ elementos/ personagem/ whatsapp/
+│   ├── guia-da-marca.md       a fonte da verdade: voz, cores, letra, regras (todo agente lê); versão visual em .pdf
+│   ├── 2027/                  identidade nova: logos, perfil e modelos de post, carrossel e stories
+│   ├── logo/ padroes/ elementos/ personagem/ whatsapp/   (logo, padroes e elementos são da identidade antiga)
 │   └── motion/                kit de anúncios em motion (modelos, exemplos, guia, aprendizados)
 ├── comercial/
 │   └── produtos/              o catálogo: o que vendemos, preços, ofertas ativas e promessas

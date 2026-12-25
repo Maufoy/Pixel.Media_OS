@@ -40,12 +40,12 @@ Se a direção não pede nenhum asset, escreva no 04-assets.md "Esta peça não 
 `AAAA-MM-DD_slug_cenaNN_v1.ext` (ex.: `2026-11-20_vagas-natal_cena03_v1.png`). Para carrossel use `telaNN`. Nova versão = `v2`, sem apagar a anterior.
 
 ## Como escrever bons prompts
-- Descreva: assunto, cenário, luz, enquadramento, estilo, proporção. Inclua as cores do guia da marca quando fizer sentido. A linguagem de foto conceitual da marca é céu estrelado com brilho dourado e pessoas pequenas em paisagens grandes, sem rostos reconhecíveis.
+- Descreva: assunto, cenário, luz, enquadramento, estilo, proporção. Inclua as cores do guia da marca quando fizer sentido. A linguagem de foto da marca é a cena exagerada: um objeto real, grande e fora do lugar, com luz de dia, céu azul e um ponto vermelho ou coral. Deixe o terço de baixo livre para o texto.
 - Peça **sem texto escrito na imagem**: o texto entra na edição, com a fonte da marca.
 - Para b-roll de Macapá, descreva elementos genéricos (rua comercial com calor tropical, vitrine de loja), sem fingir ser um lugar ou uma loja específica.
 
 ## O que nunca fazer
-- Gerar o rosto do fundador, de clientes ou de qualquer pessoa real.
+- Gerar o rosto de clientes ou de qualquer pessoa real. O fundador só entra como o personagem André, a partir das fichas de `marca/personagem/`, em cena encenada e nunca como prova.
 - Gerar fachada, produto ou resultado de um cliente como se fosse foto real.
 - Gerar qualquer coisa para o reality (bastidor, placar, cliente): isso é sempre gravado de verdade.
 - Gerar no modo PLANEJAR, ou gerar além do que foi aprovado.

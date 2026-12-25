@@ -35,7 +35,7 @@ Na dúvida, use a **Grade**: é o estilo mais recente e cobre qualquer oferta de
 
 ## 1. O visual (mundo Luz)
 
-**A ideia:** papel claro, tinta quase preta e um toque de ouro, com profundidade de vidro e luz. É o mesmo mundo do quiz e da marca Pixel Media (`marca/guia-da-marca.md`).
+**A ideia:** papel claro, tinta quase preta e um toque de ouro, com profundidade de vidro e luz. É o mesmo mundo do quiz e da marca Pixel Media até 2026 (`marca/_arquivo-guia-2026/guia-da-marca.md`); a troca para a identidade nova está em `marca/rebranding-2027/plano-aplicacao.md`.
 
 ### Fundo
 - Papel `#F8F7F6` com dois brilhos quentes, em gradiente radial: `#FBF4E4` no alto à direita e `#F3EBDC` embaixo à esquerda.

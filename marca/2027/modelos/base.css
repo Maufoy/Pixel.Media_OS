@@ -1,0 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=block");
+*{margin:0;box-sizing:border-box}body{width:1080px;font-family:Archivo}svg{display:block;flex:none}
+.tela{position:relative;width:1080px;overflow:hidden}
+.txt{position:absolute;font:500 74px/1.14 Archivo;letter-spacing:-.025em}
+.tit{line-height:1.03;letter-spacing:-.04em}

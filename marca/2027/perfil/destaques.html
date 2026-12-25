@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><title>Capas dos destaques</title><style>*{margin:0;box-sizing:border-box}.tela{position:relative;width:1080px;height:1920px;overflow:hidden}canvas{width:100%;height:100%}</style>
+<div id="a"></div>
+<script src="../../rebranding-2027/pecas/glass.js"></script><script src="../../rebranding-2027/pecas/kit.js"></script><script src="../../rebranding-2027/pecas/ic3.js"></script><script src="../../rebranding-2027/pecas/pc.js"></script>
+<script>
+// ícone no meio: o Instagram corta um círculo no centro da imagem
+const LU = [[.3, .76, .3, .4, -.7, 0, 1], [.56, .48, .2, .36, -.7, 1, 1.1], [.74, .24, .15, .26, -.7, 2, 1.1]];
+const CLARO = [GE, ['#0d39b8', '#2a6dff', '#8cc4ff'], '0 60px 70px #1f5fe04d'], ESCURO = [NO, ['#1f5fe0', '#4f93ff', '#d6e9ff'], '0 0 70px #2f74ff66'];
+a.innerHTML = [['anuncios', 'anuncio', CLARO], ['videos', 'video', ESCURO], ['numeros', 'resultado', CLARO], ['duvidas', 'conversa', ESCURO]].map(([nome, icone, [fundo, cor, sombra]]) =>
+  `<div class="tela" data-nome="destaque-${nome}" data-alt="1920" style="background:${fundo}"><div style="position:absolute;left:0;top:420px;width:1080px;height:1080px">${V(`inset:0;filter:drop-shadow(${sombra})`, {w: 1080, h: 1080, s: 1080 * .5 / 192, B: 9, A: 46, cor, luz: LU, solto: 1, pol: PG[icone][1].map(p => p.map(([x, y]) => [x * 8, y * 8]))})}</div></div>`).join('');
+pinta();
+</script>
