@@ -18,6 +18,18 @@ Ler antes de qualquer análise ou rascunho de campanha da Pixel. Atualizar a cad
 - 5 VÍDEOS COM IA (oferta R$ 499), só 08/12: R$ 12,86 em 4 anúncios, 295 impressões, 0 conversas, 2 cliques.
 - Retenção: 3 s de tempo médio, 4% a 6% chegam a 25% do vídeo.
 
+## Resultados de 01/11 a 24/12/2026
+| Campanha | Gasto | Impressões | Conversas (Meta) |
+|---|---|---|---|
+| ENGAJAMENTO · WHATSAPP (dashboard R$ 21,31 + vídeos IA R$ 17,62) | R$ 38,93 | 1.078 | 2, ambas do dashboard |
+| VÍDEOS IA · WHATSAPP · MCP | R$ 23,38 | 511 | 1 (00b VSL oferta) |
+| ENGAJAMENTO · VIDEO VIEW (2 reels do André) | R$ 23,46 | 5.053 | não era o objetivo |
+| ENGAJAMENTO · POST ("Essa é a Pixel") | R$ 6,65 | 183 | não era o objetivo |
+
+- Segundo o fundador, só 1 virou lead. Total investido: R$ 92,42, pouco para reprovar qualquer oferta.
+- Assistiram até o ThruPlay: reels do André 16% das reproduções (767 de 4.873); vídeos IA 5% (22 de 465). Objetivos diferentes, então é pista.
+- **Em 24/12 a entrega está parada: limite de gastos da conta atingido.** VIDEO VIEW e VÍDEOS IA continuam ativas e podem voltar a gastar se o limite subir.
+
 ## Diagnóstico (09/12/2026)
 - 5 VÍDEOS não falhou: a amostra é pequena demais.
 - 2 anúncios saíram pela página pessoal. Pendente: confirmar o número do WhatsApp.
