@@ -1,8 +1,8 @@
 # Reel 3D de venda · Marcos Alfa apresenta a Pixel Media
 
 > Status: roteiro e plano para aprovação. Sem data definida.
-> Formato: 1080 × 1920, 38,4 s, 30 quadros por segundo, 100 BPM (1 batida = 18 quadros, 1 compasso = 2,4 s). Total: 16 compassos, 1.152 quadros.
-> Objetivo: vender animação de produto e de logo para donos de loja.
+> Formato: 1080 × 1920, 57,6 s, 30 quadros por segundo, 100 BPM (1 batida = 18 quadros, 1 compasso = 2,4 s). Total: 24 compassos, 1.728 quadros.
+> Objetivo: vender animação de produto, logo e produção gravada misturada com IA para donos de loja.
 > Apresentador: **Marcos Alfa**, personagem 3D. Aqui ele fala para a câmera.
 
 ## Parte 1 · O roteiro
@@ -19,9 +19,19 @@
 | 6 | 19,2–24,0 s | 577–720 | Quatro caixas em sequência, 36 quadros cada: **perfume** sai da água, **relógio** monta as peças, **lanche** empilha as camadas, **celular** gira e acende a tela. | Um corte a cada 2 batidas, 100 mm | "Perfume, relógio, lanche, o que você vender." | Um som próprio por produto |
 | 7 | 24,0–28,8 s | 721–864 | **Logo:** a última caixa abre e solta metal líquido, que vira a logo de uma marca inventada e trava com um brilho. | Recuo lento, 35 mm | "E a sua logo ganhando vida." | Música suspensa e nota cheia no encaixe |
 | 8 | 28,8–33,6 s | 865–1008 | Todos os produtos flutuam em volta do Marcos. Ele gira o dedo e eles orbitam. | Meia volta em torno dele, 35 mm | "Feito com IA e dirigido por gente, pra sua rede social chamar atenção e o seu produto ser visto." | Música cheia |
-| 9 | 33,6–38,4 s | 1009–1152 | Ele empurra uma caixa vazia para a lente. Dentro, só o pixel dourado. A câmera entra na caixa e vira a tela final. | Avança para dentro da caixa | "Tem loja? Chama no WhatsApp e mostra o que você vende." | Último acorde |
+| 9 | 33,6–38,4 s | 1009–1152 | **A cena volta para o Marcos.** Os produtos pousam atrás dele. Ele abre a case, pega a câmera e a apoia no ombro. | Meio corpo, 50 mm; detalhe da mão na câmera | "E tem mais: a Pixel Media também faz produção." | Música abaixa; trava da case; clique da câmera |
+| 10 | 38,4–43,2 s | 1153–1296 | Ele filma uma modelo na calçada, usando o tênis e a camisa que saíram das caixas. Ela caminha para a lente. | Por cima do ombro do Marcos; o visor mostra a cena | "A gente grava de verdade..." | Bipe de gravação; passos |
+| 11 | 43,2–48,0 s | 1297–1440 | **A transformação:** ela pisa no chão e uma onda de luz sai do tênis. A calçada vira uma cidade gigante, o tênis cresce como um prédio e gotas ficam paradas no ar. A pessoa continua a mesma; o mundo muda. | Entra pelo visor e gira em volta dela, 24 mm | "...e mistura a gravação com IA." | Grave no pisão; a música explode |
+| 12 | 48,0–52,8 s | 1441–1584 | **A oferta:** tudo volta para a vitrine, com produto, logo, camisa e a cena gravada na tela. O texto da oferta entra peça por peça. | Vitrine inteira, 35 mm, Marcos ao lado | "As cinco primeiras lojas que fecharem um produto ganham a logo animada." _(provisório)_ | Uma nota por item |
+| 13 | 52,8–57,6 s | 1585–1728 | Ele empurra uma caixa vazia para a lente. Dentro, só o pixel dourado. A câmera entra na caixa e vira a tela final. | Avança para dentro da caixa | "Tem loja? Chama no WhatsApp e mostra o que você vende." | Último acorde |
 
 **Tela final:** fundo Tinta, logo negativo e faixa Ouro com texto Tinta: "Chama no WhatsApp".
+
+**Versão curta para anúncio (31,2 s):** cenas 1, 4, 5, 7, 10, 11 e 13. A completa fica no perfil.
+
+**Cena 10 e 11 no vídeo:** a modelo é um personagem 3D inventado. Quando houver uma gravação real, com autorização por escrito da pessoa, ela entra no lugar e a transformação fica ainda mais forte, porque o "antes" é de verdade.
+
+**Oferta:** a frase da cena 12 é uma sugestão. Só entra no vídeo depois de decidida, com o número real de vagas, e sai do ar quando elas acabarem.
 
 **Ajuste na fala:** "te fazer vender mais" e "rede social bombar" viraram "chamar atenção" e "o seu produto ser visto". As regras da casa proíbem prometer resultado de venda por causa do vídeo, e a frase nova diz algo que dá para cumprir.
 
@@ -51,6 +61,7 @@ Dificuldade: ● simples · ●● média · ●●● trabalhosa
 - **Produto em cena:** um produto, um movimento principal.
 - **Coleção:** o mesmo movimento em vários produtos da loja. A cena é reaproveitada, então o segundo produto dá menos trabalho que o primeiro.
 - **Lançamento:** produto, logo e cortes curtos para anúncio.
+- **Gravado + IA:** a Pixel grava a pessoa ou o produto e transforma o cenário em volta. Não muda o rosto nem o corpo de quem aparece, e o produto continua fiel.
 - **Mais tráfego:** colocar verba atrás do vídeo, serviço que a Pixel já vende.
 
 Preço sugerido e ainda não decidido: ver `reel-esse-tenis-nao-foi-filmado.md`.
@@ -75,12 +86,15 @@ Preço sugerido e ainda não decidido: ver `reel-esse-tenis-nao-foi-filmado.md`.
 
 | Já existe | Falta criar |
 |---|---|
-| Marcos Alfa em 3D, sorriso, piscada e dança | **Boca sincronizada com a fala**, gestos de apresentador, saltar da caixa |
+| Marcos Alfa em 3D, sorriso, piscada, dança, **pegar a câmera e filmar** | **Boca sincronizada com a fala**, gestos de apresentador, saltar da caixa |
 | Estúdio e iluminação | Parede de caixas, tampas e papel de seda |
+| Rua, câmera, case | Modelo 3D, caminhada, onda de luz e cidade gigante |
 | | Tênis, camisa, logo inventada, perfume, relógio, lanche e celular |
 
 ## Antes de publicar
 
+- [ ] **Produção gravada no catálogo.** Hoje ela não está à venda como produto: os planos com gravação do Pixel Motion foram descartados em 09/12/2026. Definir o que entra, preço, prazo e cidade atendida.
+- [ ] **Oferta decidida** e registrada em `comercial/produtos/`.
 - [ ] **Voz do Marcos gravada.** A boca é animada em cima dela.
 - [ ] **Rótulo de IA no Instagram.** A Meta exige rótulo quando o conteúdo de IA pode ser confundido com real. Conferir a regra oficial e, na dúvida, marcar.
 - [ ] Produto de cliente: só com autorização, fiel ao real e apresentado como animação.
@@ -92,6 +106,6 @@ Preço sugerido e ainda não decidido: ver `reel-esse-tenis-nao-foi-filmado.md`.
 
 > E aí, galera! Você já conhece a Pixel Media?
 >
-> A gente faz sapato saltar da caixa, camisa se vestir sozinha e logo ganhar vida. Tudo em animação 3D, sem gravar.
+> A gente faz sapato saltar da caixa, camisa se vestir sozinha e logo ganhar vida. Tudo em animação 3D. E, quando precisa gravar, a gente grava e mistura com IA.
 >
 > Tem loja? Chama no WhatsApp e mostra o que você vende.
