@@ -35,6 +35,6 @@ Pelo terminal, para gerar um `.blend`:
 | 17,5 a 21s | [Pixel Motion.] · Prontos em 3 dias úteis. · Chama no WhatsApp | O pixel pousa como o ponto da logo, as alças fecham e o cursor clica |
 
 ## Pendências
-- **Som:** o filme sai mudo. Pelo kit: uma música, com whoosh nas trocas (4,6s · 9,5s · 14,5s · 17,2s) e impacto em 2,6s e 18,4s.
+- **Som:** o filme sai mudo. Pelo kit: uma música, com whoosh nas trocas (4,6s · 9,5s · 14,5s · 17,2s) e impacto em 2,6s e 18,1s.
 - **Vídeos do celular:** são as peças de demonstração do kit (clínica, loja e imobiliária). Para um cliente real, troque pelo material dele, com autorização.
 - **Preço:** ficou de fora de propósito. Assim o filme continua valendo quando a oferta mudar.

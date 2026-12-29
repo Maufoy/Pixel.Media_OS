@@ -366,7 +366,7 @@ pixel(120, 1, (0, 0, -2.7), (2 * math.pi, 2 * math.pi, 3 * math.pi), 1.25, "BOUN
 pixel(136, 1, (0, 0, -3.6), (2 * math.pi, 2 * math.pi, 4 * math.pi), 1.25, "EXPO", "EASE_IN_OUT")
 
 # ═══ CENA 2 · 5 a 9,5 s · o pixel vira a agulha da timeline
-entra(frase("Motion", T_MOTION, EST[1], 5.2, 2.7), 156, 1.3)
+entra(frase("Motion", T_MOTION, EST[1], 5.2, 2.7), 147, 1.2)
 mesa = vazio("Timeline", (0, 0, -2.6), EST[1])
 mesa.rotation_euler = (-.16, 0, 0)
 placa("Mesa", 10., 7.6, .5, .5, M_PAINEL, mesa, (0, .6, 0), .08)
@@ -398,7 +398,7 @@ pixel(DE, 2, topo_agulha(XA), (2 * math.pi - .16, 2 * math.pi, G), .62, "LINEAR"
 pixel(ATE, 2, topo_agulha(XB), (2 * math.pi - .16, 2 * math.pi, G), .62, "EXPO", "EASE_IN_OUT")
 
 # ═══ CENA 3 · 9,5 a 15 s · o celular gira e cada volta é outra marca
-entra(frase("Marca", T_MARCA, EST[2], 6.3, 1.75, esp=.4), 304, .8)
+entra(frase("Marca", T_MARCA, EST[2], 6.3, 1.75, esp=.4), 293, .8)
 fone = vazio("Celular", (0, 0, -2.0), EST[2])
 LW, LH = 6.1, 11.4
 placa("Corpo", LW + .5, LH + .5, .95, .8, M_TINTA, fone, (0, 0, 0), .12)
@@ -442,7 +442,7 @@ pixel(400, 3, (-4.4, -3, -2.4), (.3, A + 8, A), .7, "SINE", "EASE_IN_OUT")
 pixel(434, 3, (-4.4, -3, -1.2), (.3, A + 9, A), .7, "EXPO", "EASE_IN_OUT")
 
 # ═══ CENA 4 · 15 a 17,5 s · cinco vídeos, um por toque
-entra(frase("Oferta", T_OFERTA, EST[3], 5.4, 2.4), 450, .9, 14)
+entra(frase("Oferta", T_OFERTA, EST[3], 5.4, 2.4), 440, .8, 14)
 for k in range(5):
     arq, prop, base, _ = VIDEOS[k % 3]
     v = vazio(f"Video {k + 1}", ((k - 2) * 1.62, abs(k - 2) * .9 - 1.2, -2.2 - abs(k - 2) * .38), EST[3])
@@ -452,7 +452,7 @@ for k in range(5):
     tela(f"Base cartao {k + 1}", w, h, .34, material(f"Base cartao {k + 1}", base, .5, 0, .8), v, (0, -.16, 0))
     m = material_imagem(f"Video cartao {k + 1}", arq, 440, [75, 150, 95, 110, 60][k])
     tela(f"Tela cartao {k + 1}", w - .02, w * prop if prop < 1.5 else h, .01 if prop < 1.5 else .34, m, v, (0, -.175, 0), prop)
-    q = 456 + k * 7
+    q = 448 + k * 8
     estalo(v, q, 14)
     p = v.location.copy()
     chave(v, "location", q, p + Vector((0, -6, -5)))
@@ -516,20 +516,20 @@ def logo_svg(pai, larg, z):
 
 ZL = 4.7                                # altura da logo
 (alca_e, nome_logo, alca_d), PONTO, LADO = logo_svg(EST[4], 9.5, ZL)
-POUSO = 552
-visivel(nome_logo, 534)
-chave(nome_logo, "location", 534, (0, 6, ZL))
-chave(nome_logo, "location", 550, (0, 0, ZL))
-chave(nome_logo, "rotation_euler", 534, (math.pi / 2 + 1.2, 0, 0))
-chave(nome_logo, "rotation_euler", 550, (math.pi / 2, 0, 0))
+POUSO = 544
+visivel(nome_logo, 523)
+chave(nome_logo, "location", 523, (0, 6, ZL))
+chave(nome_logo, "location", 538, (0, 0, ZL))
+chave(nome_logo, "rotation_euler", 523, (math.pi / 2 + 1.2, 0, 0))
+chave(nome_logo, "rotation_euler", 538, (math.pi / 2, 0, 0))
 for o, s in ((alca_e, 1), (alca_d, -1)):    # as alças fecham na palavra quando o pixel pousa
     visivel(o, POUSO - 4)
     chave(o, "location", POUSO - 4, (s * 3.6, 0, ZL), "BACK")
     chave(o, "location", POUSO + 10, (0, 0, ZL))
 volta_final = 6 * math.pi
-pixel(536, 5, (4.2, -9, 7.5), (1.2, volta_final - 3, A - 2), .8, "QUAD", "EASE_IN")
+pixel(526, 5, (4.2, -9, 7.5), (1.2, volta_final - 3, A - 2), .8, "QUAD", "EASE_IN")
 pixel(POUSO, 5, (PONTO[0], 0, PONTO[1]), (0, volta_final, A), LADO / 1.5)
-entra(frase("Prazo", T_PRAZO, EST[4], 1.75, 1.55, 8.6, esp=.35), 558, .5, 12)
+entra(frase("Prazo", T_PRAZO, EST[4], 1.75, 1.55, 8.6, esp=.35), 548, .5, 12)
 
 botao = vazio("Botao", (0, 0, -2.3), EST[4])
 placa("Pilula", 8.6, 1.75, .87, .6, M_OURO, botao, (0, 0, 0), .12)
@@ -541,7 +541,7 @@ M_ESTILO["papel"] = _orig
 for o in let:
     o.location.x += .62
 tela("Icone WhatsApp", 1.12, 1.12, .01, material_imagem("WhatsApp", "whatsapp.png"), botao, (-3.4, -.36, 0))
-estalo(botao, 572, 16)
+estalo(botao, 562, 16)
 CLIQUE = 602
 seta = [(0, 0), (0, -1.45), (.34, -1.13), (.56, -1.62), (.79, -1.52), (.57, -1.04), (1.02, -1.0)]
 cursor = poligono("Cursor", seta, .22, M_PAPEL, EST[4], (7, -2, -7), .04)
