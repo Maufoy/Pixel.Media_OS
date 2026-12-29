@@ -3903,7 +3903,7 @@ visivel(CAMISA, a, b)
 a, b = CENAS['perfume']
 i = np.arange(a, b + 1)
 d = desce(b, i)
-curvas(PERF, 'location', i, np.c_[0 * i, 0 * i, Z_T - 1.9 + (Z_T - 1.7 + (Z_P - Z_T + 1.7) * mola(a + 7, i, .030, .17) + .05 * np.sin((i - a) / 11.) + 1.9 - Z_T - .12) * d])
+curvas(PERF, 'location', i, np.c_[0 * i, 0 * i, Z_T - 1.9 + (Z_T - 1.7 + (Z_P - Z_T + 1.7) * mola(a + 7, i, .030, .25) + .05 * np.sin((i - a) / 11.) + 1.9 - Z_T - .12) * d])
 curvas(PERF, 'rotation_euler', i, np.c_[.05 * np.sin((i - a) / 15.), .10 * ss(a + 20, a + 60, i) * d, -1.5 + 1.95 * sai(a + 8, a + 70, i, 2.4) + .45 * ss(a + 60, b, i) - .75])
 curvas(PERF, 'scale', i, np.repeat((.98 * (.5 + .5 * d))[:, None], 3, 1))
 visivel(PERF, a, b)
@@ -4117,7 +4117,7 @@ def plano(nome, ang, dist, alt, za):
 
 plano('tenis', lambda i: -.42 + .50 * sai(1, 60, i, 2) + .28 * ss(60, 216, i), lambda i: 8.2 + 5.4 * sai(1, 46, i, 2.6) - 2.4 * ss(94, 122, i) + 1.6 * ss(164, 182, i), lambda i: 1.7 + 1.9 * ss(1, 60, i) - .6 * ss(94, 122, i), lambda i: 1.95 + 1.05 * sai(1, 40, i, 2.2) + .42 * ss(94, 122, i) - .32 * ss(164, 182, i))
 plano('camisa', lambda i: .36 - .55 * ss(217, 360, i), lambda i: 14.4 - 1.5 * ss(217, 350, i), lambda i: 3.3 + .3 * ss(217, 360, i), 2.95)
-plano('perfume', lambda i: -.38 + .62 * ss(361, 504, i), lambda i: 11.0 + 1.9 * sai(361, 415, i, 2) - 1.3 * ss(420, 500, i), lambda i: 2.2 + 1.3 * ss(361, 430, i), lambda i: 2.45 + .47 * sai(361, 410, i, 2))
+plano('perfume', lambda i: -.38 + .62 * ss(361, 504, i), lambda i: 12.3 + .6 * sai(361, 415, i, 2) - 1.3 * ss(420, 500, i), lambda i: 2.2 + 1.3 * ss(361, 430, i), lambda i: 2.80 + .12 * sai(361, 410, i, 2))
 plano('lanche', lambda i: .32 - .50 * ss(505, 648, i), lambda i: 13.6 - 2.0 * ss(505, 610, i), lambda i: 4.3 - .6 * ss(505, 648, i), 3.0)
 plano('logo', lambda i: -.45 + .55 * ss(649, 720, i), lambda i: 14.2 - 1.6 * ss(690, 700, i) + .8 * ss(700, 792, i), lambda i: 2.5 + .7 * ss(649, 792, i), 3.05)
 a, b = CENAS['vitrine']
