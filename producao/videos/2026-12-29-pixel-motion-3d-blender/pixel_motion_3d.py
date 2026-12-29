@@ -249,6 +249,7 @@ def direita(txt, estilo):
 def avanco(txt, estilo):
     return direita(txt + ".", estilo) - direita(".", estilo)
 
+AR = .018                               # respiro entre letras: em 3D elas engordam e se encostam
 def frase(nome, linhas, pai, topo, tam, larg=9.2, entre=.98, esp=.5, y=0):
     """Monta a frase centralizada. 'topo' é a altura (z) da primeira linha de base."""
     letras, z = [], topo
@@ -259,8 +260,8 @@ def frase(nome, linhas, pai, topo, tam, larg=9.2, entre=.98, esp=.5, y=0):
         for txt, est in linha:
             for i, ch in enumerate(txt):
                 if ch != " ":
-                    plano.append((ch, est, x + (direita(txt[:i + 1], est) - direita(ch, est)) * fat[est]))
-            x += avanco(txt, est) * fat[est]
+                    plano.append((ch, est, x + (direita(txt[:i + 1], est) - direita(ch, est) + i * AR) * fat[est]))
+            x += (avanco(txt, est) + len(txt) * AR) * fat[est]
         t = min(tam, larg / x)
         if nl:
             z -= tam * entre * (1.08 if any(e == "ouro" for _, e in linha) else 1)
