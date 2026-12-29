@@ -93,7 +93,7 @@ Preço sugerido e ainda não decidido: ver `reel-esse-tenis-nao-foi-filmado.md`.
 
 ## Antes de publicar
 
-- [ ] **Produção gravada no catálogo.** Hoje ela não está à venda como produto: os planos com gravação do Pixel Motion foram descartados em 09/12/2026. Definir o que entra, preço, prazo e cidade atendida.
+- [ ] **Produção gravada + IA no catálogo.** Hoje a gravação só é vendida dentro do plano Completo de tráfego (1 diária e 8 vídeos por mês), com captação presencial só em Macapá e Santana. Definir se vira item avulso, com o que entra, preço e prazo. Em anúncio para o Brasil todo, não prometer gravação presencial.
 - [ ] **Oferta decidida** e registrada em `comercial/produtos/`.
 - [ ] **Voz do Marcos gravada.** A boca é animada em cima dela.
 - [ ] **Rótulo de IA no Instagram.** A Meta exige rótulo quando o conteúdo de IA pode ser confundido com real. Conferir a regra oficial e, na dúvida, marcar.
