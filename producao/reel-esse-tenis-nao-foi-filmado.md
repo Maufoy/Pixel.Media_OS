@@ -9,7 +9,7 @@
 **Big idea:** o vídeo é a própria amostra. A pessoa se impressiona com o tênis e só depois descobre que nada ali foi filmado, nem quem está segurando.
 
 - **Gancho:** um tênis salta da caixa na chuva, com uma frase que parece impossível.
-- **Virada:** "Nem eu." O André também é 3D.
+- **Virada:** "Nem eu." O Marcos Alfa também é 3D.
 - **Venda:** se dá para fazer com um tênis, dá para fazer com o produto de quem assiste.
 
 ## Roteiro cena a cena
@@ -18,13 +18,13 @@
 |---|---|---|---|---|---|---|
 | 1 | 0,0–2,4 s | 1–72 | Rua molhada à noite. A tampa da caixa salta e o tênis dispara para cima, levando papel de seda e gotas. Texto: **Esse tênis *não foi* filmado.** | Rente ao chão, 24 mm; sobe com o tênis | "Esse tênis não foi filmado." | Tampa, sopro de ar, grave no salto |
 | 2 | 2,4–7,2 s | 73–216 | Tudo desacelera. O tênis gira no ar, o cadarço se amarra sozinho e o solado abre em camadas: borracha, amortecimento, palmilha, tecido. Tudo se encaixa num estalo. | Volta de 180° em torno do tênis, 85 mm; gotas em primeiro plano | "Nem a caixa. Nem a rua." | Música suspensa; um clique por camada |
-| 3 | 7,2–9,6 s | 217–288 | O tênis cai na mão do André. O braço cede com o peso, ele olha para a lente e dá um meio sorriso. | Meio corpo, 50 mm, parada | "Nem eu." | Silêncio de 1 batida antes da fala |
+| 3 | 7,2–9,6 s | 217–288 | O tênis cai na mão do Marcos Alfa. O braço cede com o peso, ele olha para a lente e dá um meio sorriso. | Meio corpo, 50 mm, parada | "Nem eu." | Silêncio de 1 batida antes da fala |
 | 4 | 9,6–14,4 s | 289–432 | Ele estala os dedos. A rua se desmonta e vira estúdio escuro. As gotas viram metal líquido e formam a **logo da marca do tênis**, que gira e trava com um brilho. | Recua do rosto e revela a logo, 35 mm | "É tudo animação 3D. E a sua marca também pode ser." | Estalo de dedos; a batida entra cheia; som de metal |
 | 5a | 14,4–16,2 s | 433–486 | **Perfume:** o frasco emerge da água e a tampa encaixa | Detalhe, 100 mm | "Perfume." | Vidro |
 | 5b | 16,2–18,0 s | 487–540 | **Hambúrguer:** as camadas caem e empilham, o queijo escorre | Lateral, câmera lenta | "Hambúrguer." | Chapa |
 | 5c | 18,0–19,8 s | 541–594 | **Óculos:** as peças voam e montam a armação, luz corre na lente | Volta rápida, 85 mm | "Óculos." | Cliques de encaixe |
 | 5d | 19,8–21,6 s | 595–648 | **Café:** o pacote infla, grãos explodem em volta e a logo se imprime | De cima, descendo | "Café." | Grãos caindo |
-| 6 | 21,6–24,0 s | 649–720 | O André coloca a caixa do tênis ao lado dos outros quatro produtos. A luz acende um por um. | Vitrine inteira, 35 mm | "Você manda as fotos e a logo." | Uma nota por luz |
+| 6 | 21,6–24,0 s | 649–720 | O Marcos Alfa coloca a caixa do tênis ao lado dos outros quatro produtos. A luz acende um por um. | Vitrine inteira, 35 mm | "Você manda as fotos e a logo." | Uma nota por luz |
 | 7 | 24,0–28,8 s | 721–864 | Falta um lugar na vitrine, vazio e iluminado. Um pixel dourado pousa nele. Tela final. | Aproxima do lugar vazio | "Falta o seu. Chama no WhatsApp." | Último acorde; brilho |
 
 **Texto na tela, cena 7:** "Falta o *seu.*"
@@ -69,7 +69,7 @@ O valor só se confirma depois de cronometrar uma peça inteira: modelar, animar
 
 | Já existe | Falta criar |
 |---|---|
-| André em 3D, rua, chuva e poças | Tênis, caixa e papel de seda |
+| Marcos Alfa em 3D, rua, chuva e poças | Tênis, caixa e papel de seda |
 | Dança e gestos no ritmo de 100 BPM | Receber o tênis com peso, estalar os dedos, colocar na vitrine |
 | Luz de noite e chão molhado | Estúdio escuro e a transição da rua para ele |
 | | Logo inventada em metal líquido |

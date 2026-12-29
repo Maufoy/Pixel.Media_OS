@@ -2,7 +2,7 @@
 
 > Status: roteiro para aprovação. Sem data definida.
 > Formato: Reel 1080 × 1920, 36 s, 30 quadros por segundo, 100 BPM (1 batida = 18 quadros, 1 compasso = 2,4 s). Total: 15 compassos, 1.080 quadros.
-> Personagem: André em 3D (Blender). Cena encenada, nunca usada como prova de resultado.
+> Personagem: Marcos Alfa em 3D (Blender). Cena encenada, nunca usada como prova de resultado.
 
 ## A história
 
