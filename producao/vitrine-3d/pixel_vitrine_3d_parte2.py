@@ -2171,7 +2171,7 @@ cilindro('Pino', .045, .24, .335, M_OURO, pn, 24, .008)
 ar = CAM_R['aro']
 torno('Aro', [(1.02, .30), (1.18, .30), (1.18, .34), (1.10, .405), (1.03, .405), (1.0, .36), (1.02, .30)], M_OURO, ar, 128)
 torno('Aro_Interno', [(1.0, .36), (.93, .24), (.95, .235), (1.02, .30)], M_ESCOV, ar, 128)
-M_CRISTAL = material('Cristal', (1, 1, 1), .02, Alpha=.07)
+M_CRISTAL = material('Cristal', (0, 0, 0), .02, Alpha=.06)
 torno('Cristal', [(.001, .43), (.5, .422), (.9, .405), (1.0, .39), (1.0, .37), (.001, .39)], M_CRISTAL, CAM_R['vidro'], 96)
 pu = CAM_R['pulseira']
 for s in (-1, 1):
@@ -2285,7 +2285,7 @@ for s in (-1, 1):
 
 # ============================================================================ AÇAÍ
 ACAI = vazio('ACAI')
-M_COPO = material('Copo', (1, 1, 1), .02, Coat_Weight=1., Coat_Roughness=.02, Alpha=.10)
+M_COPO = material('Copo', (.02, .015, .03), .03, Alpha=.09)
 M_ACAI = material('Acai_Creme', (.060, .008, .055), .30, grao=.6, escala=5, prof=.05, Subsurface_Weight=.15, Subsurface_Scale=.05, Coat_Weight=.5, Coat_Roughness=.2)
 ruido_cor(M_ACAI, (.040, .004, .038), (.105, .016, .090), 3.)
 M_BANANA = material('Banana', (.93, .74, .34), .45, grao=.2, escala=14, prof=.01, Subsurface_Weight=.4, Subsurface_Scale=.08)
@@ -2507,7 +2507,7 @@ BT = vazio('App_Botao', te, (0, -.86, .0605))
 adesivo('Botao_F', 0, 0, 1.10, .24, .12, M_T_OU, 0, BT)
 adesivo('Botao_L', 0, 0, .50, .055, .027, M_T_FUN, .001, BT)
 adesivo('App_Barra', 0, -1.30, .46, .035, .017, M_T_BR, .0605)
-chapa('Vidro_Cel', LW - .075, LH - .075, LR - .04, .066, .078, material('Cel_Vidro', (1, 1, 1), .02, Alpha=.09), CAM_P['vidro'], .005)
+chapa('Vidro_Cel', LW - .075, LH - .075, LR - .04, .066, .078, material('Cel_Vidro', (.01, .02, .04), .02, Alpha=.10), CAM_P['vidro'], .005)
 # capinha: casca aberta na frente e com janela para a câmera
 ex2, in2 = (lambda e: ret_red(LW + e, LH + e, LR + e / 2))(.10), (lambda e: ret_red(LW + e, LH + e, LR + e / 2))(.012)
 an = [np.c_[in2, np.full(40, .062)], np.c_[ret_red(LW + .05, LH + .05, LR + .025), np.full(40, .092)], np.c_[ex2, np.full(40, .066)], np.c_[ex2, np.full(40, -.13)], np.c_[ret_red(LW + .04, LH + .04, LR + .02), np.full(40, -.165)]]
@@ -2672,9 +2672,9 @@ i = np.arange(a, b + 1)
 d = desce(b, i)
 poe(BATOM, i, np.c_[0 * i, 0 * i, Z_T - .3 + (flutua(a + 1, i) - Z_T + .3 + .08) * d], np.c_[.14 * ss(a + 10, a + 50, i) * d, .10 * np.sin((i - a) / 18.), -2 * math.pi * (1 - sai(a + 1, a + 74, i, 2.2)) + .35 - .5 * ss(a + 70, b, i)], 1.02 * sai(a, a + 10, i, 2) * (.3 + .7 * d))
 tp = ss(a + 14, a + 34, i) ** 1.3
-curvas(TAMPA_B, 'location', i, np.c_[1.25 * tp ** 2, .5 * tp, 3.6 * tp])
+curvas(TAMPA_B, 'location', i, np.c_[2.1 * tp ** 1.5, .5 * tp, 1.9 * np.sin(np.pi * .62 * tp)])
 curvas(TAMPA_B, 'rotation_euler', i, np.c_[0 * i, 1.1 * tp ** 2, 0 * i])
-curvas(TAMPA_B, 'scale', i, np.repeat(np.maximum(1e-4, 1 - ss(a + 26, a + 36, i))[:, None], 3, 1))
+curvas(TAMPA_B, 'scale', i, np.repeat(np.maximum(1e-4, 1 - ss(a + 23, a + 33, i))[:, None], 3, 1))
 sb_ = mola(a + 28, i, .030, .13)
 curvas(BALA, 'location', i, np.c_[0 * i, 0 * i, -.72 + .95 * sb_])
 curvas(BALA, 'rotation_euler', i, np.c_[0 * i, 0 * i, -2 * math.pi * (1 - sai(a + 26, a + 62, i, 2))])
