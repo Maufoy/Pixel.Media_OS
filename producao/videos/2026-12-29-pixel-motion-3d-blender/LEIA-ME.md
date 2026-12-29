@@ -1,6 +1,6 @@
 # Pixel Motion 3D · "Não olhe para o pixel" (Blender)
 
-Filme vertical de 21s (1080 × 1920, 30 fps), feito inteiro por um script Python. Situação: **aguardando aprovação do fundador**.
+Filme vertical de 21s (1080 × 1920, 30 fps), feito inteiro por um script Python. Situação: **visual e movimento aprovados; som em aprovação**.
 
 **A ideia:** o pixel dourado da marca atravessa o filme inteiro e, no fim, pousa como o ponto final da logo Pixel Motion.
 
@@ -15,6 +15,9 @@ Filme vertical de 21s (1080 × 1920, 30 fps), feito inteiro por um script Python
 Pelo terminal, para gerar um `.blend`:
 
     blender -b --factory-startup -P pixel_motion_3d.py -- --salvar filme.blend
+
+## Som
+Se existir `assets/trilha.wav`, o script põe o áudio na linha do tempo e no render. O WAV não vai para o Git; para gerar de novo: `python trilha_guia.py` (precisa de numpy, scipy e ffmpeg). O zip já leva o arquivo pronto.
 
 ## O que mudar (topo do script)
 | Quero | Mudo |
@@ -35,6 +38,6 @@ Pelo terminal, para gerar um `.blend`:
 | 17,5 a 21s | [Pixel Motion.] · Prontos em 3 dias úteis. · Chama no WhatsApp | O pixel pousa como o ponto da logo, as alças fecham e o cursor clica |
 
 ## Pendências
-- **Som:** o filme sai mudo. Pelo kit: uma música, com whoosh nas trocas (4,6s · 9,5s · 14,5s · 17,2s) e impacto em 2,6s e 18,1s.
+- **Som:** visual aprovado em 29/12/2026. O filme usa uma **trilha guia** sintetizada (`trilha_guia.py`, violão em bossa a 120 BPM, −14 LUFS), medida e não ouvida. Ela marca os tempos; a final, pelo kit, é música do ElevenLabs e efeitos do Epidemic Sound. Para trocar, salve a mixagem final em `assets/trilha.wav` (21s).
 - **Vídeos do celular:** são as peças de demonstração do kit (clínica, loja e imobiliária). Para um cliente real, troque pelo material dele, com autorização.
 - **Preço:** ficou de fora de propósito. Assim o filme continua valendo quando a oferta mudar.

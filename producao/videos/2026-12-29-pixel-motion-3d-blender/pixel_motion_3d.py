@@ -610,6 +610,18 @@ if hasattr(r.image_settings, "media_type"):         # Blender 5
 r.image_settings.file_format = "FFMPEG"
 r.ffmpeg.format, r.ffmpeg.codec, r.ffmpeg.constant_rate_factor = "MPEG4", "H264", "HIGH"
 r.filepath = os.path.join(PASTA, "render", "pixel-motion-3d.mp4")
+r.ffmpeg.audio_codec, r.ffmpeg.audio_bitrate = "AAC", 192
+
+# ───────── som: se existir assets/trilha.wav, ela entra na linha do tempo e no render
+trilha_som = os.path.join(PASTA, "assets", "trilha.wav")
+ed = cena.sequence_editor_create()
+faixas = ed.strips if hasattr(ed, "strips") else ed.sequences
+for f in list(faixas):
+    faixas.remove(f)
+if os.path.isfile(trilha_som):
+    faixas.new_sound("Trilha", trilha_som, 1, 1)
+    cena.sync_mode = "AUDIO_SYNC"           # a prévia pula quadros para não sair do som
+    r.use_sequencer = True
 cena.frame_set(1)
 
 for janela in getattr(bpy.context.window_manager, "windows", []):   # já abre vendo pela câmera
